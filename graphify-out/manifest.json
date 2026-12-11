@@ -1,0 +1,128 @@
+{
+  "Assets/_Project/Scripts/Editor/ArtLibrary.cs": {
+    "mtime": 1797023168.003515,
+    "seen": 1797025940.3168287,
+    "ast_hash": "17e1d73d2317e0c43e51a153e9618f3c",
+    "semantic_hash": "17e1d73d2317e0c43e51a153e9618f3c"
+  },
+  "Assets/_Project/Scripts/Editor/ProjectSetup.cs": {
+    "mtime": 1797023603.9355888,
+    "seen": 1797025940.3168352,
+    "ast_hash": "b407e8973c370efde0e3a0b266f99db7",
+    "semantic_hash": "b407e8973c370efde0e3a0b266f99db7"
+  },
+  "Assets/_Project/Scripts/Editor/PrototypeSceneBuilder.cs": {
+    "mtime": 1797025763.3276784,
+    "seen": 1797025940.316838,
+    "ast_hash": "d4b6fb8d4956189c0aa760f3c80783e8",
+    "semantic_hash": "d4b6fb8d4956189c0aa760f3c80783e8"
+  },
+  "Assets/_Project/Scripts/Runtime/Audio/WindAmbience.cs": {
+    "mtime": 1797022978.5447786,
+    "seen": 1797025940.31684,
+    "ast_hash": "a3145f7b002abc932882281811787903",
+    "semantic_hash": "a3145f7b002abc932882281811787903"
+  },
+  "Assets/_Project/Scripts/Runtime/Interaction/IInteractable.cs": {
+    "mtime": 1797022949.879068,
+    "seen": 1797025940.3168418,
+    "ast_hash": "7671bd79ca0664c51b2530ddfb08bc5c",
+    "semantic_hash": "7671bd79ca0664c51b2530ddfb08bc5c"
+  },
+  "Assets/_Project/Scripts/Runtime/Interaction/PlayerInteractor.cs": {
+    "mtime": 1797022950.0510721,
+    "seen": 1797025940.316843,
+    "ast_hash": "745d922c539216efe85cdfaeaea74523",
+    "semantic_hash": "745d922c539216efe85cdfaeaea74523"
+  },
+  "Assets/_Project/Scripts/Runtime/Player/FirstPersonController.cs": {
+    "mtime": 1797022927.775262,
+    "seen": 1797025940.3168445,
+    "ast_hash": "2f08b7a43d6e88728a0535a80c64dd34",
+    "semantic_hash": "2f08b7a43d6e88728a0535a80c64dd34"
+  },
+  "Assets/_Project/Scripts/Runtime/Player/Flashlight.cs": {
+    "mtime": 1797022978.3047726,
+    "seen": 1797025940.316846,
+    "ast_hash": "f68d2347018ad9628a8a7548ae851cc2",
+    "semantic_hash": "f68d2347018ad9628a8a7548ae851cc2"
+  },
+  "Assets/_Project/Scripts/Runtime/Player/PlayerInputReader.cs": {
+    "mtime": 1797022898.7598054,
+    "seen": 1797025940.316847,
+    "ast_hash": "e28553f248a3c352208cbc04f34f9042",
+    "semantic_hash": "e28553f248a3c352208cbc04f34f9042"
+  },
+  "Assets/_Project/Scripts/Runtime/Rendering/RetroCamera.cs": {
+    "mtime": 1797022985.9649627,
+    "seen": 1797025940.316848,
+    "ast_hash": "6f37e625e92d8a25d7fe521508beb88b",
+    "semantic_hash": "6f37e625e92d8a25d7fe521508beb88b"
+  },
+  "Assets/_Project/Scripts/Runtime/UI/Hud.cs": {
+    "mtime": 1797022978.688782,
+    "seen": 1797025940.3168495,
+    "ast_hash": "5fad54a653786ff74726f8065386a675",
+    "semantic_hash": "5fad54a653786ff74726f8065386a675"
+  },
+  "Assets/_Project/Scripts/Runtime/World/BeaconLight.cs": {
+    "mtime": 1797023484.3386106,
+    "seen": 1797025940.3168547,
+    "ast_hash": "87bd06e163aad5902a4d548106d92925",
+    "semantic_hash": "87bd06e163aad5902a4d548106d92925"
+  },
+  "Assets/_Project/Scripts/Runtime/World/Ladder.cs": {
+    "mtime": 1797022922.1303818,
+    "seen": 1797025940.316856,
+    "ast_hash": "3d69b1bd571b33815e06d3defc733991",
+    "semantic_hash": "3d69b1bd571b33815e06d3defc733991"
+  },
+  "Assets/_Project/Scripts/Runtime/World/LightFlicker.cs": {
+    "mtime": 1797022978.4467762,
+    "seen": 1797025940.316857,
+    "ast_hash": "0503e03fc66d9cc3bb4ebb4408c8b4a1",
+    "semantic_hash": "0503e03fc66d9cc3bb4ebb4408c8b4a1"
+  },
+  "Assets/_Project/Scripts/Runtime/World/Tower.cs": {
+    "mtime": 1797022950.202076,
+    "seen": 1797025940.3168583,
+    "ast_hash": "d376ba1fe3c953fe86e1a5e29098f948",
+    "semantic_hash": "d376ba1fe3c953fe86e1a5e29098f948"
+  },
+  "Assets/_Project/Scripts/Runtime/World/TowerControlPanel.cs": {
+    "mtime": 1797022950.280078,
+    "seen": 1797025940.3168597,
+    "ast_hash": "2b390abda131a1d5625519a0639985f9",
+    "semantic_hash": "2b390abda131a1d5625519a0639985f9"
+  },
+  "Assets/_Project/Tests/EditMode/BeaconLightPatternTests.cs": {
+    "mtime": 1797023522.0754979,
+    "seen": 1797025940.3168607,
+    "ast_hash": "b187fe1bc7d5ce13dfb637e3b6f9ed19",
+    "semantic_hash": "b187fe1bc7d5ce13dfb637e3b6f9ed19"
+  },
+  "README.md": {
+    "mtime": 1797023522.3485048,
+    "seen": 1797025940.3168619,
+    "ast_hash": "a527ea5a6657bc884005e2fa87cda256",
+    "semantic_hash": "a527ea5a6657bc884005e2fa87cda256"
+  },
+  "docs/DESIGN.md": {
+    "mtime": 1797023522.4575076,
+    "seen": 1797025940.316863,
+    "ast_hash": "66a646a2dc5ef48754b4c0a7f5199d01",
+    "semantic_hash": "66a646a2dc5ef48754b4c0a7f5199d01"
+  },
+  "docs/images/keepers-hut.png": {
+    "mtime": 1797025824.7587965,
+    "seen": 1797025940.3168643,
+    "ast_hash": "05f071b872a75559eedd8038c9ba3bb4",
+    "semantic_hash": "05f071b872a75559eedd8038c9ba3bb4"
+  },
+  "docs/images/tower.png": {
+    "mtime": 1797025824.7599337,
+    "seen": 1797025940.3168654,
+    "ast_hash": "1a8b0fae2177ac278eef6e83b47b982a",
+    "semantic_hash": "1a8b0fae2177ac278eef6e83b47b982a"
+  }
+}
