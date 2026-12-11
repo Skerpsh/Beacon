@@ -1,9 +1,10 @@
 using Beacon.Interaction;
+using Beacon.Player;
 using UnityEngine;
 
 namespace Beacon.World
 {
-    /// <summary>Lamp control box on a tower. Holding interact on a failed tower restores its lights.</summary>
+    /// <summary>Lamp control box on a tower. Fitting a spare lamp here restores a failed tower's lights.</summary>
     public sealed class TowerControlPanel : MonoBehaviour, IInteractable
     {
         static readonly int EmissionId = Shader.PropertyToID("_EmissionColor");
@@ -15,12 +16,29 @@ namespace Beacon.World
         [SerializeField, ColorUsage(false, true)] Color okColor = new(0.3f, 3f, 0.6f);
 
         MaterialPropertyBlock block;
+        PlayerInventory inventory;
 
-        public string Prompt => $"Repair beacon {tower.Id}";
-        public bool CanInteract => tower.State == TowerState.Failed;
+        public string Prompt => tower.State != TowerState.Failed ? null
+            : HasLamp ? $"Replace lamp on beacon {tower.Id}"
+            : $"Beacon {tower.Id} is dead. Needs a spare lamp";
+        public bool CanInteract => tower.State == TowerState.Failed && HasLamp;
         public float HoldDuration => repairSeconds;
 
-        public void Interact() => tower.SetState(TowerState.Operational);
+        bool HasLamp
+        {
+            get
+            {
+                // shortcut: single player, so the first inventory found is the user's. Pass the user in once there is co-op.
+                if (inventory == null) inventory = FindAnyObjectByType<PlayerInventory>();
+                return inventory != null && inventory.Count(Item.SpareLamp) > 0;
+            }
+        }
+
+        public void Interact(GameObject user)
+        {
+            if (!user.TryGetComponent(out PlayerInventory userInventory) || !userInventory.TryUse(Item.SpareLamp)) return;
+            tower.SetState(TowerState.Operational);
+        }
 
         void OnEnable()
         {

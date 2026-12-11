@@ -18,7 +18,7 @@ namespace Beacon.EditorTools
         const string MeshDir = Root + "/Meshes";
 
         public Material Ground, Concrete, TowerRed, TowerWhite, Steel, DarkSteel, Wood, HutWall, Roof,
-            WindowLit, LampLit, Pine, Bark, Rock, Rust, Indicator, Glow;
+            WindowLit, LampLit, Pine, Bark, Rock, Rust, Indicator, Glow, Blanket, MapSheet, TableMap, CompassCard, PencilTip;
         public Mesh PineCrown;
         public Mesh Terrain;
 
@@ -51,6 +51,8 @@ namespace Beacon.EditorTools
                 Rust = Lit("Rust", metal, new Color(0.45f, 0.2f, 0.12f)),
                 Indicator = Lit("Indicator", null, new Color(0.05f, 0.05f, 0.05f)),
                 Glow = GlowMaterial("BeaconGlowRed"),
+                Blanket = Lit("Blanket", planks, new Color(0.45f, 0.16f, 0.12f)),
+                PencilTip = Unlit("PencilTip", null, new Color(0.7f, 0.12f, 0.06f)),
                 PineCrown = SaveMesh("PineCrown", BuildPineCrown()),
                 Terrain = SaveMesh("Terrain", BuildTerrain()),
             };
@@ -110,6 +112,24 @@ namespace Beacon.EditorTools
                 : MaterialGlobalIlluminationFlags.EmissiveIsBlack;
             EditorUtility.SetDirty(material);
             return material;
+        }
+
+        /// <summary>Hand-held paper items use unlit materials; their scripts dim them to match the light around.</summary>
+        public static Material Unlit(string name, Texture2D texture, Color color)
+        {
+            var material = LoadOrCreateMaterial(name, "Universal Render Pipeline/Unlit");
+            material.SetTexture("_BaseMap", texture);
+            material.SetColor("_BaseColor", color);
+            EditorUtility.SetDirty(material);
+            return material;
+        }
+
+        public void AddPrintedMaterials(Texture2D map, Texture2D compassCard)
+        {
+            MapSheet = Unlit("MapSheet", map, Color.white);
+            TableMap = Lit("TableMap", map, Color.white);
+            CompassCard = Unlit("CompassCard", compassCard, Color.white);
+            AssetDatabase.SaveAssets();
         }
 
         static Material GlowMaterial(string name)

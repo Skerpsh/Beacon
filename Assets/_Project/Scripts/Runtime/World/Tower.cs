@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace Beacon.World
@@ -16,14 +17,25 @@ namespace Beacon.World
         [Tooltip("False for towers that are not on the maintenance list.")]
         [SerializeField] bool listed = true;
         [SerializeField] TowerState state = TowerState.Operational;
+        [Tooltip("Height of the climbable deck above the tower base. Zero for towers you cannot climb.")]
+        [SerializeField] float deckHeight;
 
+        static readonly List<Tower> all = new();
         BeaconLight[] lights;
 
         public static event Action<Tower> AnyStateChanged;
+        public static IReadOnlyList<Tower> All => all;
 
         public string Id => towerId;
         public bool Listed => listed;
         public TowerState State => state;
+        public bool Climbable => deckHeight > 0f;
+        public float DeckY => transform.position.y + deckHeight;
+
+        public static Tower Find(string id) => all.Find(tower => tower.towerId == id);
+
+        void OnEnable() => all.Add(this);
+        void OnDisable() => all.Remove(this);
 
         void Awake()
         {

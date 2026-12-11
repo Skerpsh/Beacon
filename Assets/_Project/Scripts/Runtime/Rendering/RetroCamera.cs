@@ -14,12 +14,27 @@ namespace Beacon.Rendering
 
         [SerializeField] RawImage output;
         [SerializeField, Range(120, 720)] int verticalResolution = 270;
+        [Tooltip("Resolution while reading something held close (the map), so small print stays legible.")]
+        [SerializeField, Range(120, 1080)] int focusResolution = 540;
         [Tooltip("Strength of PS1-style vertex snapping in RetroLit materials.")]
         [SerializeField, Range(0f, 1f)] float vertexSnap = 1f;
 
         Camera worldCamera;
         RenderTexture target;
         Vector2Int screenSize;
+        bool focus;
+
+        /// <summary>Switches to the sharper focus resolution while true.</summary>
+        public bool Focus
+        {
+            get => focus;
+            set
+            {
+                if (focus == value) return;
+                focus = value;
+                if (isActiveAndEnabled) Rebuild();
+            }
+        }
 
         void OnEnable()
         {
@@ -40,7 +55,7 @@ namespace Beacon.Rendering
         void Rebuild()
         {
             screenSize = new Vector2Int(Screen.width, Screen.height);
-            int height = verticalResolution;
+            int height = focus ? focusResolution : verticalResolution;
             int width = Mathf.Max(1, Mathf.RoundToInt(height * (float)screenSize.x / Mathf.Max(1, screenSize.y)));
 
             Release();

@@ -24,7 +24,7 @@ namespace Beacon.Interaction
             var next = Physics.Raycast(view.position, view.forward, out var hit, reach, ~0, QueryTriggerInteraction.Ignore)
                 ? hit.collider.GetComponentInParent<IInteractable>()
                 : null;
-            if (next != null && !next.CanInteract) next = null;
+            if (next != null && next.Prompt == null) next = null;
 
             if (next != Focus)
             {
@@ -33,7 +33,7 @@ namespace Beacon.Interaction
             }
 
             if (!input.InteractHeld) waitForRelease = false;
-            if (Focus == null || waitForRelease || !input.InteractHeld)
+            if (Focus == null || !Focus.CanInteract || waitForRelease || !input.InteractHeld)
             {
                 HoldProgress = 0f;
                 return;
@@ -42,7 +42,7 @@ namespace Beacon.Interaction
             HoldProgress = Focus.HoldDuration <= 0f ? 1f : HoldProgress + Time.deltaTime / Focus.HoldDuration;
             if (HoldProgress < 1f) return;
 
-            Focus.Interact();
+            Focus.Interact(gameObject);
             HoldProgress = 0f;
             waitForRelease = true;
         }
