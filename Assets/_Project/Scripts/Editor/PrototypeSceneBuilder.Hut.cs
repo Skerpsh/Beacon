@@ -73,7 +73,7 @@ namespace Beacon.EditorTools
             Box("Stove", root, new Vector3(-1.45f, 0.5f, 1.4f), new Vector3(0.6f, 0.6f, 0.6f), art.DarkSteel);
             Primitive(PrimitiveType.Cylinder, "StovePipe", root, new Vector3(-1.45f, 1.9f, 1.4f), art.DarkSteel, collider: false)
                 .transform.localScale = new Vector3(0.14f, 1.1f, 0.14f);
-            var crate = Box("SupplyCrate", root, new Vector3(1.55f, 0.45f, 0.6f), new Vector3(0.7f, 0.5f, 0.5f), art.Wood);
+            var crate = Box("SupplyCrate", root, new Vector3(1.35f, 0.525f, 0.5f), new Vector3(0.8f, 0.65f, 0.55f), art.Wood);
             SetFields(crate.AddComponent<SupplyCache>(), ("label", "supply crate"), ("spareLamps", 2), ("batteries", 2));
 
             // Outside: generator and fuel.

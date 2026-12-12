@@ -8,7 +8,9 @@ namespace Beacon.Interaction
     public sealed class PlayerInteractor : MonoBehaviour
     {
         [SerializeField] Transform view;
-        [SerializeField] float reach = 2.2f;
+        [SerializeField] float reach = 2.6f; // eyes are ~1.9 m above the floor, so floor-level props need the extra length
+        [Tooltip("Thickness of the look ray, so small or low objects don't need pixel-perfect aim.")]
+        [SerializeField] float aimRadius = 0.08f;
 
         PlayerInputReader input;
         bool waitForRelease;
@@ -21,7 +23,7 @@ namespace Beacon.Interaction
 
         void Update()
         {
-            var next = Physics.Raycast(view.position, view.forward, out var hit, reach, ~0, QueryTriggerInteraction.Ignore)
+            var next = Physics.SphereCast(view.position, aimRadius, view.forward, out var hit, reach, ~0, QueryTriggerInteraction.Ignore)
                 ? hit.collider.GetComponentInParent<IInteractable>()
                 : null;
             if (next != null && next.Prompt == null) next = null;
