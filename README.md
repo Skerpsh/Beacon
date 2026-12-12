@@ -1,11 +1,54 @@
-# Beacon
+<div align="center">
 
-An atmospheric first-person game about a tower technician keeping the red obstruction lights
-burning across a fog-bound valley. You find your way with a paper map and a compass, take
-bearings from tower decks, and live out of a keeper's hut with a phone line to dispatch.
-Retro console rendering, moody night lighting.
+# BEACON
 
-See [docs/DESIGN.md](docs/DESIGN.md) for the concept and roadmap.
+**Keep the lights burning in District 7.**
+
+An atmospheric first-person game about a tower technician in a fog-bound valley.
+Paper map, compass, pencil and a ladder. No GPS, no minimap, no "you are here".
+
+![Unity](https://img.shields.io/badge/Unity-6000.3_LTS-black?logo=unity)
+![URP](https://img.shields.io/badge/Render-URP_Forward-8a1c1c)
+![Status](https://img.shields.io/badge/status-prototype_v0.2-orange)
+![Platform](https://img.shields.io/badge/platform-PC-lightgrey)
+
+<img src="docs/images/tower.png" width="49%" alt="A relay mast with red obstruction lights at night"> <img src="docs/images/keepers-hut.png" width="49%" alt="The keeper's hut glowing in the fog">
+
+</div>
+
+---
+
+## About
+
+You are the new technician of District 7. Every relay mast in the valley must keep its red
+obstruction lights lit. Dispatch calls the landline in your hut with the next job; you plan the
+route on a printed survey map, walk out into the fog, climb, repair and take bearings from the deck.
+Then you head back, report in and sleep until the next shift.
+
+- **Lights and paper are the map.** Read contours and the grid, draw on the map, cross bearings to find what is not charted.
+- **Height is the thrill.** Slow, exposed climbs; the view from the top is the reward.
+- **Quiet dread, no jump scares.** What you cannot see in the fog does the work.
+- **Hands-on work.** Lamps, batteries, a pencil and a phone instead of menus.
+
+Retro console rendering (low resolution, vertex wobble, dithering) with moody night lighting,
+tuned to run on integrated GPUs.
+
+<div align="center">
+<img src="Assets/_Project/Art/Map/DistrictMap.png" width="420" alt="District 7 survey map">
+<br><sub>The in-game survey map, printed by code from the same data that builds the world.</sub>
+</div>
+
+See [docs/DESIGN.md](docs/DESIGN.md) for the full concept.
+
+## Roadmap
+
+| Version | Scope | |
+|---|---|---|
+| 0.1 | One failed tower at night in fog: walk, flashlight, climb, repair | ✅ |
+| 0.2 | Paper map and pencil, compass bearings, four towers, day/night, hut base with phone and bed, supplies | ✅ |
+| 0.3 | Camera, developing photos in the hut, investigation board | ⏳ |
+| 0.4 | Vehicle, weather (rain, wind, thicker fog) | |
+| 0.5+ | The earlier technicians' story, a larger valley, endings | |
 
 ## Requirements
 
