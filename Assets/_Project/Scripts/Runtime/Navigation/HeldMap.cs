@@ -7,7 +7,8 @@ namespace Beacon.Navigation
 {
     /// <summary>
     /// The paper map held up in front of the face. While it is up the mouse moves a pencil over the sheet:
-    /// left button draws, right button marks a cross, Z undoes, the wheel brings the sheet closer.
+    /// left button draws, right button marks a cross, Z undoes, the wheel brings the sheet closer
+    /// (and slides it so the spot under the pencil stays in view).
     /// There is no "you are here": the sheet only shows what was printed and what you wrote.
     /// </summary>
     public sealed class HeldMap : MonoBehaviour
@@ -22,11 +23,14 @@ namespace Beacon.Navigation
         [SerializeField] HeldCompass compass;
 
         [Header("Pose")]
-        [SerializeField] Vector3 raisedPosition = new(0f, -0.015f, 0.34f);
+        [SerializeField] Vector3 raisedPosition = new(0f, 0.005f, 0.34f); // tilted, the lower edge comes closer: keep it on screen
         [SerializeField] Vector3 raisedEuler = new(8f, 0f, 0f);
         [SerializeField] Vector3 loweredPosition = new(0f, -0.5f, 0.25f);
         [SerializeField] Vector3 loweredEuler = new(70f, 0f, 0f);
-        [SerializeField] Vector2 zoomRange = new(0.2f, 0.42f);
+        [Tooltip("Nearest and farthest the sheet can be held, in metres from the eye.")]
+        [SerializeField] Vector2 zoomRange = new(0.14f, 0.34f);
+        [Tooltip("Metres per notch of the wheel (the Input System reports about 1 per notch).")]
+        [SerializeField] float zoomStep = 0.025f;
         [SerializeField] float raiseSpeed = 4f;
 
         [Header("Pencil")]
@@ -61,8 +65,11 @@ namespace Beacon.Navigation
             sheet.gameObject.SetActive(raise > 0.001f);
             if (raise <= 0.001f) return;
 
-            distance = Mathf.Clamp(distance - input.Zoom * 0.0004f, zoomRange.x, zoomRange.y);
-            var raised = new Vector3(raisedPosition.x, raisedPosition.y, distance);
+            distance = Mathf.Clamp(distance - input.Zoom * zoomStep, zoomRange.x, zoomRange.y);
+            // Held close, the sheet is wider than the view: slide it so the pencil's spot stays near the middle.
+            float close = Mathf.InverseLerp(zoomRange.y, zoomRange.x, distance);
+            var pan = (new Vector2(0.5f, 0.5f) - cursor) * (sheet.localScale.x * close);
+            var raised = new Vector3(raisedPosition.x + pan.x, raisedPosition.y + pan.y, distance);
             sheet.localPosition = Vector3.Lerp(loweredPosition, raised, eased);
             sheet.localRotation = Quaternion.Slerp(Quaternion.Euler(loweredEuler), Quaternion.Euler(raisedEuler), eased);
             paper.SetBrightness(flashlight.IsOn ? PaperMap.LitBrightness : Mathf.Lerp(0.06f, PaperMap.LitBrightness, cycle.Daylight));

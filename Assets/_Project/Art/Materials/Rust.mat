@@ -27,11 +27,34 @@ Material:
         m_Texture: {fileID: 2800000, guid: 494c9b8925fc54b8f92d773675b01182, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
+    - _FaceMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _GravelMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _GroundMask:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
+    - _FaceTiling: 0.12
+    - _GravelTiling: 0.25
+    - _GroundMaskOn: 0
+    - _Reflection: 0.85
+    - _RippleTiling: 0.09
+    - _UseVertexColor: 0
     - _VertexSnap: 1
+    - _WaterOn: 0
     m_Colors:
     - _BaseColor: {r: 0.45, g: 0.2, b: 0.12, a: 1}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 0}
+    - _FaceColor: {r: 0.5, g: 0.4699999, b: 0.41999996, a: 1}
+    - _GravelColor: {r: 0.45, g: 0.41999996, b: 0.36999997, a: 1}
+    - _GroundMaskRect: {r: 0, g: 0, b: 1, a: 1}
+    - _TrackColor: {r: 0.29999998, g: 0.24999997, b: 0.18999997, a: 0.85}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

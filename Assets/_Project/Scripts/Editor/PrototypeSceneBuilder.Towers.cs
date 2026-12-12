@@ -17,9 +17,9 @@ namespace Beacon.EditorTools
             float h = TowerHalfWidth;
 
             // Sit on the lowest ground under the footprint; footings reach down into the slope.
-            float baseY = ArtLibrary.Height(position.x, position.z);
+            float baseY = Valley.SurfaceHeight(position.x, position.z);
             foreach (var corner in Corners(h + 0.5f))
-                baseY = Mathf.Min(baseY, ArtLibrary.Height(position.x + corner.x, position.z + corner.y));
+                baseY = Mathf.Min(baseY, Valley.SurfaceHeight(position.x + corner.x, position.z + corner.y));
 
             var root = new GameObject($"Tower_{id}");
             root.transform.SetParent(parent, false);
@@ -161,10 +161,32 @@ namespace Beacon.EditorTools
             SetFields(panel.AddComponent<TowerControlPanel>(), ("tower", towerComponent), ("indicator", indicator.GetComponent<Renderer>()));
         }
 
+        /// <summary>The ten listed towers on their knolls, and the unlisted mast below Gråberget.</summary>
+        static void BuildTowers(Transform parent)
+        {
+            foreach (var (id, site) in Valley.TowerSites)
+            {
+                var position = new Vector3(site.x, 0f, site.y);
+                int segments = 8 + int.Parse(id.Substring(2)) % 5;
+                var tower = id switch
+                {
+                    "T-01" => BuildServiceTower(parent, id, position, 10, TowerState.Failed),
+                    "T-02" => BuildServiceTower(parent, id, position, 8, TowerState.Failed, cacheLamps: 1),
+                    "T-03" => BuildServiceTower(parent, id, position, 12, TowerState.Failed, cacheLamps: 1, cacheBatteries: 1),
+                    _ => BuildServiceTower(parent, id, position, segments, TowerState.Operational),
+                };
+                TowerPlate(tower.transform, id);
+            }
+            // The tower that is on no chart. Triangulating it is the third assignment.
+            BuildDistantTower(parent, "T-??", new Vector3(Valley.UnlistedSite.x, 0f, Valley.UnlistedSite.y), 72f, listed: false,
+                pattern: "10111000101100", step: 0.32f);
+        }
+
         static void BuildFence(Transform parent)
         {
             const float half = 7f, gate = 1.6f;
             var root = Group("Fence", parent);
+            root.position = OnGround(Vector3.zero);
             for (int side = 0; side < 4; side++)
             {
                 for (float s = -half; s < half; s += 2f)
@@ -197,25 +219,6 @@ namespace Beacon.EditorTools
             2 => new Vector2(-s, -half),
             _ => new Vector2(-half, s),
         };
-
-        static void BuildDistantTowers(Transform parent)
-        {
-            // The tower that is on no chart. Triangulating it is the third assignment.
-            var unlisted = new Vector3(2f, 0f, -17f).normalized * 330f;
-            BuildDistantTower(parent, "T-??", unlisted, 72f, listed: false, pattern: "10111000101100", step: 0.32f);
-
-            float blocked = Bearing(unlisted);
-            var ids = new[] { "T-05", "T-06", "T-07", "T-08", "T-09" };
-            for (int i = 0; i < ids.Length; i++)
-            {
-                float heading = (i + Range(0.25f, 0.75f)) / ids.Length * 360f;
-                if (Mathf.Abs(Mathf.DeltaAngle(heading, blocked)) < 20f) heading += 30f;
-                var direction = Quaternion.Euler(0f, heading, 0f) * Vector3.forward;
-                BuildDistantTower(parent, ids[i], direction * Range(360f, 420f), Range(45f, 100f), listed: true, pattern: "10", step: Range(0.7f, 1f));
-            }
-        }
-
-        static float Bearing(Vector3 direction) => Mathf.Repeat(Mathf.Atan2(direction.x, direction.z) * Mathf.Rad2Deg, 360f);
 
         static void BuildDistantTower(Transform parent, string id, Vector3 position, float height, bool listed, string pattern, float step)
         {

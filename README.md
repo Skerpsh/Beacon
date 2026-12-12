@@ -72,8 +72,9 @@ See [docs/DESIGN.md](docs/DESIGN.md) for the full concept.
 The prototype scene is **generated from code**. To rebuild it after changing the builder, use
 **Beacon → Rebuild Prototype Scene** in the editor menu. Edit the
 `Assets/_Project/Scripts/Editor/PrototypeSceneBuilder*.cs` files, not the `.unity` file.
-The survey map and compass card in `Art/Map/` are printed by `MapBaker` from the same data, so the
-map always matches the world.
+The valley's shape lives in `Valley.cs` (runtime): the builder makes the terrain from it, `Forest`
+grows the trees from it at load, and `MapBaker` prints the survey map and compass card in `Art/Map/`
+from it, so the map always matches the world.
 
 ## Controls
 
@@ -92,6 +93,10 @@ map always matches the world.
 | Map: hold closer or farther | Mouse wheel | |
 | Compass: take bearing | LMB | |
 | Release cursor | Esc (click to recapture) | Start |
+
+In the editor and development builds there are shortcuts for testing: **F1** help, **F2** fly through
+everything, **F3** day/night, **1–9** jump to places (bridge, Lillsela, bog, cliffs, `T-??`…), **0** next
+tower deck. A status line shows FPS, the clock and the map cell you are in.
 
 Ladders: walk into one and hold forward to climb. Look down while holding forward to descend.
 At the top, face the tower and keep moving forward to step onto the deck.
@@ -116,7 +121,8 @@ Assets/_Project/
       Player/       Input, first-person controller, flashlight with battery, inventory
       Rendering/    RetroCamera (low-res target, sharper while reading)
       UI/           HUD (prompts, notices, dispatch subtitles, satchel)
-      World/        Tower, BeaconLight, Ladder, TowerControlPanel, DayNightCycle,
+      World/        Valley (terrain, water, roads and forest as math), Forest (instanced trees),
+                    Tower, BeaconLight, Ladder, TowerControlPanel, DayNightCycle,
                     Dispatcher + DispatchPhone, Bed, SupplyCache, LightFlicker
     Editor/       Beacon.Editor assembly: project setup, scene builder, map baker
   Tests/EditMode/ Unit tests

@@ -8,10 +8,10 @@ using UnityEngine.Rendering.Universal;
 namespace Beacon.EditorTools
 {
     /// <summary>
-    /// Builds the prototype scene from code: District 7, a foggy valley with serviceable towers,
-    /// the keeper's hut, distant towers on the horizon, and the player with map and compass.
+    /// Builds the prototype scene from code: Rödådalen (District 7), a foggy forest valley with ten
+    /// serviceable towers, the keeper's hut, Lillsela, and the player with map and compass.
     /// The scene is generated, so edit these files (not the .unity) to change the world.
-    /// Split by topic: Towers, Hut, Player (rig, systems, interface).
+    /// Split by topic: Valley (landscape), Towers, Hut, Player (rig, systems, interface).
     /// </summary>
     public static partial class PrototypeSceneBuilder
     {
@@ -22,8 +22,7 @@ namespace Beacon.EditorTools
         static readonly Color WarmLight = new(1f, 0.68f, 0.38f);
         static readonly Color BeaconRed = new(1f, 0.1f, 0.05f);
 
-        static readonly Vector3 HutPosition = new(-8.5f, 0f, 12f);
-        static readonly Vector3 PowerLineDirection = new Vector3(-1f, 0f, 0.35f).normalized;
+        static Vector3 HutPosition => new(Valley.Hut.x, 0f, Valley.Hut.y);
 
         static ArtLibrary art;
         static System.Random random;
@@ -42,22 +41,22 @@ namespace Beacon.EditorTools
             var towers = Group("Towers");
 
             BuildTerrain(environment);
-            BuildServiceTower(towers, "T-01", Vector3.zero, 10, TowerState.Failed);
-            BuildServiceTower(towers, "T-02", new Vector3(-175f, 0f, -110f), 8, TowerState.Failed, cacheLamps: 1);
-            BuildServiceTower(towers, "T-03", new Vector3(150f, 0f, -215f), 12, TowerState.Failed, cacheLamps: 1, cacheBatteries: 1);
-            BuildServiceTower(towers, "T-04", new Vector3(95f, 0f, 190f), 9, TowerState.Operational);
+            BuildWater(environment);
+            BuildShoreWalls(environment);
+            BuildPerimeter(environment);
+            BuildBridge(environment);
+            BuildVillage(environment);
+            BuildTowers(towers);
             BuildFence(environment);
             var hut = BuildHut(environment, systems);
-            BuildPowerLine(environment, HutPosition + new Vector3(-2.5f, 0f, 2f));
-            BuildRocks(environment);
-            BuildForest(environment);
-            BuildDistantTowers(towers);
+            BuildPowerLine(environment, hut.Root);
 
             var map = MapBaker.BakeMap(features);
             art.AddPrintedMaterials(map, MapBaker.BakeCompassCard());
             hut.TableMap.sharedMaterial = art.TableMap;
 
             var player = BuildPlayer(hut, systems, map);
+            BuildForest(environment, player);
             BuildInterface(player, systems);
             BuildAmbience(player);
 
@@ -144,64 +143,6 @@ namespace Beacon.EditorTools
             MarkStatic(ground);
         }
 
-        static void BuildRocks(Transform parent)
-        {
-            for (int i = 0; i < 90; i++)
-            {
-                var position = RandomRing(12f, 380f);
-                if (NearTower(position, 6f) || Vector3.Distance(Flat(position), Flat(HutPosition)) < 7f) continue;
-                var rock = Primitive(PrimitiveType.Sphere, "Rock", parent, position, art.Rock);
-                rock.transform.localScale = new Vector3(Range(0.6f, 2.4f), Range(0.4f, 1.3f), Range(0.6f, 2.2f));
-                rock.transform.rotation = Quaternion.Euler(Range(-15f, 15f), Range(0f, 360f), Range(-15f, 15f));
-                rock.transform.position += Vector3.down * rock.transform.localScale.y * 0.2f;
-            }
-        }
-
-        static void BuildForest(Transform parent)
-        {
-            var root = Group("Forest", parent);
-            int placed = 0;
-            for (int attempt = 0; attempt < 4000 && placed < 520; attempt++)
-            {
-                var position = RandomRing(20f, 430f);
-                if (Vector3.Distance(Flat(position), Flat(HutPosition)) < 11f) continue;
-                if (Mathf.Abs(position.x) < 4f && position.z > 0f && position.z < 30f) continue; // keep the yard clear
-                if (NearPowerLine(position) || NearTower(position, 14f)) continue;
-
-                float scale = Range(0.8f, 1.7f);
-                var tree = new GameObject("Pine");
-                tree.transform.SetParent(root, false);
-                tree.transform.SetPositionAndRotation(position + Vector3.down * 0.2f, Quaternion.Euler(0f, Range(0f, 360f), 0f));
-                tree.transform.localScale = new Vector3(scale, scale * Range(0.9f, 1.3f), scale);
-
-                var trunk = Primitive(PrimitiveType.Cylinder, "Trunk", tree.transform, new Vector3(0f, 1.2f, 0f), art.Bark);
-                trunk.transform.localScale = new Vector3(0.28f, 1.2f, 0.28f);
-
-                var crown = new GameObject("Crown");
-                crown.transform.SetParent(tree.transform, false);
-                crown.AddComponent<MeshFilter>().sharedMesh = art.PineCrown;
-                crown.AddComponent<MeshRenderer>().sharedMaterial = art.Pine;
-                MarkStatic(crown);
-                features.Pines.Add(position);
-                placed++;
-            }
-        }
-
-        static bool NearPowerLine(Vector3 position)
-        {
-            var start = Flat(HutPosition + new Vector3(-2.5f, 0f, 2f));
-            var offset = Flat(position) - start;
-            float along = Vector3.Dot(offset, PowerLineDirection);
-            return along > -5f && along < 340f && Vector3.Cross(PowerLineDirection, offset).magnitude < 6f;
-        }
-
-        static bool NearTower(Vector3 position, float radius)
-        {
-            foreach (var tower in Object.FindObjectsByType<Tower>(FindObjectsSortMode.None))
-                if (Vector3.Distance(Flat(position), Flat(tower.transform.position)) < radius) return true;
-            return false;
-        }
-
         // ---------------------------------------------------------------- helpers
 
         static GameObject Box(string name, Transform parent, Vector3 localPosition, Vector3 size, Material material,
@@ -280,14 +221,8 @@ namespace Beacon.EditorTools
             serialized.ApplyModifiedPropertiesWithoutUndo();
         }
 
-        static Vector3 RandomRing(float minRadius, float maxRadius)
-        {
-            float angle = Range(0f, Mathf.PI * 2f);
-            float radius = Mathf.Sqrt(Range(minRadius * minRadius, maxRadius * maxRadius));
-            return OnGround(new Vector3(Mathf.Cos(angle) * radius, 0f, Mathf.Sin(angle) * radius));
-        }
-
-        static Vector3 OnGround(Vector3 position) => new(position.x, ArtLibrary.Height(position.x, position.z), position.z);
+        /// <summary>On the terrain as built, which is what you see and walk on.</summary>
+        static Vector3 OnGround(Vector3 position) => new(position.x, Valley.SurfaceHeight(position.x, position.z), position.z);
         static float Range(float min, float max) => min + (float)random.NextDouble() * (max - min);
         static Vector3 Flat(Vector3 v) => new(v.x, 0f, v.z);
         static Vector2[] Corners(float h) => new[] { new Vector2(h, h), new Vector2(-h, h), new Vector2(h, -h), new Vector2(-h, -h) };

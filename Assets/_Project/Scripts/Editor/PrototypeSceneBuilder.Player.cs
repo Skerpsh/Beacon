@@ -1,4 +1,5 @@
 using Beacon.Audio;
+using Beacon.Dev;
 using Beacon.Interaction;
 using Beacon.Navigation;
 using Beacon.Player;
@@ -50,7 +51,7 @@ namespace Beacon.EditorTools
                     "use the grid and the beacons to find your way. Each has a service box at its foot. Take batteries, " +
                     "the fog gets thick out there."),
                 (ObjectiveKind.Triangulate, new[] { "T-??" },
-                    "A pilot called in an extra red light somewhere south of your hut. We have no tower there on any chart. " +
+                    "A pilot called in an extra red light north-west of your hut, under Gråberget. We have no tower there on any chart. " +
                     "Climb two different towers, take a compass bearing on that light from each deck and draw it on your map. " +
                     "Where the lines cross, that's our stray. Call me when you have it."),
                 (ObjectiveKind.None, System.Array.Empty<string>(),
@@ -118,7 +119,7 @@ namespace Beacon.EditorTools
             var camera = pivot.AddComponent<Camera>();
             camera.fieldOfView = 72f;
             camera.nearClipPlane = 0.05f;
-            camera.farClipPlane = 1200f;
+            camera.farClipPlane = 2600f;
             camera.clearFlags = CameraClearFlags.SolidColor;
             camera.backgroundColor = NightFog;
             camera.GetUniversalAdditionalCameraData().renderPostProcessing = true;
@@ -126,7 +127,9 @@ namespace Beacon.EditorTools
             var retro = pivot.AddComponent<RetroCamera>();
             SetFields(systems.Cycle, ("worldCamera", camera));
 
-            SetFields(player.AddComponent<FirstPersonController>(), ("cameraPivot", pivot.transform));
+            var controller = player.AddComponent<FirstPersonController>();
+            SetFields(controller, ("cameraPivot", pivot.transform));
+            SetFields(player.AddComponent<DevTools>(), ("controller", controller), ("cycle", systems.Cycle));
             SetFields(player.AddComponent<PlayerInteractor>(), ("view", pivot.transform));
 
             var torch = new GameObject("Flashlight");
@@ -140,6 +143,7 @@ namespace Beacon.EditorTools
             beam.spotAngle = 52f;
             beam.innerSpotAngle = 18f;
             beam.shadows = LightShadows.Soft;
+            SetFields(beam.GetUniversalAdditionalLightData(), ("m_AdditionalLightsShadowResolutionTier", UniversalAdditionalLightData.AdditionalLightsShadowResolutionTierMedium));
             var flashlight = torch.AddComponent<Flashlight>();
             SetFields(flashlight, ("input", input), ("inventory", inventory), ("view", pivot.transform), ("beam", beam));
 

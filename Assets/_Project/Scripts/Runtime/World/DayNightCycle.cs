@@ -38,11 +38,18 @@ namespace Beacon.World
 
         void OnValidate() => Apply();
 
+        /// <summary>Sleeping: jumps the clock and tells listeners (the screen fades, the HUD says so).</summary>
         public void SkipTo(float targetHour)
+        {
+            SetHour(targetHour);
+            HourSkipped?.Invoke(hour);
+        }
+
+        /// <summary>Jumps the clock silently.</summary>
+        public void SetHour(float targetHour)
         {
             hour = Mathf.Repeat(targetHour, 24f);
             Apply();
-            HourSkipped?.Invoke(hour);
         }
 
         public static string Format(float hour)

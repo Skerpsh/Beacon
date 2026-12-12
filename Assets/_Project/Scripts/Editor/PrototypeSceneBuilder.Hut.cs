@@ -1,5 +1,6 @@
 using Beacon.World;
 using UnityEngine;
+using UnityEngine.Rendering.Universal;
 
 namespace Beacon.EditorTools
 {
@@ -7,6 +8,7 @@ namespace Beacon.EditorTools
     {
         sealed class HutParts
         {
+            public Transform Root;
             public Transform Spawn;
             public Renderer TableMap;
         }
@@ -19,7 +21,7 @@ namespace Beacon.EditorTools
         {
             features.Hut = HutPosition;
             var root = Group("KeepersHut", parent);
-            root.position = HutPosition;
+            root.position = OnGround(HutPosition);
             root.rotation = Quaternion.LookRotation(Flat(-HutPosition));
 
             const float wallHeight = 2.6f, floorY = 0.2f, wall = 0.15f;
@@ -84,37 +86,14 @@ namespace Beacon.EditorTools
             var spawn = Group("PlayerSpawn", root);
             spawn.localPosition = new Vector3(0.1f, floorY, 0.4f);
             spawn.localRotation = Quaternion.LookRotation(new Vector3(0.7f, 0f, -2.8f) - spawn.localPosition);
-            return new HutParts { Spawn = spawn, TableMap = tableMap.GetComponent<Renderer>() };
+            return new HutParts { Root = root, Spawn = spawn, TableMap = tableMap.GetComponent<Renderer>() };
         }
 
-        static void BuildPowerLine(Transform parent, Vector3 start)
-        {
-            var root = Group("PowerLine", parent);
-            const int poles = 12;
-            const float spacing = 30f, poleHeight = 9f;
-            var right = Vector3.Cross(Vector3.up, PowerLineDirection);
-            Vector3[] previous = null;
-            for (int i = 0; i < poles; i++)
-            {
-                var foot = OnGround(start + PowerLineDirection * (spacing * i)) + Vector3.down * 0.3f;
-                features.PowerPoles.Add(foot);
-                var pole = Primitive(PrimitiveType.Cylinder, "Pole", root, foot + Vector3.up * poleHeight * 0.5f, art.Bark);
-                pole.transform.localScale = new Vector3(0.26f, poleHeight * 0.5f, 0.26f);
-                var armCenter = foot + Vector3.up * (poleHeight - 0.4f);
-                Box("CrossArm", root, armCenter, new Vector3(2.2f, 0.12f, 0.12f), art.Wood, Quaternion.LookRotation(PowerLineDirection), collider: false);
-
-                var ends = new[] { armCenter - right * 0.95f + Vector3.up * 0.1f, armCenter + right * 0.95f + Vector3.up * 0.1f };
-                if (previous != null)
-                    for (int w = 0; w < ends.Length; w++) AddWire(root, previous[w], ends[w]);
-                previous = ends;
-            }
-        }
-
-        static void AddWire(Transform parent, Vector3 from, Vector3 to)
+        static void AddWire(Transform parent, Vector3 from, Vector3 to, float sag = 0.9f)
         {
             // Two segments with a sag point read as a hanging cable at retro resolution.
-            var sag = (from + to) * 0.5f + Vector3.down * 0.9f;
-            foreach (var (a, b) in new[] { (from, sag), (sag, to) })
+            var low = (from + to) * 0.5f + Vector3.down * sag;
+            foreach (var (a, b) in new[] { (from, low), (low, to) })
                 Box("Wire", parent, (a + b) * 0.5f, new Vector3(0.03f, 0.03f, Vector3.Distance(a, b)), art.DarkSteel,
                     Quaternion.LookRotation(b - a), collider: false);
         }
@@ -130,6 +109,8 @@ namespace Beacon.EditorTools
             light.intensity = intensity;
             light.range = range;
             light.shadows = shadows;
+            // Six shadow maps a point light: at the default tier two of them overflow URP's 2048 atlas and get cut down anyway.
+            SetFields(light.GetUniversalAdditionalLightData(), ("m_AdditionalLightsShadowResolutionTier", UniversalAdditionalLightData.AdditionalLightsShadowResolutionTierMedium));
             SetFields(light.gameObject.AddComponent<LightFlicker>(), ("noiseAmount", flicker), ("dropoutChancePerSecond", dropouts));
         }
     }

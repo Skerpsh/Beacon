@@ -46,14 +46,16 @@ namespace Beacon.Navigation
         {
             basePixels = printedMap.GetPixels32();
             pixels = (Color32[])basePixels.Clone();
-            canvas = new Texture2D(printedMap.width, printedMap.height, TextureFormat.RGBA32, false)
+            // Mipmapped: at arm's length the sheet shows fewer pixels than it has, and thin print would break up.
+            canvas = new Texture2D(printedMap.width, printedMap.height, TextureFormat.RGBA32, true)
             {
                 name = "PaperMapCanvas",
-                filterMode = FilterMode.Bilinear,
+                filterMode = FilterMode.Trilinear,
+                anisoLevel = 4,
                 wrapMode = TextureWrapMode.Clamp,
             };
             canvas.SetPixels32(pixels);
-            canvas.Apply(false);
+            canvas.Apply(true);
 
             block = new MaterialPropertyBlock();
             SetBrightness(LitBrightness);
@@ -140,7 +142,7 @@ namespace Beacon.Navigation
             // Uploading a 1024px texture every frame while sketching is wasteful; 20 Hz still feels live.
             if (!dirty || Time.unscaledTime < nextUpload) return;
             canvas.SetPixels32(pixels);
-            canvas.Apply(false);
+            canvas.Apply(true);
             dirty = false;
             nextUpload = Time.unscaledTime + 0.05f;
         }

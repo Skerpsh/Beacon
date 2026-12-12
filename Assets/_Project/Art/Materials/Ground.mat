@@ -11,8 +11,10 @@ Material:
   m_Shader: {fileID: 4800000, guid: c189713833019c332949b20c9ceb3ff8, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
-  m_ValidKeywords: []
-  m_InvalidKeywords: []
+  m_ValidKeywords:
+  - _GROUND_MASK
+  m_InvalidKeywords:
+  - _USEVERTEXCOLOR_ON
   m_LightmapFlags: 4
   m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 0
@@ -25,13 +27,36 @@ Material:
     m_TexEnvs:
     - _BaseMap:
         m_Texture: {fileID: 2800000, guid: 46daf5f9995368e2590f1a5b2c55af4c, type: 3}
-        m_Scale: {x: 160, y: 160}
+        m_Scale: {x: 420, y: 420}
+        m_Offset: {x: 0, y: 0}
+    - _FaceMap:
+        m_Texture: {fileID: 2800000, guid: 439c3540c3c05c31d85d7754fafed813, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _GravelMap:
+        m_Texture: {fileID: 2800000, guid: 94fd8cc263d99aa19af75093aba36dc1, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _GroundMask:
+        m_Texture: {fileID: 2800000, guid: e3a1a992ac741973fb476abe686b8af4, type: 3}
+        m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
+    - _FaceTiling: 0.12
+    - _GravelTiling: 0.25
+    - _GroundMaskOn: 1
+    - _Reflection: 0.85
+    - _RippleTiling: 0.09
+    - _UseVertexColor: 1
     - _VertexSnap: 1
+    - _WaterOn: 0
     m_Colors:
-    - _BaseColor: {r: 0.3, g: 0.34, b: 0.25, a: 1}
+    - _BaseColor: {r: 0.42, g: 0.44, b: 0.36, a: 1}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 0}
+    - _FaceColor: {r: 0.4, g: 0.4, b: 0.41, a: 1}
+    - _GravelColor: {r: 0.62, g: 0.58, b: 0.52, a: 1}
+    - _GroundMaskRect: {r: -1200, g: -1200, b: 0.00041666668, a: 0.00041666668}
+    - _TrackColor: {r: 0.42, g: 0.36, b: 0.28, a: 0.8}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

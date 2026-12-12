@@ -15,7 +15,7 @@ namespace Beacon.Rendering
         [SerializeField] RawImage output;
         [SerializeField, Range(120, 720)] int verticalResolution = 270;
         [Tooltip("Resolution while reading something held close (the map), so small print stays legible.")]
-        [SerializeField, Range(120, 1080)] int focusResolution = 540;
+        [SerializeField, Range(120, 1080)] int focusResolution = 720;
         [Tooltip("Strength of PS1-style vertex snapping in RetroLit materials.")]
         [SerializeField, Range(0f, 1f)] float vertexSnap = 1f;
 

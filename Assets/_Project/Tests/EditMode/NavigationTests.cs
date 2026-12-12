@@ -34,7 +34,7 @@ namespace Beacon.Tests
         [Test]
         public void FontCoversEverythingTheMapPrints()
         {
-            const string printed = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 -?.";
+            const string printed = "ABCDEFGHIJKLMNOPQRSTUVWXYZÅÄÖåäö0123456789 -?.";
             foreach (char c in printed) Assert.IsTrue(MapFont.Supports(c), $"missing glyph '{c}'");
         }
 

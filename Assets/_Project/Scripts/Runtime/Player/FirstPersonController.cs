@@ -44,6 +44,27 @@ namespace Beacon.Player
 
         public bool IsClimbing { get; private set; }
 
+        /// <summary>Development fly mode: no gravity, no collisions, moves where you look.</summary>
+        public bool Noclip
+        {
+            get => !body.enabled;
+            set
+            {
+                body.enabled = !value;
+                velocity = Vector3.zero;
+            }
+        }
+
+        public float NoclipSpeed { get; set; } = 20f;
+
+        /// <summary>Moves the player instantly, keeping physics in step.</summary>
+        public void Teleport(Vector3 feet)
+        {
+            transform.position = feet;
+            velocity = Vector3.zero;
+            Physics.SyncTransforms();
+        }
+
         void Awake()
         {
             body = GetComponent<CharacterController>();
@@ -55,6 +76,13 @@ namespace Beacon.Player
         {
             float dt = Time.deltaTime;
             Look(dt);
+
+            if (Noclip)
+            {
+                var direction = cameraPivot.forward * input.Move.y + transform.right * input.Move.x;
+                transform.position += Vector3.ClampMagnitude(direction, 1f) * (NoclipSpeed * (input.Sprint ? 4f : 1f) * dt);
+                return;
+            }
 
             ladderCooldown -= dt;
             var ladder = ladderCooldown > 0f ? null : FindLadder();
