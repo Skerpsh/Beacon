@@ -11,7 +11,7 @@ landline to dispatch. You find your way with a printed survey map, a compass and
 Grounded in the real world: real institutions, infrastructure and events. Invented: the valley and
 the company that owns the masts, Halcrest Infrastructure.
 
-- **Where:** a fictional forested valley in Jämtland/Härjedalen, Norrland, Sweden. Nearest real town: Östersund.
+- **Where:** Rödådalen, a fictional forested valley in Jämtland/Härjedalen, Norrland, Sweden. Nearest real town: Östersund.
 - **When:** November to December 2019. Short days, wet snow turning to frost, the moose hunt still on.
 - **Who:** Oskar Berg, early 20s, from Gothenburg. Fresh engineering graduate with no job offers, took a
   one-winter contract with Halcrest's Swedish arm to service masts due for demolition in spring. Silent
@@ -53,10 +53,21 @@ the phone. Name and gender still open.
 
 About 2 × 2 km, a basin closed by real Norrland geography, no invisible walls:
 
-- North and west: steep rock slopes and boulder fields.
-- East: a cold, fast river with one bridge carrying the only road out.
-- South: an open bog and a lake.
+- North and west: **Gråberget**, steep rock slopes and boulder fields.
+- East: **Rödån**, a cold, fast river with one bridge carrying the only road out.
+- South: **Stormyren**, an open bog, and the lake **Mörkvattnet**.
 - Inside: dense spruce plantations to steer the player.
+
+Place names (Swedish on the map and signs; dispatch mispronounces them off the ticket screen):
+
+| Name | Meaning | What |
+|---|---|---|
+| Rödådalen | "red river valley" | The valley; a quiet nod to the red lights |
+| Rödån | "red river" | The river with the bridge, east |
+| Lillsela | "little still water" | Per's empty village, by a calm stretch of Rödån |
+| Gråberget | "grey mountain" | Cliffs and boulder fields, north and west |
+| Stormyren | "the big bog" | The bog, south |
+| Mörkvattnet | "dark water" | The lake, south |
 
 Soft limits on top: the survey map ends at its border, and torch batteries, cold and daylight make
 long trips costly. **Leaving by the road is an ending**: Oskar can quit the job and drive away at any time.
@@ -123,7 +134,7 @@ All decided by actions, not words, which suits a silent hero.
   (defence radio-relay) mast, written off on paper after the Cold War cutbacks, but nobody cut the
   power: the bill is still paid automatically by some other office. Below it: a bunker, duty logs,
   1980s equipment.
-- **The predecessor: Per Ersson.** Born around 1975 in one of the valley's villages, now empty. Did his
+- **The predecessor: Per Ersson.** Born around 1975 in Lillsela, the valley's village, now empty. Did his
   military service as a signaller, so FFRL hardware is familiar to him; left for the city like everyone
   else, came back in his forties as a Halcrest contractor to hold Oskar's job last winter. He found
   `T-??`, got attached to it and kept its lights burning. Oskar's opposite: local, middle-aged, knows
