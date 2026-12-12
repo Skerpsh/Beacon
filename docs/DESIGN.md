@@ -3,8 +3,8 @@
 ## Pitch
 
 You are the new technician of District 7, a fog-bound valley full of relay masts. Every tower must keep
-its red obstruction lights burning. You work from a small keeper's hut with a bed, a stove and a
-landline to dispatch. You find your way with a printed survey map, a compass and your own pencil.
+its red obstruction lights burning. You work from a small keeper's hut with a bed, a stove, a
+landline to dispatch and an old computer on the same line. You find your way with a printed survey map, a compass and your own pencil.
 
 ## Setting
 
@@ -25,7 +25,8 @@ the company that owns the masts, Halcrest Infrastructure.
   fixed radio-relay network (FFRL) and old forest fire lookout towers (brandtorn). In 2019, Telia
   also started cutting off the copper phone network region by region, the hut's landline included.
 - **Language:** the whole game is in English (UI, subtitles, the dispatch voice). Signs, labels and
-  notes found in the world stay Swedish.
+  notes found in the world stay Swedish. The hut computer is the exception: everything on it is
+  English, from FYR/OS, which Fyrdata wrote for export, to Per's files.
 
 ## Dispatch
 
@@ -79,13 +80,15 @@ long trips costly. **Leaving by the road is an ending**: Oskar can quit the job 
 2. **Height is the thrill.** Climbing is slow, exposed and windy. The view from the top is the reward,
    and the deck is where you take bearings.
 3. **Quiet dread, no jump scares.** What you cannot see in the fog is scarier than anything you can.
-4. **Hands-on work.** Ladders, lamps, batteries, a pencil and a phone, not computers and menus.
+4. **Hands-on work.** Ladders, lamps, batteries, a pencil and a phone, not menus. The one computer is
+   an old box in the hut: slow, tied to the phone line, and it never shows where you are.
 
 ## Core loop
 
 1. Morning: at 07:30 the phone rings in the hut with the day's work orders; a missed call waits as
-   a voicemail. Some mornings it stays silent: no work that day, it is yours.
-2. Plan on the map: which towers, which route, what to carry (spare lamps, torch batteries).
+   a voicemail. Some mornings it stays silent: no work that day, it is yours. The old computer in
+   the hut prints the order sheet with each site's grid reference.
+2. Plan on the map: find the sites, choose the route and what to carry (spare lamps, torch batteries).
 3. Travel through the fog by map, compass and beacons. Annotate the map as you learn the land.
 4. Climb, repair, take bearings from the deck, find Per's traces.
 5. Get back before dark (daylight shrinks every week) and report by phone. The evening and the
@@ -125,6 +128,73 @@ The clock never jumps: sleep only makes it run faster, so every day of the contr
   falls asleep where he stands and wakes hours later, cold, in the dark. No hallucinations: the
   world itself does not shift.
 - **Saving.** Lying down in the bed saves the game; loading puts Oskar back in that bed.
+
+## The hut computer
+
+A beige Fyrdata FD 520 from 1998 stands on the desk in the hut. It has a 14-inch CRT, a Swedish
+keyboard, a dot-matrix printer and an external modem on the copper line it shares with the phone.
+There is a Teracom asset sticker on the case: Halcrest inherited the PC with the sites and never
+replaced it. It runs FIELD TERMINAL 2.1, the relay network's text-mode client, on Fyrdata's own
+operating system, FYR/OS.
+
+- **FYR/OS** ("fyr" is Swedish for lighthouse).
+  - **The maker.** Fyrdata AB of Sundsvall (1971–2002) built rugged computers for Televerket, later
+    Teracom, and for the defence's radio-relay network, and wrote its own system for them, in
+    English so that it could be sold abroad. This machine has version 4.2 from 1997. Nobody has
+    supported it since Fyrdata went bankrupt.
+  - **Booting.** It boots to a lighthouse drawn in text characters. Since 2017 Halcrest's login banner
+    follows: "PROPERTY OF HALCREST INFRASTRUCTURE. UNAUTHORIZED ACCESS PROHIBITED."
+  - **Two layers.** Daily work goes through Halcrest's numbered menus. Underneath is the command
+    line, `FYR>`, with commands such as LIST, SHOW, PRINT, DIAL, LOG and RECOVER.
+  - **Per's note.** A sticky note on the monitor, in Per's handwriting, lists the commands he used
+    and the switches he found useful.
+- **The same system in the bunker (Act 2).** The light controller under `T-??` is a 1980s Fyrdata
+  cabinet running FYR/OS 1.3. Its commands are the ones learned at the hut desk. That is how Oskar
+  reads its log (LOG) and sees what Per changed.
+
+- **Sitting down.** Hold E at the desk and the view moves to the screen. The screen stays part of
+  the room: 80 × 25 text, no overlay. Number keys and Enter pick menu items. Typing is only for a
+  password or a command. Esc stands up. The clock keeps running.
+- **A slow machine.** A cold boot takes about 20 seconds, with POST beeps and a disk check. At night
+  the screen's glow lights the hut, and the fan hums under the wind.
+- **Online means the line is busy.** Anything new needs a dial-up to the network's gateway: modem
+  screech, half a minute. While the PC is online the phone cannot ring. A dispatch call gets the
+  busy tone and becomes a voicemail.
+- **The order sheet.** It has the details the voice skips:
+  - ticket number and site code;
+  - the site's grid reference;
+  - fault code and due date;
+  - access notes ("ladder cage damaged above 30 m").
+
+  The dot-matrix prints the sheet. It goes into the satchel and is read next to the map, and
+  plotting the grid reference is the player's job. This replaces the fax idea.
+- **The alarm board.** Every District 7 site with its state: OK, LAMP FAULT, MAINS FAULT or NO DATA.
+  A repaired tower clears on the next dial-up. The board shows whether a fix held and what broke
+  during the day, but never where the player is.
+- **SMHI forecast.** Tomorrow's wind, temperature and snow for Jämtland, with the class 1–3 warnings
+  SMHI used in 2019. High wind makes the climbs harder, and it says when snow is coming.
+- **Mail.** Halcrest's mailbox is all automated:
+  - timesheet reminders;
+  - a safety course whose video will not play;
+  - the demolition schedule;
+  - Per's record ("Equipment not returned: phone, district map").
+
+  Life from home comes by phone on the tower decks. The computer is only work.
+- **Per's account (Act 2).** The PC has two logins: the shared FIELD and PERSSON, which is locked.
+  The password is somewhere in the hut, in his calendar or his book. His account holds:
+  - notes and trip logs;
+  - bearings to a light he calls "the old one";
+  - a letter never sent;
+  - deleted files that RECOVER brings back;
+  - file dates long after he "ended assignment early" in February.
+
+  In the site list he added a row that Halcrest's register does not have. It has no code, only a
+  grid reference, and its lamps were replaced in October 2019.
+- **The 03:12 call** (night disturbances, Act 2). The NOC has no record of it, but the modem's own
+  log does.
+- **The line goes dead (Act 3).** When the copper is cut after the last call, the modem finds no
+  dial tone. The PC still boots and Per's files stay, but nothing new comes in.
+- **Open:** can Oskar delete Per's row before he leaves, so that Halcrest never finds `T-??`?
 
 ## Structure
 
@@ -177,7 +247,8 @@ All decided by actions, not words, which suits a silent hero.
   the lamps on `T-??` are fresh.
 - **How Per appears** (traces only): his signatures and dates on the service sheets in each tower's
   cabinet, marker notes inside panel doors, his own pencil-marked map to compare with Oskar's, things
-  left in the hut (a book, a mug, a calendar with marks), his dead phone at the camp by `T-??` (charge
+  left in the hut (a book, a mug, a calendar with marks, his account and a sticky note on the
+  computer), his dead phone at the camp by `T-??` (charge
   it in the hut to see his photos), and the cold records dispatch reads out (equipment never returned).
 - **The wrong rhythm.** He reprogrammed the mast's light controller: its lights blink Swedish Morse
   for **`JAG STANNAR`** ("I'm staying"). It answers whether he left and explains nothing: stayed in
@@ -199,8 +270,8 @@ the world itself does not shift.
 
 Work, so that 47 days do not repeat:
 
-- **Fax.** Work orders also come out of a fax in the hut: paper to carry, with ticket number, site
-  and fault. Oskar signs each tower's service sheet under Per's name. The fax dies with the copper line.
+- **Signing the sheets.** Oskar signs each tower's service sheet under Per's name. (The paper work
+  orders of the old fax idea now come from the hut computer's printer.)
 - **More kinds of order:** a breaker or fuse in the power cabinet at the foot of the mast (no climb);
   ice on the lamp housings in December (climb and knock it off); meter readings phoned in; a photo
   of the panel sent from the deck, where there is signal; a night survey ("from T-04, report which
@@ -245,9 +316,9 @@ The valley over the weeks:
 | 0.1 | One failed tower at night in fog: walk, flashlight, climb, repair the beacon. |
 | 0.2 | Paper map with pencil, compass and bearings, four serviceable towers, day/night, hut base (phone dispatcher, bed), spare lamps and torch batteries. |
 | 0.3 | **The valley.** Norrland basin, 2 × 2 km: dense forest cheap enough for an iGPU, cliffs and boulder fields, river with the bridge and road out, bog and lake, spruce plantations. ~10 towers, Swedish signage, map re-baked from the new world. |
-| 0.4 | **Act 1 slice.** Calendar from November to Christmas with shrinking daylight, dispatch work orders on most days, sleep that fast-forwards the clock, fatigue, save/load, phone signal and texts on tower decks, service sheets with Per's signatures, first sighting of `T-??`. |
-| 0.5 | **Act 2.** Snow and worse weather, Per's traces (panel notes, hut items, his map, the empty village), triangulating `T-??`, the bunker, the controller, Morse and its log. |
-| 0.6 | **Act 3 and endings.** Switching towers off, Per's camp and phone photos, the last call, driving out by the road, all four endings. |
+| 0.4 | **Act 1 slice.** Calendar from November to Christmas with shrinking daylight, dispatch work orders on most days, the hut computer (order sheets with grid references, alarm board, SMHI forecast, mail, dial-up on the phone line), sleep that fast-forwards the clock, fatigue, save/load, phone signal and texts on tower decks, service sheets with Per's signatures, first sighting of `T-??`. |
+| 0.5 | **Act 2.** Snow and worse weather, Per's traces (panel notes, hut items, his map, his account on the hut computer, the empty village), triangulating `T-??`, the bunker, the controller, Morse and its log. |
+| 0.6 | **Act 3 and endings.** Switching towers off, Per's camp and phone photos, the last call and the dead line, driving out by the road, all four endings. |
 | 1.0 | **Polish.** Sound and the dispatch voice, Swedish signage pass, localization, performance on target hardware. |
 
 ## Technical direction

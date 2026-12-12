@@ -61,9 +61,9 @@ See [docs/DESIGN.md](docs/DESIGN.md) for the full concept.
 | 0.1 | One failed tower at night in fog: walk, flashlight, climb, repair the beacon. | ✅ |
 | 0.2 | Paper map with pencil, compass and bearings, four serviceable towers, day/night, hut base (phone dispatcher, bed), spare lamps and torch batteries. | ✅ |
 | 0.3 | **The valley.** Norrland basin, 2 × 2 km: dense forest cheap enough for an iGPU, cliffs and boulder fields, river with the bridge and road out, bog and lake, spruce plantations. ~10 towers, Swedish signage, map re-baked from the new world. | ✅ |
-| 0.4 | **Act 1 slice.** Calendar from November to Christmas with shrinking daylight, dispatch work orders on most days, sleep that fast-forwards the clock, fatigue, save/load, phone signal and texts on tower decks, service sheets with Per's signatures, first sighting of `T-??`. | ⏳ |
-| 0.5 | **Act 2.** Snow and worse weather, Per's traces (panel notes, hut items, his map, the empty village), triangulating `T-??`, the bunker, the controller, Morse and its log. | |
-| 0.6 | **Act 3 and endings.** Switching towers off, Per's camp and phone photos, the last call, driving out by the road, all four endings. | |
+| 0.4 | **Act 1 slice.** Calendar from November to Christmas with shrinking daylight, dispatch work orders on most days, the hut computer (order sheets with grid references, alarm board, SMHI forecast, mail, dial-up on the phone line), sleep that fast-forwards the clock, fatigue, save/load, phone signal and texts on tower decks, service sheets with Per's signatures, first sighting of `T-??`. | ⏳ |
+| 0.5 | **Act 2.** Snow and worse weather, Per's traces (panel notes, hut items, his map, his account on the hut computer, the empty village), triangulating `T-??`, the bunker, the controller, Morse and its log. | |
+| 0.6 | **Act 3 and endings.** Switching towers off, Per's camp and phone photos, the last call and the dead line, driving out by the road, all four endings. | |
 | 1.0 | **Polish.** Sound and the dispatch voice, Swedish signage pass, localization, performance on target hardware. | |
 
 ## Requirements
