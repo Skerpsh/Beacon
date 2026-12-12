@@ -136,6 +136,109 @@ namespace Beacon.EditorTools
                 Mathf.PerlinNoise(seed + Mathf.Cos(u) * scale, seed + Mathf.Sin(u) * scale + Mathf.Cos(v) * scale + Mathf.Sin(v) * scale);
         }
 
+        static readonly int[] Bayer4 = { 0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5 };
+
+        /// <summary>The game icon: a banded mast with its beacon lit against a dusk sky, drawn at 32 px and scaled up 8x.</summary>
+        public static Texture2D Icon()
+        {
+            Directory.CreateDirectory(TextureDir);
+            return Save("Icon", IconTexture());
+        }
+
+        static Texture2D IconTexture()
+        {
+            const int size = 32, scale = 8, top = 25;
+            var red = new Color(0.66f, 0.17f, 0.1f);
+            var white = new Color(0.8f, 0.78f, 0.74f);
+            var steel = new Color(0.22f, 0.22f, 0.25f);
+            var dark = new Color(0.1f, 0.1f, 0.12f);
+            var pixels = new Color[size * size]; // row 0 is the bottom
+
+            void Put(int x, int y, Color color)
+            {
+                if (x is >= 0 and < size && y is >= 0 and < size) pixels[y * size + x] = color;
+            }
+
+            void Blend(int x, int y, Color color, float amount)
+            {
+                if (x is >= 0 and < size && y is >= 0 and < size) pixels[y * size + x] = Color.Lerp(pixels[y * size + x], color, amount);
+            }
+
+            float Left(float y) => Mathf.Lerp(8.5f, 13.5f, y / top);
+            float Right(float y) => Mathf.Lerp(22.5f, 17.5f, y / top);
+
+            // Dusk sky, darker overhead, with the screen's own 4x4 ordered dither and 24 steps.
+            for (int y = 0; y < size; y++)
+            for (int x = 0; x < size; x++)
+            {
+                var sky = Color.Lerp(new Color(0.24f, 0.19f, 0.22f), new Color(0.06f, 0.07f, 0.11f), y / (size - 1f));
+                float threshold = Bayer4[(y & 3) * 4 + (x & 3)] / 16f;
+                pixels[y * size + x] = new Color(Mathf.Floor(sky.r * 24f + threshold) / 24f,
+                    Mathf.Floor(sky.g * 24f + threshold) / 24f, Mathf.Floor(sky.b * 24f + threshold) / 24f);
+            }
+
+            // One brace per segment, leaning the other way each time, behind the legs.
+            for (int segment = 0; segment * 5 < top; segment++)
+            {
+                int y0 = segment * 5;
+                for (int t = 0; t <= 5; t++)
+                {
+                    float from = segment % 2 == 0 ? Left(y0) : Right(y0);
+                    float to = segment % 2 == 0 ? Right(y0 + 5) : Left(y0 + 5);
+                    Put(Mathf.RoundToInt(Mathf.Lerp(from, to, t / 5f)), y0 + t, steel);
+                }
+            }
+
+            // Red and white legs narrowing upwards, a girt every five pixels, the deck and the lamp post.
+            for (int y = 0; y <= top; y++)
+            {
+                var band = y / 4 % 2 == 0 ? red : white;
+                Put(Mathf.RoundToInt(Left(y)), y, band);
+                Put(Mathf.RoundToInt(Right(y)), y, band);
+                if (y % 5 == 0)
+                    for (int x = Mathf.RoundToInt(Left(y)); x <= Mathf.RoundToInt(Right(y)); x++)
+                        Put(x, y, Color.Lerp(band, Color.black, 0.2f));
+            }
+            for (int y = top + 1; y <= top + 2; y++)
+            for (int x = Mathf.RoundToInt(Left(top)) - 1; x <= Mathf.RoundToInt(Right(top)) + 1; x++)
+                Put(x, y, dark);
+            Put(15, top + 3, dark);
+            Put(16, top + 3, dark);
+
+            // The beacon, glowing through the dusk, and the two steady lights halfway up.
+            for (int y = 0; y < size; y++)
+            for (int x = 0; x < size; x++)
+            {
+                float distance = (x - 15.5f) * (x - 15.5f) + (y - top - 4.5f) * (y - top - 4.5f);
+                Blend(x, y, new Color(1f, 0.32f, 0.2f), Mathf.Exp(-distance / 9f) * 0.9f);
+            }
+            for (int x = 15; x <= 16; x++)
+            for (int y = top + 4; y <= top + 5; y++)
+                Put(x, y, new Color(1f, 0.6f, 0.48f));
+            foreach (int x in new[] { Mathf.RoundToInt(Left(12)) - 1, Mathf.RoundToInt(Right(12)) + 1 })
+            {
+                foreach (var (dx, dy) in new[] { (1, 0), (-1, 0), (0, 1), (0, -1) })
+                    Blend(x + dx, 12 + dy, new Color(1f, 0.3f, 0.18f), 0.35f);
+                Put(x, 12, new Color(0.95f, 0.3f, 0.18f));
+            }
+
+            // Spruce tops along the bottom.
+            for (int x = 0; x < size; x++)
+            {
+                int height = 2 + Mathf.Max(0, 4 - Mathf.Abs((x + 1) % 7 - 3) * 2);
+                for (int y = 0; y < height; y++) Put(x, y, new Color(0.03f, 0.05f, 0.045f));
+            }
+
+            var texture = new Texture2D(size * scale, size * scale, TextureFormat.RGBA32, false);
+            var scaled = new Color[size * scale * size * scale];
+            for (int y = 0; y < size * scale; y++)
+            for (int x = 0; x < size * scale; x++)
+                scaled[y * size * scale + x] = pixels[y / scale * size + x / scale];
+            texture.SetPixels(scaled);
+            texture.Apply();
+            return texture;
+        }
+
         static Texture2D Save(string name, Texture2D texture)
         {
             int size = texture.width;

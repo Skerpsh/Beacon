@@ -116,7 +116,7 @@ namespace Beacon.Dev
             int column = Mathf.FloorToInt((position.x + Valley.Half) / 200f);
             int row = Mathf.FloorToInt((Valley.Half - position.z) / 200f) + 1;
             string cell = column is >= 0 and < 10 && row is >= 1 and <= 10 ? $"{(char)('A' + column)}{row}" : "off map";
-            string status = $"DEV  {fps:0} fps  {DayNightCycle.FormatDate(cycle.Date)} {DayNightCycle.Format(cycle.Hour)}" +
+            string status = $"DEV {Application.version}  {fps:0} fps  {DayNightCycle.FormatDate(cycle.Date)} {DayNightCycle.Format(cycle.Hour)}" +
                             $"  fatigue {fatigue.Level * 100f:0}%  {cell}  ({position.x:0}, {position.z:0})" +
                             (controller.Noclip ? "  FLYING" : "") + (lastJump.Length > 0 ? $"  last jump: {lastJump}" : "");
 

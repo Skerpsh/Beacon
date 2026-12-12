@@ -73,8 +73,12 @@ See [docs/DESIGN.md](docs/DESIGN.md) for the full concept.
 
 ## Getting started
 
+To play without Unity, take a development build for Windows or Linux from
+[Releases](https://github.com/Skerpsh/Beacon/releases). To work on it:
+
 1. Open the project folder in Unity Hub.
 2. Open `Assets/_Project/Scenes/Prototype.unity` and press Play.
+3. **Beacon → Build Development Players** makes the Windows and Linux builds in `Builds/<version>/`.
 
 The prototype scene is **generated from code**. To rebuild it after changing the builder, use
 **Beacon → Rebuild Prototype Scene** in the editor menu. Edit the
@@ -139,7 +143,7 @@ Assets/_Project/
       World/        Valley (terrain, water, roads and forest as math), Forest (instanced trees),
                     Tower, BeaconLight, Ladder, TowerControlPanel, DayNightCycle (clock and calendar),
                     Dispatcher + DispatchPhone, Bed + AlarmClock, SaveGame, SupplyCache, LightFlicker
-    Editor/       Beacon.Editor assembly: project setup, scene builder, map baker
+    Editor/       Beacon.Editor assembly: project setup, scene builder, map baker, player builds
   Tests/EditMode/ Unit tests
 ```
 
