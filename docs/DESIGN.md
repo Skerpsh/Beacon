@@ -8,19 +8,46 @@ landline to dispatch. You find your way with a printed survey map, a compass and
 
 ## Setting
 
-Grounded in the real world: real institutions, infrastructure and events, only the valley itself is invented.
+Grounded in the real world: real institutions, infrastructure and events. Invented: the valley and
+the company that owns the masts, Halcrest Infrastructure.
 
 - **Where:** a fictional forested valley in Jämtland/Härjedalen, Norrland, Sweden. Nearest real town: Östersund.
 - **When:** November to December 2019. Short days, wet snow turning to frost, the moose hunt still on.
 - **Who:** Oskar Berg, early 20s, from Gothenburg. Fresh engineering graduate with no job offers, took a
-  one-winter contract from a staffing agency to service masts due for demolition in spring. Silent
+  one-winter contract with Halcrest's Swedish arm to service masts due for demolition in spring. Silent
   protagonist, no hidden personal reason: it is just a job.
 - **No other people.** The only voice is dispatch on the hut's landline. Everyone else exists as traces:
   texts that arrive when Oskar gets signal on a tower deck, empty houses, notes, distant gunshots.
 - **The towers:** a 1970s Televerket radio-relay network (Televerket's broadcast side became Teracom
-  in 1992), now unprofitable and being wound down. Real background layers to draw on: the defence's
+  in 1992). In 2017 the US tower company **Halcrest Infrastructure** bought the package as an asset
+  (site leases, land, scrap); in Norrland it does not pay, so it is kept alive until demolition in
+  spring. Internally it is *Halcrest — Region SE-North, District 7*. Real background layers to draw on: the defence's
   fixed radio-relay network (FFRL) and old forest fire lookout towers (brandtorn). In 2019, Telia
   also started cutting off the copper phone network region by region, the hut's landline included.
+- **Language:** the whole game is in English (UI, subtitles, the dispatch voice). Signs, labels and
+  notes found in the world stay Swedish.
+
+## Dispatch
+
+The only voice in the game: a night-shift operator at Halcrest's Network Operations Center in the US.
+Morning in Sweden is the middle of the night there, so it is a tired stranger reading tickets into
+the phone. Name and gender still open.
+
+- **Cold, almost a robot.** Ticket numbers and system phrasing ("Work order 4417. Site T-04, lamp
+  fault. Due today. Report on completion."). Never asks how Oskar is, does not react to his silence:
+  waits out the pause and moves on. Mispronounces Swedish place names read off the screen.
+- **Speaking to a silent hero.** Oskar answers by actions: picking up or not, doing the job or not.
+  A missed call leaves an identical voicemail.
+- **Behind the voice:** an open-plan office at night, keyboards, someone laughing off-mic. The only
+  sound of living people in the game, and none of it is for Oskar.
+- **Jobs come from alarms.** Obstruction-light faults raise alarms in the NOC; that is where each work
+  order comes from. `T-??` is not in Halcrest's asset register, so dispatch knows nothing about it.
+- **Per is just data:** "Previous contractor ended assignment early, 2019-02-11. Equipment not
+  returned: phone, district map. If found, leave in the box at the bridge." Cold, and a lead.
+- **Act 3:** decommissioning is a list of work orders: "confirm switch-off".
+- **Last call:** "Your assignment ends 2019-12-20. Leave the keys in the box at the bridge. The line
+  will be disconnected. Happy holidays."
+- Open: does the voice crack once (a single off-script line in the last call) or stay a machine to the end?
 
 ## World bounds
 
@@ -98,16 +125,16 @@ All decided by actions, not words, which suits a silent hero.
   1980s equipment.
 - **The predecessor: Per Ersson.** Born around 1975 in one of the valley's villages, now empty. Did his
   military service as a signaller, so FFRL hardware is familiar to him; left for the city like everyone
-  else, came back in his forties through the same agency to hold Oskar's job last winter. He found
+  else, came back in his forties as a Halcrest contractor to hold Oskar's job last winter. He found
   `T-??`, got attached to it and kept its lights burning. Oskar's opposite: local, middle-aged, knows
   the forest without a map; for him the valley being switched off is home being switched off.
-- **The dates don't add up.** Per officially "left early" in February 2019; dispatch says no more.
+- **The dates don't add up.** Per officially "ended assignment early" on 2019-02-11; dispatch says no more.
   But the controller log's last entry is from October 2019, weeks before Oskar arrives. That is why
   the lamps on `T-??` are fresh.
 - **How Per appears** (traces only): his signatures and dates on the service sheets in each tower's
   cabinet, marker notes inside panel doors, his own pencil-marked map to compare with Oskar's, things
   left in the hut (a book, a mug, a calendar with marks), his dead phone at the camp by `T-??` (charge
-  it in the hut to see his photos), and dispatch's slips ("the last guy also...").
+  it in the hut to see his photos), and the cold records dispatch reads out (equipment never returned).
 - **The wrong rhythm.** He reprogrammed the mast's light controller: its lights blink Swedish Morse
   for **`JAG STANNAR`** ("I'm staying"). It answers whether he left and explains nothing: stayed in
   the valley, in the forest, alive? For Oskar it becomes his own question.
