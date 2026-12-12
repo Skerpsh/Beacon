@@ -30,7 +30,6 @@ namespace Beacon.EditorTools
         static readonly Color32 Contour = new(160, 112, 72, 255);
         static readonly Color32 IndexContour = new(122, 80, 48, 255);
         static readonly Color32 Forest = new(206, 214, 176, 255);
-        static readonly Color32 Plantation = new(176, 192, 150, 255);
         static readonly Color32 Open = new(236, 220, 170, 255);
         static readonly Color32 WaterFill = new(168, 196, 206, 255);
         static readonly Color32 WaterInk = new(52, 98, 140, 255);
@@ -201,7 +200,6 @@ namespace Beacon.EditorTools
             Cover.Open => Open,
             // Bog: open ground with short blue dashes, as on Swedish terrain maps.
             Cover.Bog => y % 6 == 0 && x % 8 < 5 ? WaterInk : Open,
-            Cover.Plantation => (x + y) % 5 == 0 ? Forest : Plantation,
             _ => Forest,
         };
 

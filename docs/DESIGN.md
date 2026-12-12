@@ -57,7 +57,7 @@ About 2 × 2 km, a basin closed by real Norrland geography, no invisible walls:
 - North and west: **Gråberget**, rock faces in steps with wooded ledges, scree and boulder fields below; Rödån comes down out of it through a gorge.
 - East: **Rödån**, a cold, fast river under a rock bluff; one bridge and a cutting blasted through the rock carry the only road out.
 - South: **Stormyren**, an open bog of hummocks and pools, and the lake **Mörkvattnet** with its wooded islets.
-- Inside: dense spruce plantations to steer the player.
+- Inside: natural forest of spruce and pine, thinning towards the bog and the rock faces.
 
 Place names (Swedish on the map and signs; dispatch mispronounces them off the ticket screen):
 

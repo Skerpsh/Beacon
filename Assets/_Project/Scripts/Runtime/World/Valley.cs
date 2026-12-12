@@ -8,7 +8,6 @@ namespace Beacon.World
     {
         Forest,
         Open,
-        Plantation,
         Bog,
         Water,
     }
@@ -145,12 +144,6 @@ namespace Beacon.World
             (new Vector2(380f, 560f), new Vector2(110f, 150f), 5f),
         };
 
-        static readonly (Vector2 center, Vector2 size, float angle)[] Plantations =
-        {
-            (new Vector2(-300f, 30f), new Vector2(130f, 80f), 10f),
-            (new Vector2(110f, 260f), new Vector2(90f, 150f), -25f),
-            (new Vector2(40f, -640f), new Vector2(140f, 90f), 0f),
-        };
 
         static readonly Vector2 BogCenter = new(-300f, -620f);
         static readonly Vector2 BogRadii = new(330f, 130f);
@@ -408,7 +401,6 @@ namespace Beacon.World
             float depth = WaterDepth(x, z);
             if (depth > 0f) return InBog(x, z) && depth < WadeDepth ? Cover.Bog : Cover.Water;
             if (InBog(x, z)) return Cover.Bog;
-            if (InAny(Plantations, x, z)) return Cover.Plantation;
             if (InAny(ClearCuts, x, z) || InPad(x, z, 0f) || TryNearestRoad(x, z, out var road) && road.Distance < road.Road.Flat) return Cover.Open;
             return Cover.Forest;
         }

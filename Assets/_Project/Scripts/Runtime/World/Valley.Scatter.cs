@@ -58,7 +58,6 @@ namespace Beacon.World
                     continue;
                 }
                 if (roll > 0.85f) continue; // every kind below uses a smaller roll, so this thins the forest for free
-                if (InAny(Plantations, px, pz)) continue;
                 if (InBog(px, pz))
                 {
                     if (roll < 0.08f && depth < -0.05f) Add(result, BogPine, px, pz, Mathf.Lerp(0.6f, 1.1f, size), yaw);
@@ -77,19 +76,6 @@ namespace Beacon.World
                 else Add(result, Spruce, px, pz, Mathf.Lerp(0.9f, 1.6f, size), yaw);
             }
 
-            // Plantations: young spruce in planted rows, too dense to push through.
-            foreach (var (center, areaSize, angle) in Plantations)
-            {
-                const float row = 2.4f;
-                for (float v = -areaSize.y * 0.5f; v < areaSize.y * 0.5f; v += row)
-                for (float u = -areaSize.x * 0.5f; u < areaSize.x * 0.5f; u += row)
-                {
-                    var p = center + Rotate(new Vector2(u + (Next() - 0.5f) * 0.6f, v + (Next() - 0.5f) * 0.6f), angle);
-                    float size = Next(), yaw = Next() * 360f;
-                    if (WaterDepth(p.x, p.y) > -0.25f || Cleared(p.x, p.y)) continue;
-                    Add(result, YoungSpruce, p.x, p.y, Mathf.Lerp(0.6f, 0.85f, size), yaw);
-                }
-            }
             return result;
         }
 
