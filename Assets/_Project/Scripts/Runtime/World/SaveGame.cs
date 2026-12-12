@@ -25,9 +25,9 @@ namespace Beacon.World
             public int spareLamps, batteries;
             public string[] failedTowers = Array.Empty<string>();
             public string[] emptiedCaches = Array.Empty<string>();
-            public int assignment;
-            public bool assignmentDone;
-            public string[] sightings = Array.Empty<string>();
+            public WorkOrder[] orders = Array.Empty<WorkOrder>();
+            public int plannedDay, nextTicket, callDay = -1;
+            public float callHour;
             public PaperMap.SavedMark[] marks = Array.Empty<PaperMap.SavedMark>();
         }
 
@@ -68,7 +68,7 @@ namespace Beacon.World
 
         public void Save()
         {
-            var (assignment, done, sightings) = dispatcher.Progress;
+            var (orders, plannedDay, nextTicket, callDay, callHour) = dispatcher.State;
             var data = new Data
             {
                 version = Version,
@@ -81,9 +81,11 @@ namespace Beacon.World
                 batteries = inventory.Count(Item.Battery),
                 failedTowers = Tower.All.Where(t => t.State == TowerState.Failed).Select(t => t.Id).ToArray(),
                 emptiedCaches = FindObjectsByType<SupplyCache>(FindObjectsSortMode.None).Where(c => c.Emptied).Select(c => c.Key).ToArray(),
-                assignment = assignment,
-                assignmentDone = done,
-                sightings = sightings,
+                orders = orders,
+                plannedDay = plannedDay,
+                nextTicket = nextTicket,
+                callDay = callDay,
+                callHour = callHour,
                 marks = map.SaveMarks(),
             };
 
@@ -121,7 +123,7 @@ namespace Beacon.World
             }
             data.failedTowers ??= Array.Empty<string>();
             data.emptiedCaches ??= Array.Empty<string>();
-            data.sightings ??= Array.Empty<string>();
+            data.orders ??= Array.Empty<WorkOrder>();
             data.marks ??= Array.Empty<PaperMap.SavedMark>();
 
             // Asleep first: the screen is dark while the valley is put back as it was.
@@ -135,8 +137,8 @@ namespace Beacon.World
                 tower.SetState(data.failedTowers.Contains(tower.Id) ? TowerState.Failed : TowerState.Operational);
             foreach (var cache in FindObjectsByType<SupplyCache>(FindObjectsSortMode.None))
                 cache.Emptied = data.emptiedCaches.Contains(cache.Key);
-            // After the towers, whose changes make the dispatcher re-check its assignment.
-            dispatcher.Restore(data.assignment, data.assignmentDone, data.sightings);
+            // After the towers: an old save's dark towers become its open orders.
+            dispatcher.Restore(data.orders, data.plannedDay, data.nextTicket, data.callDay, data.callHour);
             map.LoadMarks(data.marks);
         }
     }

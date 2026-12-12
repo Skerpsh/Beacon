@@ -104,11 +104,16 @@ from it, so the map always matches the world.
 | Map: hold closer or farther | Mouse wheel | |
 | Compass: take bearing | LMB | |
 | Release cursor | Esc (click to recapture) | Start |
+| Quit | Shift+Esc | |
 
 In the editor and development builds there are shortcuts for testing: **F1** help, **F2** fly through
 everything, **F3** day/night, **F4** next day (Shift: a week), **F5** new game (deletes the save),
 **F6** more tired (Shift: rested), **1–9** jump to places (bridge, Lillsela, bog, cliffs, `T-??`…), **0** next
 tower deck. A status line shows FPS, the date and time, fatigue and the map cell you are in.
+
+Dispatch calls the hut at 07:30 with the work orders raised by the night's faults; a missed call
+waits as a voicemail (the phone's lamp blinks), and on a calm night nothing breaks and the phone
+stays silent. An order closes once its tower is lit again; open ones are listed in the satchel.
 
 Days run from Monday 4 November 2019, an hour of real time each, with the daylight of that date near
 Östersund. Sleep in the hut's bed: the clock runs fast until you are rested, until the alarm clock by

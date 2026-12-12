@@ -68,8 +68,8 @@ namespace Beacon.Player
             stage = Stage;
         }
 
-        void OnEnable() => AlarmClock.Rang += OnAlarm;
-        void OnDisable() => AlarmClock.Rang -= OnAlarm;
+        void OnEnable() { AlarmClock.Rang += OnAlarm; Dispatcher.Rang += OnAlarm; }
+        void OnDisable() { AlarmClock.Rang -= OnAlarm; Dispatcher.Rang -= OnAlarm; }
 
         void Update()
         {

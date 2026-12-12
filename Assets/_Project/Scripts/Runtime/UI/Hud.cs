@@ -3,6 +3,8 @@ using Beacon.Interaction;
 using Beacon.Navigation;
 using Beacon.Player;
 using Beacon.World;
+using System.Linq;
+using UnityEngine.InputSystem;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -48,7 +50,6 @@ namespace Beacon.UI
             SaveGame.Saved += OnSaved;
             inventory.Changed += OnInventoryChanged;
             dispatcher.Spoke += OnDispatcherSpoke;
-            dispatcher.Completed += OnAssignmentCompleted;
             fatigue.StageChanged += OnStageChanged;
             fatigue.FellAsleep += OnFellAsleep;
             fatigue.WokeUp += OnWokeUp;
@@ -61,7 +62,6 @@ namespace Beacon.UI
             SaveGame.Saved -= OnSaved;
             inventory.Changed -= OnInventoryChanged;
             dispatcher.Spoke -= OnDispatcherSpoke;
-            dispatcher.Completed -= OnAssignmentCompleted;
             fatigue.StageChanged -= OnStageChanged;
             fatigue.FellAsleep -= OnFellAsleep;
             fatigue.WokeUp -= OnWokeUp;
@@ -81,12 +81,15 @@ namespace Beacon.UI
             Fade(notice, ref noticeTimer);
             Fade(subtitle, ref subtitleTimer);
 
+            if (Keyboard.current is { } keys && keys.escapeKey.wasPressedThisFrame && keys.shiftKey.isPressed) Application.Quit();
+
             satchel.text = input.SatchelHeld
                 ? $"WATCH  {DayNightCycle.FormatDate(cycle.Date)}  {DayNightCycle.Format(cycle.Hour)}\n" +
                   $"{fatigue.StageName.ToUpperInvariant()}\n" +
                   $"SPARE LAMPS  {inventory.Count(Item.SpareLamp)}\n" +
                   $"BATTERIES  {inventory.Count(Item.Battery)}\n" +
-                  $"TORCH  {Mathf.RoundToInt(flashlight.Charge * 100f)}%"
+                  $"TORCH  {Mathf.RoundToInt(flashlight.Charge * 100f)}%" +
+                  string.Concat(dispatcher.Open.Select(o => $"\nWO {o.ticket}  {o.site}  {Dispatcher.Due(o.due, cycle.Day).ToUpperInvariant()}"))
                 : string.Empty;
             bearing.text = compass.IsRaised ? $"BRG {Bearing.Format(compass.Heading)}" : string.Empty;
 
@@ -133,11 +136,6 @@ namespace Beacon.UI
         {
             subtitle.text = "DISPATCH:  " + line;
             subtitleTimer = 4f + line.Length * 0.05f;
-        }
-
-        void OnAssignmentCompleted(Assignment _)
-        {
-            if (dispatcher.CallWaiting) Notify("Job done. Call dispatch from the hut.");
         }
 
         void OnTowerChanged(Tower tower)

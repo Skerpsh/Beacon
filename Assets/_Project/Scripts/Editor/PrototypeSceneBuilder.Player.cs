@@ -40,23 +40,17 @@ namespace Beacon.EditorTools
                 ("fogDensity", DayCurve(0.021f, 0.016f, 0.011f, 0.017f)));
 
             var dispatcher = root.gameObject.AddComponent<Dispatcher>();
+            SetFields(dispatcher, ("cycle", cycle));
             WriteAssignments(dispatcher, new[]
             {
-                (ObjectiveKind.RepairTowers, new[] { "T-01" },
+                (0, new[] { "T-01" },
                     "Evening. This is dispatch, District 7. You're the new technician, welcome. First job is right outside: " +
-                    "T-01 has been dark since Tuesday. Spare lamps are in the crate by your door. Climb up, swap the lamp at " +
-                    "the control box, then call me back."),
-                (ObjectiveKind.RepairTowers, new[] { "T-02", "T-03" },
-                    "Good work. Two more went dark in the storm: T-02 out west and T-03 down south. Both are on your map, " +
+                    "T-01 has been dark since Tuesday. Spare lamps are in the crate by your door. Climb up and swap the lamp at " +
+                    "the control box."),
+                (1, new[] { "T-02", "T-03" },
+                    "Morning. Two more went dark in the storm: T-02 out west and T-03 down south. Both are on your map, " +
                     "use the grid and the beacons to find your way. Each has a service box at its foot. Take batteries, " +
                     "the fog gets thick out there."),
-                (ObjectiveKind.Triangulate, new[] { "T-??" },
-                    "A pilot called in an extra red light north-west of your hut, under Gråberget. We have no tower there on any chart. " +
-                    "Climb two different towers, take a compass bearing on that light from each deck and draw it on your map. " +
-                    "Where the lines cross, that's our stray. Call me when you have it."),
-                (ObjectiveKind.None, System.Array.Empty<string>(),
-                    "...You're sure about that spot? That's an old survey plot. Nothing should be standing there. " +
-                    "Get some rest. We'll talk tomorrow."),
             });
             root.gameObject.AddComponent<SaveGame>();
             return new Systems { Cycle = cycle, Dispatcher = dispatcher };
@@ -85,7 +79,7 @@ namespace Beacon.EditorTools
             new Keyframe(0.38f, day), new Keyframe(0.7f, day), new Keyframe(DayNightCycle.Sunset, dusk),
             new Keyframe(DayNightCycle.NightFalls, night), new Keyframe(1f, night));
 
-        static void WriteAssignments(Dispatcher dispatcher, (ObjectiveKind kind, string[] towers, string briefing)[] assignments)
+        static void WriteAssignments(Dispatcher dispatcher, (int day, string[] towers, string briefing)[] assignments)
         {
             var serialized = new SerializedObject(dispatcher);
             var list = serialized.FindProperty("assignments");
@@ -94,7 +88,7 @@ namespace Beacon.EditorTools
             {
                 var element = list.GetArrayElementAtIndex(i);
                 element.FindPropertyRelative("briefing").stringValue = assignments[i].briefing;
-                element.FindPropertyRelative("kind").enumValueIndex = (int)assignments[i].kind;
+                element.FindPropertyRelative("day").intValue = assignments[i].day;
                 var ids = element.FindPropertyRelative("towerIds");
                 ids.arraySize = assignments[i].towers.Length;
                 for (int k = 0; k < assignments[i].towers.Length; k++) ids.GetArrayElementAtIndex(k).stringValue = assignments[i].towers[k];

@@ -1,120 +1,179 @@
 using System;
 using System.Collections.Generic;
-using Beacon.Navigation;
+using System.Globalization;
+using System.Linq;
+using System.Text;
 using UnityEngine;
 
 namespace Beacon.World
 {
-    public enum ObjectiveKind
-    {
-        /// <summary>Done as soon as it is briefed.</summary>
-        None,
-        /// <summary>Every listed tower must be operational.</summary>
-        RepairTowers,
-        /// <summary>Bearings on the target tower taken from at least two different towers.</summary>
-        Triangulate,
-    }
-
+    /// <summary>A scripted call on a fixed day: its briefing and the towers it raises work orders for.</summary>
     [Serializable]
     public sealed class Assignment
     {
+        [Min(0)] public int day;
         [TextArea(3, 8)] public string briefing;
-        public ObjectiveKind kind;
         public string[] towerIds = Array.Empty<string>();
     }
 
+    /// <summary>One lamp fault to fix. It closes by itself once the tower is lit again: the alarm clears.</summary>
+    [Serializable]
+    public struct WorkOrder
+    {
+        public int ticket;
+        public string site;
+        public int issued, due;
+    }
+
     /// <summary>
-    /// The voice on the hut phone: hands out assignments one at a time and notices when they are done.
+    /// The voice on the hut phone. Overnight the network breaks on its own and the faults become work
+    /// orders; at 07:30 the phone rings with them, and a missed call waits as a voicemail. On a free day
+    /// nothing broke and, with nothing left open, the phone stays silent.
     /// </summary>
     public sealed class Dispatcher : MonoBehaviour
     {
+        public const int FirstTicket = 4417;
+        public const float CallHour = 7.5f;
+        /// <summary>How long the phone rings before the call goes to the voicemail, in game hours.</summary>
+        public const float RingHours = 0.25f;
+
+        [SerializeField] DayNightCycle cycle;
         [SerializeField] Assignment[] assignments = Array.Empty<Assignment>();
         [TextArea(2, 4)]
-        [SerializeField] string nothingNew = "Dispatch. Nothing new for you. Stay warm.";
+        [SerializeField] string nothingNew = "Dispatch, District 7. No open work orders. Stay warm.";
 
-        readonly HashSet<string> triangulatedFrom = new();
-        int index = -1;
+        readonly List<WorkOrder> orders = new();
+        int plannedDay = -1, nextTicket = FirstTicket, callDay = -1;
+        float callHour = CallHour;
+        bool wasRinging;
 
-        public Assignment Current => index >= 0 && index < assignments.Length ? assignments[index] : null;
-        public bool CurrentComplete { get; private set; }
-        /// <summary>True while the phone has something new to say.</summary>
-        public bool CallWaiting => index < 0 || (CurrentComplete && index < assignments.Length - 1);
-
-        /// <summary>Progress for the save file: which assignment, whether it is done, the sightings towards it.</summary>
-        public (int index, bool complete, string[] sightings) Progress => (index, CurrentComplete, new List<string>(triangulatedFrom).ToArray());
-
-        public void Restore(int savedIndex, bool complete, string[] sightings)
-        {
-            index = Mathf.Clamp(savedIndex, -1, assignments.Length - 1);
-            CurrentComplete = complete;
-            triangulatedFrom.Clear();
-            triangulatedFrom.UnionWith(sightings);
-        }
-
+        /// <summary>Fired when the phone starts to ring, loud enough to wake a sleeper.</summary>
+        public static event Action Rang;
         /// <summary>Fired with the line spoken on the phone.</summary>
         public event Action<string> Spoke;
-        public event Action<Assignment> Completed;
 
-        void OnEnable()
-        {
-            Tower.AnyStateChanged += OnTowerChanged;
-            HeldCompass.BearingTaken += OnBearingTaken;
-        }
+        /// <summary>Orders whose tower is still dark, overdue first.</summary>
+        public IEnumerable<WorkOrder> Open => Sorted(orders.Where(o => Tower.Find(o.site) is { State: TowerState.Failed }), cycle.Day);
 
-        void OnDisable()
-        {
-            Tower.AnyStateChanged -= OnTowerChanged;
-            HeldCompass.BearingTaken -= OnBearingTaken;
-        }
+        bool CallDue => callDay >= 0 && (cycle.Day > callDay || cycle.Hour >= callHour);
+        public bool Ringing => CallDue && cycle.Day == callDay && cycle.Hour < callHour + RingHours;
+        public bool HasVoicemail => CallDue && !Ringing;
 
-        /// <summary>Pick up the phone: brief the next assignment, or repeat the current one.</summary>
-        public void Call()
+        /// <summary>Everything the save file needs to put dispatch back as it was.</summary>
+        public (WorkOrder[] orders, int plannedDay, int nextTicket, int callDay, float callHour) State =>
+            (Open.ToArray(), plannedDay, nextTicket, callDay, callHour);
+
+        public void Restore(WorkOrder[] savedOrders, int savedPlannedDay, int savedNextTicket, int savedCallDay, float savedCallHour)
         {
-            if (CallWaiting)
+            orders.Clear();
+            if (savedNextTicket < FirstTicket)
             {
-                index++;
-                CurrentComplete = false;
-                triangulatedFrom.Clear();
-                Spoke?.Invoke(Current.briefing);
-                Evaluate();
+                // A save from before work orders: take the dark towers as open orders, plan from today on.
+                plannedDay = cycle.Day;
+                nextTicket = FirstTicket;
+                callDay = -1;
+                foreach (var tower in Tower.All.Where(t => t.Listed && t.State == TowerState.Failed).OrderBy(t => t.Id))
+                    orders.Add(new WorkOrder { ticket = nextTicket++, site = tower.Id, issued = plannedDay, due = plannedDay + 1 });
                 return;
             }
-            Spoke?.Invoke(Current == null || CurrentComplete ? nothingNew : Current.briefing);
+            orders.AddRange(savedOrders.Where(o => !string.IsNullOrEmpty(o.site)));
+            plannedDay = savedPlannedDay;
+            nextTicket = savedNextTicket;
+            callDay = savedCallDay;
+            callHour = savedCallHour;
         }
 
-        void OnTowerChanged(Tower _) => Evaluate();
-
-        void OnBearingTaken(BearingReading reading)
+        void Update()
         {
-            if (reading.Origin == null || reading.Sighted == null) return;
-            triangulatedFrom.Add(reading.Origin.Id + ">" + reading.Sighted.Id);
-            Evaluate();
+            while (plannedDay < cycle.Day) PlanDay(++plannedDay);
+
+            bool ringing = Ringing;
+            if (ringing && !wasRinging) Rang?.Invoke();
+            wasRinging = ringing;
         }
 
-        void Evaluate()
+        void PlanDay(int day)
         {
-            var current = Current;
-            if (current == null || CurrentComplete) return;
-
-            bool done = current.kind switch
+            orders.RemoveAll(o => Tower.Find(o.site) is not { State: TowerState.Failed });
+            var story = Array.Find(assignments, a => a.day == day);
+            var sites = story?.towerIds ?? Faults(day, Tower.All.Where(t => t.Listed && t.State == TowerState.Operational)
+                .Select(t => t.Id).OrderBy(id => id, StringComparer.Ordinal).ToList());
+            foreach (string id in sites)
             {
-                ObjectiveKind.None => true,
-                ObjectiveKind.RepairTowers => Array.TrueForAll(current.towerIds,
-                    id => Tower.Find(id) is { State: TowerState.Operational }),
-                ObjectiveKind.Triangulate => Array.TrueForAll(current.towerIds, CountSightings),
-                _ => false,
-            };
-            if (!done) return;
-            CurrentComplete = true;
-            Completed?.Invoke(current);
+                var tower = Tower.Find(id);
+                if (tower == null || orders.Any(o => o.site == id)) continue;
+                tower.SetState(TowerState.Failed);
+                orders.Add(new WorkOrder { ticket = nextTicket++, site = id, issued = day, due = day + 1 });
+            }
+            callDay = story != null || orders.Count > 0 ? day : -1;
+            // The first evening's call comes as Oskar walks in; every other one at half past seven.
+            callHour = day == 0 ? cycle.Hour : CallHour;
         }
 
-        bool CountSightings(string targetId)
+        /// <summary>Pick up the phone: the day's call or its voicemail, else what is still open.</summary>
+        public void Call()
         {
-            int origins = 0;
-            foreach (var entry in triangulatedFrom)
-                if (entry.EndsWith(">" + targetId)) origins++;
-            return origins >= 2;
+            if (callDay >= 0)
+            {
+                var story = Array.Find(assignments, a => a.day == callDay);
+                Spoke?.Invoke(Brief(story?.briefing, Open, cycle.Day));
+                callDay = -1;
+                return;
+            }
+            var open = Open.ToList();
+            Spoke?.Invoke(open.Count == 0 ? nothingNew : Brief(null, open, cycle.Day));
+        }
+
+        /// <summary>The line read out: the briefing, then each order, overdue first.</summary>
+        public static string Brief(string briefing, IEnumerable<WorkOrder> open, int today)
+        {
+            var text = new StringBuilder(string.IsNullOrEmpty(briefing) ? "Dispatch, District 7." : briefing);
+            foreach (var order in Sorted(open, today))
+                text.Append($" Work order {order.ticket}. Site {order.site}, lamp fault. {Due(order.due, today)}.");
+            return text.ToString();
+        }
+
+        static IEnumerable<WorkOrder> Sorted(IEnumerable<WorkOrder> open, int today) =>
+            open.OrderBy(o => o.due >= today).ThenBy(o => o.ticket);
+
+        public static string Due(int due, int today) => due < today
+            ? $"Overdue since {DayName(due)}"
+            : due == today ? "Due today" : due == today + 1 ? "Due tomorrow" : $"Due {DayName(due)}";
+
+        static string DayName(int day) => DayNightCycle.FirstDay.AddDays(day).ToString("dddd", CultureInfo.InvariantCulture);
+
+        /// <summary>
+        /// The night's faults, the same in every game: none on a free day, else one to three of
+        /// <paramref name="candidates"/>.
+        /// </summary>
+        public static string[] Faults(int day, IReadOnlyList<string> candidates)
+        {
+            if (IsFreeDay(day) || candidates.Count == 0) return Array.Empty<string>();
+            var pool = candidates.ToList();
+            var picked = new string[Mathf.Min(1 + (int)(Roll(day, 1) * 3f), pool.Count)];
+            for (int i = 0; i < picked.Length; i++)
+            {
+                int k = (int)(Roll(day, 2 + i) * pool.Count);
+                picked[i] = pool[k];
+                pool.RemoveAt(k);
+            }
+            return picked;
+        }
+
+        /// <summary>A calm night every three to six days, one day in four or five on average.</summary>
+        public static bool IsFreeDay(int day)
+        {
+            for (int free = 2 + (int)(Roll(0, 3) * 4f); free <= day; free += 3 + (int)(Roll(free, 3) * 4f))
+                if (free == day) return true;
+            return false;
+        }
+
+        /// <summary>A repeatable number in [0, 1) for a day and a purpose.</summary>
+        static float Roll(int day, int salt)
+        {
+            uint x = (uint)(day * 31 + salt) + 0x9e3779b9u;
+            x ^= x >> 16; x *= 0x7feb352du; x ^= x >> 15; x *= 0x846ca68bu; x ^= x >> 16;
+            return (x >> 8) / 16777216f; // 24 bits, so a float never rounds it up to 1
         }
     }
 }

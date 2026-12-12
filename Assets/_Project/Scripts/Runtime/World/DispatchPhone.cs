@@ -16,7 +16,7 @@ namespace Beacon.World
         AudioSource ringer;
         MaterialPropertyBlock block;
 
-        public string Prompt => dispatcher.CallWaiting ? "Answer the phone" : "Call dispatch";
+        public string Prompt => dispatcher.Ringing ? "Answer the phone" : dispatcher.HasVoicemail ? "Play the voicemail" : "Call dispatch";
         public bool CanInteract => true;
         public float HoldDuration => 0f;
 
@@ -34,12 +34,12 @@ namespace Beacon.World
 
         void Update()
         {
-            bool ringing = dispatcher.CallWaiting;
+            bool ringing = dispatcher.Ringing;
             if (ringing && !ringer.isPlaying) ringer.Play();
             else if (!ringing && ringer.isPlaying) ringer.Stop();
 
             if (callLamp == null) return;
-            bool lit = ringing && Mathf.Repeat(Time.time, 1f) < 0.5f;
+            bool lit = ringing ? Mathf.Repeat(Time.time, 1f) < 0.5f : dispatcher.HasVoicemail && Mathf.Repeat(Time.time, 2f) < 0.2f;
             block.SetColor(EmissionId, lit ? lampColor : Color.black);
             callLamp.SetPropertyBlock(block);
         }
