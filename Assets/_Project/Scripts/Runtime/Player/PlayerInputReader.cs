@@ -30,6 +30,8 @@ namespace Beacon.Player
 
         /// <summary>Set while asleep or nodding off: every gameplay read is neutral, only <see cref="WakePressed"/> works.</summary>
         public bool Blocked { get; set; }
+        /// <summary>Set while seated at the hut computer: the keys go to its screen, and Esc keeps the cursor.</summary>
+        public bool Typing { get; set; }
 
         public Vector2 Move => Blocked ? Vector2.zero : move.ReadValue<Vector2>();
         public Vector2 PointerDelta => Live ? pointer.ReadValue<Vector2>() : Vector2.zero;
@@ -51,7 +53,7 @@ namespace Beacon.Player
         public float Zoom => Live ? zoom.ReadValue<float>() : 0f;
         public bool CursorLocked => Cursor.lockState == CursorLockMode.Locked;
 
-        bool Live => CursorLocked && !Blocked;
+        bool Live => CursorLocked && !Blocked && !Typing;
         bool Pressed(InputAction action) => Live && action.WasPressedThisFrame();
 
         void Awake()
@@ -112,7 +114,7 @@ namespace Beacon.Player
 
         void Update()
         {
-            if (releaseCursor.WasPressedThisFrame()) LockCursor(false);
+            if (releaseCursor.WasPressedThisFrame() && !Typing) LockCursor(false);
             else if (!CursorLocked && Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame) LockCursor(true);
         }
 

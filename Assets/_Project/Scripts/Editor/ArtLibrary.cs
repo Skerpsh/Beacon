@@ -20,7 +20,7 @@ namespace Beacon.EditorTools
 
         public Material Ground, Concrete, TowerRed, TowerWhite, Steel, DarkSteel, Wood, HutWall, Roof,
             WindowLit, LampLit, Pine, Spruce, Bark, Rock, Rust, Indicator, Glow, Blanket, MapSheet, TableMap, CompassCard, PencilTip,
-            Water, FaluRed, WhiteTrim, WindowDark;
+            Water, FaluRed, WhiteTrim, WindowDark, Plastic, Monitor, Screen, StickyNote, TableWood;
         public Mesh SpruceTree, PineTree, BogPineTree, RockMesh;
         public Mesh Terrain;
 
@@ -44,6 +44,7 @@ namespace Beacon.EditorTools
                 Steel = Lit("Steel", metal, new Color(0.42f, 0.43f, 0.45f)),
                 DarkSteel = Lit("DarkSteel", metal, new Color(0.16f, 0.17f, 0.19f)),
                 Wood = Lit("Wood", planks, new Color(0.42f, 0.32f, 0.22f)),
+                TableWood = Lit("TableWood", planks, new Color(0.42f, 0.32f, 0.22f), snap: false), // the map lies on it
                 HutWall = Lit("HutWall", planks, new Color(0.32f, 0.36f, 0.3f)),
                 Roof = Lit("Roof", metal, new Color(0.24f, 0.21f, 0.19f)),
                 WindowLit = Lit("WindowLit", null, Color.black, emission: new Color(2.4f, 1.5f, 0.65f)),
@@ -58,6 +59,11 @@ namespace Beacon.EditorTools
                 WhiteTrim = Lit("WhiteTrim", planks, new Color(0.75f, 0.74f, 0.7f)),
                 Rust = Lit("Rust", metal, new Color(0.45f, 0.2f, 0.12f)),
                 Indicator = Lit("Indicator", null, new Color(0.05f, 0.05f, 0.05f)),
+                Plastic = Lit("Plastic", null, new Color(0.74f, 0.7f, 0.6f)),
+                // The screen, the note and the table map lie millimetres off a face: snapping would poke it through them.
+                Monitor = Lit("Monitor", null, new Color(0.74f, 0.7f, 0.6f), snap: false),
+                Screen = Unlit("ComputerScreen", null, Color.white),
+                StickyNote = Lit("StickyNote", null, new Color(0.93f, 0.84f, 0.36f), snap: false),
                 Glow = GlowMaterial("BeaconGlowRed"),
                 Blanket = Lit("Blanket", planks, new Color(0.45f, 0.16f, 0.12f)),
                 PencilTip = Unlit("PencilTip", null, new Color(0.7f, 0.12f, 0.06f)),
@@ -376,9 +382,10 @@ namespace Beacon.EditorTools
         }
 
         public static Material Lit(string name, Texture2D texture, Color color, float tiling = 1f, Color emission = default,
-            bool instanced = false, bool vertexColor = false)
+            bool instanced = false, bool vertexColor = false, bool snap = true)
         {
             var material = LoadOrCreateMaterial(name, "Beacon/RetroLit");
+            material.SetFloat("_VertexSnap", snap ? 1f : 0f);
             material.enableInstancing = instanced;
             material.SetFloat("_UseVertexColor", vertexColor ? 1f : 0f);
             material.SetTexture("_BaseMap", texture);
@@ -405,7 +412,7 @@ namespace Beacon.EditorTools
         public void AddPrintedMaterials(Texture2D map, Texture2D compassCard)
         {
             MapSheet = Unlit("MapSheet", map, Color.white);
-            TableMap = Lit("TableMap", map, Color.white);
+            TableMap = Lit("TableMap", map, Color.white, snap: false);
             CompassCard = Unlit("CompassCard", compassCard, Color.white);
             AssetDatabase.SaveAssets();
         }

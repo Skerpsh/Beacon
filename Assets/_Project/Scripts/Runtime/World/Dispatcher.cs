@@ -23,6 +23,8 @@ namespace Beacon.World
         public int ticket;
         public string site;
         public int issued, due;
+        /// <summary>Its order sheet came off the hut printer: the satchel shows the site's grid square.</summary>
+        public bool printed;
     }
 
     /// <summary>
@@ -58,6 +60,9 @@ namespace Beacon.World
         bool CallDue => callDay >= 0 && (cycle.Day > callDay || cycle.Hour >= callHour);
         public bool Ringing => CallDue && cycle.Day == callDay && cycle.Hour < callHour + RingHours;
         public bool HasVoicemail => CallDue && !Ringing;
+        /// <summary>Set while the hut computer is online: a call that finds the line busy goes to voicemail.</summary>
+        public bool LineBusy { get; set; }
+        public event Action SheetPrinted;
 
         /// <summary>Everything the save file needs to put dispatch back as it was.</summary>
         public (WorkOrder[] orders, int plannedDay, int nextTicket, int callDay, float callHour) State =>
@@ -87,6 +92,7 @@ namespace Beacon.World
         {
             while (plannedDay < cycle.Day) PlanDay(++plannedDay);
 
+            if (LineBusy && Ringing) callHour = cycle.Hour - RingHours; // busy tone: straight to voicemail
             bool ringing = Ringing;
             if (ringing && !wasRinging) Rang?.Invoke();
             wasRinging = ringing;
@@ -111,6 +117,19 @@ namespace Beacon.World
         }
 
         /// <summary>Pick up the phone: the day's call or its voicemail, else what is still open.</summary>
+        public void MarkPrinted(IEnumerable<int> tickets)
+        {
+            var printed = new HashSet<int>(tickets);
+            for (int i = 0; i < orders.Count; i++)
+            {
+                if (!printed.Contains(orders[i].ticket)) continue;
+                var order = orders[i];
+                order.printed = true;
+                orders[i] = order;
+            }
+            SheetPrinted?.Invoke();
+        }
+
         public void Call()
         {
             if (callDay >= 0)
@@ -169,7 +188,7 @@ namespace Beacon.World
         }
 
         /// <summary>A repeatable number in [0, 1) for a day and a purpose.</summary>
-        static float Roll(int day, int salt)
+        internal static float Roll(int day, int salt)
         {
             uint x = (uint)(day * 31 + salt) + 0x9e3779b9u;
             x ^= x >> 16; x *= 0x7feb352du; x ^= x >> 15; x *= 0x846ca68bu; x ^= x >> 16;

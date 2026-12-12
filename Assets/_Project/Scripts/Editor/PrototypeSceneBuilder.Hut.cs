@@ -14,8 +14,8 @@ namespace Beacon.EditorTools
         }
 
         /// <summary>
-        /// The keeper's hut: a one-room base with a bed, the dispatch phone, a table with the district map,
-        /// a stove and a supply crate. Local +Z faces tower T-01.
+        /// The keeper's hut: a one-room base with a bed, the dispatch phone, a table with the district map and
+        /// the computer, a stove and a supply crate. Local +Z faces tower T-01.
         /// </summary>
         static HutParts BuildHut(Transform parent, Systems systems)
         {
@@ -61,11 +61,11 @@ namespace Beacon.EditorTools
             SetFields(bed.AddComponent<Bed>(), ("alarm", alarm));
 
             // Table with the big district map, right side.
-            Box("TableTop", root, new Vector3(1.3f, 0.8f, -1.1f), new Vector3(1f, 0.06f, 1.6f), art.Wood);
+            Box("TableTop", root, new Vector3(1.3f, 0.8f, -1.1f), new Vector3(1f, 0.06f, 1.6f), art.TableWood);
             foreach (var leg in new[] { new Vector2(0.9f, -1.8f), new Vector2(1.7f, -1.8f), new Vector2(0.9f, -0.4f), new Vector2(1.7f, -0.4f) })
                 Box("TableLeg", root, new Vector3(leg.x, 0.48f, leg.y), new Vector3(0.06f, 0.58f, 0.06f), art.Wood, collider: false);
             // Laid north-up in world space, like you would to read it against the landscape.
-            var tableMap = Prop(PrimitiveType.Quad, "TableMap", root, new Vector3(1.3f, 0.834f, -1.1f), new Vector3(0.7f, 0.7f, 1f), art.Ground);
+            var tableMap = Prop(PrimitiveType.Quad, "TableMap", root, new Vector3(1.3f, 0.834f, -0.98f), new Vector3(0.7f, 0.7f, 1f), art.Ground);
             tableMap.transform.rotation = Quaternion.Euler(90f, 0f, 0f);
 
             // Dispatch phone on the back wall.
@@ -76,6 +76,32 @@ namespace Beacon.EditorTools
             Unstatic(callLamp);
             phone.AddComponent<AudioSource>().playOnAwake = false;
             SetFields(phone.AddComponent<DispatchPhone>(), ("dispatcher", systems.Dispatcher), ("callLamp", callLamp.GetComponent<Renderer>()));
+
+            // The computer at the back of the table, facing the room, on the phone's copper line.
+            var monitor = Box("Monitor", root, new Vector3(1.52f, 1.12f, -1.62f), new Vector3(0.38f, 0.34f, 0.38f), art.Monitor);
+            var computerCase = Box("ComputerCase", root, new Vector3(1.5f, 0.89f, -1.62f), new Vector3(0.44f, 0.12f, 0.42f), art.Plastic);
+            Box("Keyboard", root, new Vector3(1.04f, 0.845f, -1.62f), new Vector3(0.17f, 0.03f, 0.46f), art.Plastic, Quaternion.Euler(0f, 0f, 4f), collider: false);
+            Box("Modem", root, new Vector3(1.73f, 0.855f, -1.15f), new Vector3(0.12f, 0.05f, 0.18f), art.DarkSteel, collider: false);
+            Box("Printer", root, new Vector3(1.45f, 0.89f, -0.46f), new Vector3(0.3f, 0.12f, 0.3f), art.Plastic);
+            Box("Chair", root, new Vector3(0.5f, 0.23f, -1.62f), new Vector3(0.38f, 0.46f, 0.38f), art.Wood);
+            var screen = Prop(PrimitiveType.Quad, "Screen", root, new Vector3(1.329f, 1.13f, -1.62f), new Vector3(0.27f, 0.2f, 1f), art.Screen);
+            screen.transform.localRotation = Quaternion.Euler(0f, 90f, 0f); // faces the room
+            var note = Box("StickyNote", root, new Vector3(1.327f, 1.26f, -1.47f), new Vector3(0.004f, 0.065f, 0.065f), art.StickyNote);
+            SetFields(note.AddComponent<Note>(), ("text",
+                "FIELD - no password\n(PERSSON is mine)\nDon't dial near 7:30,\ndispatch can't get through!\nFYR> HELP\n- P."));
+            var glow = new GameObject("ScreenGlow").AddComponent<Light>();
+            glow.transform.SetParent(root, false);
+            glow.transform.localPosition = new Vector3(0.75f, 1.2f, -1.62f); // back where the face would be: the bezel stays dark
+            glow.type = LightType.Point;
+            glow.color = new Color(1f, 0.62f, 0.22f);
+            glow.intensity = 0.3f;
+            glow.range = 3f;
+            glow.enabled = false;
+            var speaker = monitor.AddComponent<AudioSource>();
+            var fan = computerCase.AddComponent<AudioSource>();
+            speaker.playOnAwake = fan.playOnAwake = false;
+            SetFields(monitor.AddComponent<HutComputer>(), ("screen", screen.GetComponent<Renderer>()), ("glow", glow),
+                ("speaker", speaker), ("fan", fan), ("cycle", systems.Cycle), ("dispatcher", systems.Dispatcher));
 
             // Stove and supply crate.
             Box("Stove", root, new Vector3(-1.45f, 0.5f, 1.4f), new Vector3(0.6f, 0.6f, 0.6f), art.DarkSteel);

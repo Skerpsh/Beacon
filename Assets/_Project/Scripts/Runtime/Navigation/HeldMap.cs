@@ -61,7 +61,7 @@ namespace Beacon.Navigation
             }
 
             input.LookSuppressed = IsRaised;
-            retroCamera.Focus = IsRaised;
+            retroCamera.Focus = IsRaised || input.Typing; // small print: the map, or the computer's screen
             raise = Mathf.MoveTowards(raise, IsRaised ? 1f : 0f, raiseSpeed * Time.deltaTime);
             float eased = Mathf.SmoothStep(0f, 1f, raise);
             sheet.gameObject.SetActive(raise > 0.001f);

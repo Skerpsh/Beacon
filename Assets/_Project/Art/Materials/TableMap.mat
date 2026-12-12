@@ -47,7 +47,7 @@ Material:
     - _Reflection: 0.85
     - _RippleTiling: 0.09
     - _UseVertexColor: 0
-    - _VertexSnap: 1
+    - _VertexSnap: 0
     - _WaterOn: 0
     m_Colors:
     - _BaseColor: {r: 1, g: 1, b: 1, a: 1}

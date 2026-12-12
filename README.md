@@ -60,7 +60,7 @@ See [docs/DESIGN.md](docs/DESIGN.md) for the full concept.
 |---|---|---|
 | 0.1 | One failed tower at night in fog: walk, flashlight, climb, repair the beacon. | ✅ |
 | 0.2 | Paper map with pencil, compass and bearings, four serviceable towers, day/night, hut base (phone dispatcher, bed), spare lamps and torch batteries. | ✅ |
-| 0.3 | **The valley.** Norrland basin, 2 × 2 km: dense forest cheap enough for an iGPU, cliffs and boulder fields, river with the bridge and road out, bog and lake, spruce plantations. ~10 towers, Swedish signage, map re-baked from the new world. | ✅ |
+| 0.3 | **The valley.** Norrland basin, 2 × 2 km: dense forest cheap enough for an iGPU, cliffs and boulder fields, river with the bridge and road out, bog and lake. ~10 towers, Swedish signage, map re-baked from the new world. | ✅ |
 | 0.4 | **Act 1 slice.** Calendar from November to Christmas with shrinking daylight, dispatch work orders on most days, the hut computer (order sheets with grid references, alarm board, SMHI forecast, mail, dial-up on the phone line), sleep that fast-forwards the clock, fatigue, save/load, phone signal and texts on tower decks, service sheets with Per's signatures, first sighting of `T-??`. | ⏳ |
 | 0.5 | **Act 2.** Snow and worse weather, Per's traces (panel notes, hut items, his map, his account on the hut computer, the empty village), triangulating `T-??`, the bunker, the controller, Morse and its log. | |
 | 0.6 | **Act 3 and endings.** Switching towers off, Per's camp and phone photos, the last call and the dead line, driving out by the road, all four endings. | |
@@ -103,6 +103,8 @@ from it, so the map always matches the world.
 | Map: draw / cross / undo | LMB drag / RMB / Z | |
 | Map: hold closer or farther | Mouse wheel | |
 | Compass: take bearing | LMB | |
+| Hut computer: sit / stand up | E (hold) at the desk / Esc | |
+| Hut computer: menus / commands | 0–9 / type, Enter | |
 | Release cursor | Esc (click to recapture) | Start |
 | Quit | Shift+Esc | |
 
@@ -114,6 +116,11 @@ tower deck. A status line shows FPS, the date and time, fatigue and the map cell
 Dispatch calls the hut at 07:30 with the work orders raised by the night's faults; a missed call
 waits as a voicemail (the phone's lamp blinks), and on a calm night nothing breaks and the phone
 stays silent. An order closes once its tower is lit again; open ones are listed in the satchel.
+
+The computer on the hut desk (FYR/OS 4.2, login FIELD) dials the network's gateway for the order
+sheet with grid squares and access notes, the alarm board, the SMHI forecast and Halcrest's mail.
+Printed orders show their grid square in the satchel. While it is online the phone line is busy,
+and a dispatch call goes straight to voicemail.
 
 Days run from Monday 4 November 2019, an hour of real time each, with the daylight of that date near
 Östersund. Sleep in the hut's bed: the clock runs fast until you are rested, until the alarm clock by
@@ -147,7 +154,8 @@ Assets/_Project/
       UI/           HUD (prompts, notices, dispatch subtitles, satchel)
       World/        Valley (terrain, water, roads and forest as math), Forest (instanced trees),
                     Tower, BeaconLight, Ladder, TowerControlPanel, DayNightCycle (clock and calendar),
-                    Dispatcher + DispatchPhone, Bed + AlarmClock, SaveGame, SupplyCache, LightFlicker
+                    Dispatcher + DispatchPhone, HutComputer (FYR/OS terminal), Note, Bed + AlarmClock,
+                    SaveGame, SupplyCache, LightFlicker
     Editor/       Beacon.Editor assembly: project setup, scene builder, map baker, player builds
   Tests/EditMode/ Unit tests
 ```
@@ -156,7 +164,11 @@ Assets/_Project/
 
 - `RetroCamera` renders the world into a ~270-line render texture and presents it full screen
   through the `RetroScreen` material (Bayer dithering and color quantization).
-- `RetroLit` snaps vertices to that low-resolution grid for the PS1-style wobble.
+- `RetroLit` snaps vertices to that low-resolution grid for the PS1-style wobble. Surfaces with
+  something lying flat on them (the monitor under its screen, the table under the map) turn the
+  snapping off, or the wobble would push them through it.
+- The hut computer's screen is a texture drawn with the map's pixel font, 80 × 25 characters, with
+  mipmaps so that from across the room the text blurs into a glow instead of crawling.
 - `BeaconGlow` draws obstruction lights as camera-facing halos that grow with distance and cut
   through fog, so far towers read as blinking red points.
 - Fog, a dim moon, warm practical lights and URP post-processing (bloom, grain, vignette) set the mood.

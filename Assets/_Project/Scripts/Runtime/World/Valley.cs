@@ -60,6 +60,13 @@ namespace Beacon.World
     {
         public const float Size = 2000f;
         public const float Half = Size * 0.5f;
+
+        /// <summary>The square of the map's 200 m grid that holds a point: letters west to east, numbers north to south.</summary>
+        public static string GridRef(float x, float z)
+        {
+            int column = Mathf.FloorToInt((x + Half) / 200f), row = Mathf.FloorToInt((Half - z) / 200f) + 1;
+            return column is >= 0 and < 10 && row is >= 1 and <= 10 ? $"{(char)('A' + column)}{row}" : "off map";
+        }
         /// <summary>Terrain is built a little past the playable square so the horizon is never empty.</summary>
         public const float TerrainSize = 2400f;
         /// <summary>The terrain mesh is a grid of this many cells a side.</summary>

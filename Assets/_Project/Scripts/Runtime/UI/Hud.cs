@@ -50,6 +50,7 @@ namespace Beacon.UI
             SaveGame.Saved += OnSaved;
             inventory.Changed += OnInventoryChanged;
             dispatcher.Spoke += OnDispatcherSpoke;
+            dispatcher.SheetPrinted += OnSheetPrinted;
             fatigue.StageChanged += OnStageChanged;
             fatigue.FellAsleep += OnFellAsleep;
             fatigue.WokeUp += OnWokeUp;
@@ -62,6 +63,7 @@ namespace Beacon.UI
             SaveGame.Saved -= OnSaved;
             inventory.Changed -= OnInventoryChanged;
             dispatcher.Spoke -= OnDispatcherSpoke;
+            dispatcher.SheetPrinted -= OnSheetPrinted;
             fatigue.StageChanged -= OnStageChanged;
             fatigue.FellAsleep -= OnFellAsleep;
             fatigue.WokeUp -= OnWokeUp;
@@ -89,7 +91,7 @@ namespace Beacon.UI
                   $"SPARE LAMPS  {inventory.Count(Item.SpareLamp)}\n" +
                   $"BATTERIES  {inventory.Count(Item.Battery)}\n" +
                   $"TORCH  {Mathf.RoundToInt(flashlight.Charge * 100f)}%" +
-                  string.Concat(dispatcher.Open.Select(o => $"\nWO {o.ticket}  {o.site}  {Dispatcher.Due(o.due, cycle.Day).ToUpperInvariant()}"))
+                  string.Concat(dispatcher.Open.Select(o => $"\nWO {o.ticket}  {o.site}  {Grid(o)}{Dispatcher.Due(o.due, cycle.Day).ToUpperInvariant()}"))
                 : string.Empty;
             bearing.text = compass.IsRaised ? $"BRG {Bearing.Format(compass.Heading)}" : string.Empty;
 
@@ -104,6 +106,11 @@ namespace Beacon.UI
             if (fatigue.IsAsleep)
             {
                 prompt.text = $"{DayNightCycle.Format(cycle.Hour)}\n[E] Get up";
+                return;
+            }
+            if (input.Typing)
+            {
+                prompt.text = "[Esc] Stand up";
                 return;
             }
             var focus = interactor.Focus;
@@ -125,6 +132,15 @@ namespace Beacon.UI
             color.a = Mathf.Clamp01(timer);
             text.color = color;
         }
+
+        static string Grid(WorkOrder order)
+        {
+            if (!order.printed || Tower.Find(order.site) is not { } tower) return string.Empty;
+            var p = tower.transform.position;
+            return $"GRID {Valley.GridRef(p.x, p.z)}  ";
+        }
+
+        void OnSheetPrinted() => Notify("The order sheet goes into the satchel.");
 
         void Notify(string text, float seconds = -1f)
         {

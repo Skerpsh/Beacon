@@ -54,6 +54,7 @@ namespace Beacon.Dev
         static readonly Key[] PlaceKeys = { Key.Digit1, Key.Digit2, Key.Digit3, Key.Digit4, Key.Digit5, Key.Digit6, Key.Digit7, Key.Digit8, Key.Digit9 };
 
         Fatigue fatigue;
+        PlayerInputReader input;
         bool help = true;
         int towerIndex = -1;
         string lastJump = "";
@@ -63,13 +64,14 @@ namespace Beacon.Dev
         {
             if (!Debug.isDebugBuild) enabled = false;
             fatigue = controller.GetComponent<Fatigue>();
+            input = controller.GetComponent<PlayerInputReader>();
         }
 
         void Update()
         {
             fps = Mathf.Lerp(fps, 1f / Mathf.Max(Time.unscaledDeltaTime, 0.0001f), 0.05f);
             var keyboard = Keyboard.current;
-            if (keyboard == null) return;
+            if (keyboard == null || input.Typing) return; // the keys belong to the hut computer
 
             if (keyboard.f1Key.wasPressedThisFrame) help = !help;
             if (keyboard.f2Key.wasPressedThisFrame) controller.Noclip = !controller.Noclip;
@@ -113,9 +115,7 @@ namespace Beacon.Dev
         void OnGUI()
         {
             var position = controller.transform.position;
-            int column = Mathf.FloorToInt((position.x + Valley.Half) / 200f);
-            int row = Mathf.FloorToInt((Valley.Half - position.z) / 200f) + 1;
-            string cell = column is >= 0 and < 10 && row is >= 1 and <= 10 ? $"{(char)('A' + column)}{row}" : "off map";
+            string cell = Valley.GridRef(position.x, position.z);
             string status = $"DEV {Application.version}  {fps:0} fps  {DayNightCycle.FormatDate(cycle.Date)} {DayNightCycle.Format(cycle.Hour)}" +
                             $"  fatigue {fatigue.Level * 100f:0}%  {cell}  ({position.x:0}, {position.z:0})" +
                             (controller.Noclip ? "  FLYING" : "") + (lastJump.Length > 0 ? $"  last jump: {lastJump}" : "");
