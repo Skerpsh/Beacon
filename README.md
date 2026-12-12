@@ -9,10 +9,10 @@ Paper map, compass, pencil and a ladder. No GPS, no minimap, no "you are here".
 
 ![Unity](https://img.shields.io/badge/Unity-6000.3_LTS-black?logo=unity)
 ![URP](https://img.shields.io/badge/Render-URP_Forward-8a1c1c)
-![Status](https://img.shields.io/badge/status-prototype_v0.2-orange)
+![Status](https://img.shields.io/badge/status-prototype_v0.3-orange)
 ![Platform](https://img.shields.io/badge/platform-PC-lightgrey)
 
-<img src="docs/images/tower.png" width="49%" alt="A relay mast with red obstruction lights at night"> <img src="docs/images/keepers-hut.png" width="49%" alt="The keeper's hut glowing in the fog">
+<img src="docs/images/keepers-hut.png" width="49%" alt="The keeper's hut under its mast at dusk"> <img src="docs/images/tower.png" width="49%" alt="A relay mast with red obstruction lights at dusk">
 
 </div>
 
@@ -41,6 +41,13 @@ Retro console rendering (low resolution, vertex wobble, dithering) with moody ni
 tuned to run on integrated GPUs.
 
 <div align="center">
+<img src="docs/images/lillsela.png" width="49%" alt="Lillsela, an empty village of Falu-red houses"> <img src="docs/images/bridge.png" width="49%" alt="The bridge over Rödån and the rock cutting beyond it">
+<img src="docs/images/lake.png" width="49%" alt="The shore of Mörkvattnet below the cliffs of Gråberget"> <img src="docs/images/bog.png" width="49%" alt="A pool on the Stormyren bog, a red light far off in the fog">
+<img src="docs/images/road.png" width="49%" alt="A forest road and its power line in the fog"> <img src="docs/images/deck-lights.png" width="49%" alt="The network's red lights seen from a tower deck at dusk">
+<br><sub>Rödådalen: Lillsela, the only road out over Rödån, Mörkvattnet below Gråberget, Stormyren, a forest road, and the network from a deck at dusk.</sub>
+</div>
+
+<div align="center">
 <img src="Assets/_Project/Art/Map/DistrictMap.png" width="420" alt="District 7 survey map">
 <br><sub>The in-game survey map, printed by code from the same data that builds the world.</sub>
 </div>
@@ -53,8 +60,8 @@ See [docs/DESIGN.md](docs/DESIGN.md) for the full concept.
 |---|---|---|
 | 0.1 | One failed tower at night in fog: walk, flashlight, climb, repair the beacon. | ✅ |
 | 0.2 | Paper map with pencil, compass and bearings, four serviceable towers, day/night, hut base (phone dispatcher, bed), spare lamps and torch batteries. | ✅ |
-| 0.3 | **The valley.** Norrland basin, 2 × 2 km: dense forest cheap enough for an iGPU, cliffs and boulder fields, river with the bridge and road out, bog and lake, spruce plantations. ~10 towers, Swedish signage, map re-baked from the new world. | ⏳ |
-| 0.4 | **Act 1 slice.** Calendar from November to Christmas with shrinking daylight, scripted dispatch calls per day, save/load between days, phone signal and texts on tower decks, service sheets with Per's signatures, first sighting of `T-??`. | |
+| 0.3 | **The valley.** Norrland basin, 2 × 2 km: dense forest cheap enough for an iGPU, cliffs and boulder fields, river with the bridge and road out, bog and lake, spruce plantations. ~10 towers, Swedish signage, map re-baked from the new world. | ✅ |
+| 0.4 | **Act 1 slice.** Calendar from November to Christmas with shrinking daylight, scripted dispatch calls per day, save/load between days, phone signal and texts on tower decks, service sheets with Per's signatures, first sighting of `T-??`. | ⏳ |
 | 0.5 | **Act 2.** Snow and worse weather, Per's traces (panel notes, hut items, his map, the empty village), triangulating `T-??`, the bunker, the controller, Morse and its log. | |
 | 0.6 | **Act 3 and endings.** Switching towers off, Per's camp and phone photos, the last call, driving out by the road, all four endings. | |
 | 1.0 | **Polish.** Sound and the dispatch voice, Swedish signage pass, localization, performance on target hardware. | |
@@ -116,6 +123,7 @@ Assets/_Project/
   Scripts/
     Runtime/      Beacon.Runtime assembly
       Audio/        Procedural wind
+      Dev/          DevTools (editor and development builds: fly, day/night, jumps to places)
       Interaction/  IInteractable, PlayerInteractor (hold-to-use)
       Navigation/   PaperMap (pencil marks), HeldMap, HeldCompass, Bearing, MapFont
       Player/       Input, first-person controller, flashlight with battery, inventory
