@@ -83,20 +83,53 @@ long trips costly. **Leaving by the road is an ending**: Oskar can quit the job 
 
 ## Core loop
 
-1. Morning: the phone rings in the hut and dispatch gives the next job. Not every day has a call;
-   free days are for your own trips.
+1. Morning: at 07:30 the phone rings in the hut with the day's work orders; a missed call waits as
+   a voicemail. Some mornings it stays silent: no work that day, it is yours.
 2. Plan on the map: which towers, which route, what to carry (spare lamps, torch batteries).
 3. Travel through the fog by map, compass and beacons. Annotate the map as you learn the land.
 4. Climb, repair, take bearings from the deck, find Per's traces.
-5. Get back before dark (daylight shrinks every week), report by phone, sleep to the next day.
+5. Get back before dark (daylight shrinks every week) and report by phone. The evening and the
+   night are yours: the map, your own trips, the lights seen from a deck. Sleep when tired.
 
 Repairs are one kind of job among several: surveying (triangulating lights that are not on the
 chart, listing masts for demolition) and, in December, switching lights off.
 
+## Days, sleep and fatigue
+
+The clock never jumps: sleep only makes it run faster, so every day of the contract is lived through.
+
+- **Calendar.** Monday 4 November to Friday 20 December 2019, 47 days. The date turns at midnight;
+  the watch shows the day, the date and the time.
+- **Daylight follows the date**, as in Östersund (63° N): sunrise 07:45 and sunset 15:44 on
+  4 November, 09:39 and 14:18 on 20 December, with an hour of twilight either side. The sky, fog
+  and light stretch to fit.
+- **Clock speed.** One game day takes 60 real minutes, so daylight lasts about 20 real minutes in
+  early November and about 11 by the end.
+- **Work orders most days.** Overnight the network breaks on its own (wind, frost, ice, age); those
+  alarms become the next morning's orders, 1–3 a day, so no two days repeat. After a calm night
+  nothing has broken and the phone stays silent: a free day for your own trips, about one in four or
+  five (pick up the phone and dispatch has nothing new). Story orders are scripted on fixed dates.
+  Unfinished orders carry over, and dispatch reads the overdue ones first.
+- **Sleep fast-forwards.** Lie down in the bed at any hour: the screen goes dark and the clock runs
+  about 60 times faster, so a night takes about 20 seconds. Oskar wakes when rested, when the
+  phone rings, or when the player gets up. With the wind-up alarm clock by the bed set (05:00–10:00,
+  07:00 to begin with) he sleeps on until it rings, if that is less than 16 hours away, so a long dark
+  evening can be slept through.
+- **Fatigue**, 0–100 %. A day awake (about 16 hours) brings it to about 80 %, a night in the warm
+  hut (about 8 hours) takes it back to zero. Ladders, running, deep snow and the bog wear Oskar
+  down faster, and so do cold and wet clothes (wind on a deck, wading the river) and a long time
+  without food. Coffee takes a little off at once.
+- **Levels, not a bar**, shown next to the watch: *Rested*; *Tired*: yawns, shorter runs;
+  *Exhausted*: slower walking and climbing, heavier sway, dark edges, a shaky compass needle and
+  pencil; *Falling asleep*: micro-sleeps, a second of black and a few minutes gone. At 100 % Oskar
+  falls asleep where he stands and wakes hours later, cold, in the dark. No hallucinations: the
+  world itself does not shift.
+- **Saving.** Lying down in the bed saves the game; loading puts Oskar back in that bed.
+
 ## Structure
 
-The contract runs from early November to Christmas 2019. About 15–20 playable days with skips
-between them ("three days of rain, no work"), 15–25 minutes each: roughly 5–7 hours in total.
+The contract runs from Monday 4 November to Friday 20 December 2019, and all 47 days are played,
+20–30 minutes each: roughly 15–25 hours in total. The story sits on fixed dates among the daily work.
 The game ends with dispatch's last call before Christmas: the copper line is cut over the holidays,
 demolition crews come in spring, go home. After that call the phone is dead for good.
 
@@ -162,6 +195,49 @@ All decided by actions, not words, which suits a silent hero.
 The mystery stays grounded: people, history and things left behind. No one appears in person, and
 the world itself does not shift.
 
+## Ideas (agreed, not yet scheduled)
+
+Work, so that 47 days do not repeat:
+
+- **Fax.** Work orders also come out of a fax in the hut: paper to carry, with ticket number, site
+  and fault. Oskar signs each tower's service sheet under Per's name. The fax dies with the copper line.
+- **More kinds of order:** a breaker or fuse in the power cabinet at the foot of the mast (no climb);
+  ice on the lamp housings in December (climb and knock it off); meter readings phoned in; a photo
+  of the panel sent from the deck, where there is signal; a night survey ("from T-04, report which
+  lights are dark"), which is how Act 1 first shows `T-??`.
+- **Overdue work piles up.** Ignore enough orders and Halcrest ends the assignment early, in the
+  same words as Per's record: a fifth ending.
+- **Supply crate.** Every Monday a courier leaves a crate in the box at the bridge: lamps, batteries,
+  coffee, food, sometimes a note in Swedish. Someone was here, and there was nobody to meet.
+- **Backpack slots.** A small pack forces a choice of what to carry for the day's orders.
+
+Home and body:
+
+- **Wood stove.** Fed from the woodshed in the evening. If it goes out in the night, the hut is cold
+  by morning and sleep restores less.
+- **Coffee and a thermos.** A cup in the morning, a thermos to take up the tower: a little less
+  fatigue and some warmth.
+- **Logbook.** When Oskar lies down, the day's service log fills in (date, orders, weather): the
+  save point, and a record of the winter that gives the silent hero no voice.
+- **Phone battery.** Cold drains it and it charges in the hut. Signal on a deck brings SMHI weather
+  warnings along with the city.
+
+The valley over the weeks:
+
+- **Snow that stays.** Footprints mark the way home until the night's snow fills them; orange snow
+  poles line the roads.
+- **Northern lights** on clear, frosty December nights over Gråberget.
+- **Moose hunt.** Shots at dawn and dusk, hunting towers (jakttorn) as small climbable landmarks,
+  ravens over a gut pile, an orange vest on a hook in the hut.
+- **Animals as traces:** tracks in the snow, eyes catching the torch beam between the trunks.
+- **Advent and Lucia.** On the first Sunday of Advent (1 December) an advent star lights up in a
+  window of an empty house in Lillsela: a timer plug, but who plugged it in? Lucia photos from home
+  arrive on 13 December.
+- **Night disturbances while asleep** (from Act 2): the phone rings once at 03:12 to an empty line,
+  and the NOC has no record of a call; snow slides off the roof; T-01 is dark outside the window.
+- **A car** (bigger, later): the hut's work car on the two roads saves time and fatigue, needs fuel
+  from the crate, and is snowed in by December. It is also how Oskar leaves.
+
 ## Roadmap
 
 | Version | Scope |
@@ -169,7 +245,7 @@ the world itself does not shift.
 | 0.1 | One failed tower at night in fog: walk, flashlight, climb, repair the beacon. |
 | 0.2 | Paper map with pencil, compass and bearings, four serviceable towers, day/night, hut base (phone dispatcher, bed), spare lamps and torch batteries. |
 | 0.3 | **The valley.** Norrland basin, 2 × 2 km: dense forest cheap enough for an iGPU, cliffs and boulder fields, river with the bridge and road out, bog and lake, spruce plantations. ~10 towers, Swedish signage, map re-baked from the new world. |
-| 0.4 | **Act 1 slice.** Calendar from November to Christmas with shrinking daylight, scripted dispatch calls per day, save/load between days, phone signal and texts on tower decks, service sheets with Per's signatures, first sighting of `T-??`. |
+| 0.4 | **Act 1 slice.** Calendar from November to Christmas with shrinking daylight, dispatch work orders on most days, sleep that fast-forwards the clock, fatigue, save/load, phone signal and texts on tower decks, service sheets with Per's signatures, first sighting of `T-??`. |
 | 0.5 | **Act 2.** Snow and worse weather, Per's traces (panel notes, hut items, his map, the empty village), triangulating `T-??`, the bunker, the controller, Morse and its log. |
 | 0.6 | **Act 3 and endings.** Switching towers off, Per's camp and phone photos, the last call, driving out by the road, all four endings. |
 | 1.0 | **Polish.** Sound and the dispatch voice, Swedish signage pass, localization, performance on target hardware. |
