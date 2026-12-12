@@ -36,6 +36,13 @@ namespace Beacon.Player
             Changed?.Invoke(item, amount);
         }
 
+        /// <summary>Sets the contents from a save, without announcing them.</summary>
+        public void Restore(int lamps, int spareBatteries)
+        {
+            spareLamps = Mathf.Max(0, lamps);
+            batteries = Mathf.Max(0, spareBatteries);
+        }
+
         public bool TryUse(Item item)
         {
             if (Count(item) <= 0) return false;

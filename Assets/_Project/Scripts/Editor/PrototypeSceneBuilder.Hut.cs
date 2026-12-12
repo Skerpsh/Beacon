@@ -52,7 +52,13 @@ namespace Beacon.EditorTools
             var bed = Box("Bed", root, new Vector3(-1.35f, 0.4f, -1.45f), new Vector3(0.9f, 0.4f, 2f), art.Wood);
             Box("Blanket", root, new Vector3(-1.35f, 0.66f, -1.3f), new Vector3(0.86f, 0.12f, 1.6f), art.Blanket, collider: false);
             Box("Pillow", root, new Vector3(-1.35f, 0.68f, -2.2f), new Vector3(0.6f, 0.1f, 0.3f), art.TowerWhite, collider: false);
-            SetFields(bed.AddComponent<Bed>(), ("cycle", systems.Cycle));
+            // Wind-up alarm clock on a stool at the head of the bed.
+            Box("Stool", root, new Vector3(-0.68f, 0.22f, -2.15f), new Vector3(0.32f, 0.44f, 0.32f), art.Wood);
+            var clock = Box("AlarmClock", root, new Vector3(-0.68f, 0.5f, -2.15f), new Vector3(0.12f, 0.12f, 0.06f), art.DarkSteel);
+            clock.AddComponent<AudioSource>().playOnAwake = false;
+            var alarm = clock.AddComponent<AlarmClock>();
+            SetFields(alarm, ("cycle", systems.Cycle));
+            SetFields(bed.AddComponent<Bed>(), ("alarm", alarm));
 
             // Table with the big district map, right side.
             Box("TableTop", root, new Vector3(1.3f, 0.8f, -1.1f), new Vector3(1f, 0.06f, 1.6f), art.Wood);

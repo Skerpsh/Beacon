@@ -40,6 +40,17 @@ namespace Beacon.World
         /// <summary>True while the phone has something new to say.</summary>
         public bool CallWaiting => index < 0 || (CurrentComplete && index < assignments.Length - 1);
 
+        /// <summary>Progress for the save file: which assignment, whether it is done, the sightings towards it.</summary>
+        public (int index, bool complete, string[] sightings) Progress => (index, CurrentComplete, new List<string>(triangulatedFrom).ToArray());
+
+        public void Restore(int savedIndex, bool complete, string[] sightings)
+        {
+            index = Mathf.Clamp(savedIndex, -1, assignments.Length - 1);
+            CurrentComplete = complete;
+            triangulatedFrom.Clear();
+            triangulatedFrom.UnionWith(sightings);
+        }
+
         /// <summary>Fired with the line spoken on the phone.</summary>
         public event Action<string> Spoke;
         public event Action<Assignment> Completed;

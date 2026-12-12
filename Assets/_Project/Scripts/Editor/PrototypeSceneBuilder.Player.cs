@@ -30,7 +30,7 @@ namespace Beacon.EditorTools
             var cycle = root.gameObject.AddComponent<DayNightCycle>();
             SetFields(cycle,
                 ("hour", 19.5f),
-                ("minutesPerDay", 30f),
+                ("minutesPerDay", 60f),
                 ("sky", sky),
                 ("fogColor", DayGradient(NightFog, new Color(0.36f, 0.31f, 0.3f), new Color(0.52f, 0.55f, 0.58f), new Color(0.3f, 0.23f, 0.22f))),
                 ("skyLightColor", DayGradient(new Color(0.58f, 0.66f, 0.9f), new Color(1f, 0.7f, 0.5f), new Color(1f, 0.95f, 0.88f), new Color(1f, 0.6f, 0.4f))),
@@ -58,27 +58,32 @@ namespace Beacon.EditorTools
                     "...You're sure about that spot? That's an old survey plot. Nothing should be standing there. " +
                     "Get some rest. We'll talk tomorrow."),
             });
+            root.gameObject.AddComponent<SaveGame>();
             return new Systems { Cycle = cycle, Dispatcher = dispatcher };
         }
 
-        /// <summary>Night, dawn, day, dusk keys spread over a 0..1 day (0 = midnight).</summary>
+        /// <summary>
+        /// Night, dawn, day, dusk keys spread over an even 0..1 day (0 = midnight). The clock stretches it to each
+        /// date's sunrise and sunset, which land on the dawn and dusk keys.
+        /// </summary>
         static Gradient DayGradient(Color night, Color dawn, Color day, Color dusk)
         {
             var gradient = new Gradient();
             gradient.SetKeys(
                 new[]
                 {
-                    new GradientColorKey(night, 0f), new GradientColorKey(night, 0.24f), new GradientColorKey(dawn, 0.29f),
-                    new GradientColorKey(day, 0.38f), new GradientColorKey(day, 0.7f), new GradientColorKey(dusk, 0.78f),
-                    new GradientColorKey(night, 0.83f), new GradientColorKey(night, 1f),
+                    new GradientColorKey(night, 0f), new GradientColorKey(night, DayNightCycle.NightEnds), new GradientColorKey(dawn, DayNightCycle.Sunrise),
+                    new GradientColorKey(day, 0.38f), new GradientColorKey(day, 0.7f), new GradientColorKey(dusk, DayNightCycle.Sunset),
+                    new GradientColorKey(night, DayNightCycle.NightFalls), new GradientColorKey(night, 1f),
                 },
                 new[] { new GradientAlphaKey(1f, 0f), new GradientAlphaKey(1f, 1f) });
             return gradient;
         }
 
         static AnimationCurve DayCurve(float night, float dawn, float day, float dusk) => new(
-            new Keyframe(0f, night), new Keyframe(0.24f, night), new Keyframe(0.29f, dawn), new Keyframe(0.38f, day),
-            new Keyframe(0.7f, day), new Keyframe(0.78f, dusk), new Keyframe(0.83f, night), new Keyframe(1f, night));
+            new Keyframe(0f, night), new Keyframe(DayNightCycle.NightEnds, night), new Keyframe(DayNightCycle.Sunrise, dawn),
+            new Keyframe(0.38f, day), new Keyframe(0.7f, day), new Keyframe(DayNightCycle.Sunset, dusk),
+            new Keyframe(DayNightCycle.NightFalls, night), new Keyframe(1f, night));
 
         static void WriteAssignments(Dispatcher dispatcher, (ObjectiveKind kind, string[] towers, string briefing)[] assignments)
         {
@@ -129,6 +134,7 @@ namespace Beacon.EditorTools
 
             var controller = player.AddComponent<FirstPersonController>();
             SetFields(controller, ("cameraPivot", pivot.transform));
+            SetFields(player.AddComponent<Fatigue>(), ("cycle", systems.Cycle));
             SetFields(player.AddComponent<DevTools>(), ("controller", controller), ("cycle", systems.Cycle));
             SetFields(player.AddComponent<PlayerInteractor>(), ("view", pivot.transform));
 
@@ -213,17 +219,18 @@ namespace Beacon.EditorTools
             crosshair.color = new Color(1f, 1f, 1f, 0.55f);
             crosshair.raycastTarget = false;
 
+            // Under the text, so the clock and notices still show while asleep.
+            var fade = MakeRect("Fade", hud.transform).gameObject.AddComponent<Image>();
+            Stretch(fade.rectTransform);
+            fade.color = new Color(0f, 0f, 0f, 0f);
+            fade.raycastTarget = false;
+
             var prompt = MakeLabel("Prompt", hud.transform, new Vector2(0f, -70f), new Vector2(700f, 80f), 18, TextAnchor.UpperCenter);
             var notice = MakeLabel("Notice", hud.transform, new Vector2(0f, 200f), new Vector2(800f, 60f), 20, TextAnchor.MiddleCenter);
             var subtitle = MakeLabel("Subtitle", hud.transform, new Vector2(0f, -205f), new Vector2(820f, 110f), 17, TextAnchor.UpperCenter);
             subtitle.color = new Color(0.92f, 0.92f, 0.88f);
             var satchel = MakeLabel("Satchel", hud.transform, new Vector2(-290f, -150f), new Vector2(360f, 120f), 17, TextAnchor.LowerLeft);
             var bearing = MakeLabel("Bearing", hud.transform, new Vector2(80f, -40f), new Vector2(200f, 40f), 20, TextAnchor.MiddleLeft);
-
-            var fade = MakeRect("Fade", hud.transform).gameObject.AddComponent<Image>();
-            Stretch(fade.rectTransform);
-            fade.color = new Color(0f, 0f, 0f, 0f);
-            fade.raycastTarget = false;
 
             SetFields(hud.gameObject.AddComponent<Hud>(),
                 ("interactor", player.GetComponent<PlayerInteractor>()),
@@ -233,6 +240,7 @@ namespace Beacon.EditorTools
                 ("cycle", systems.Cycle),
                 ("dispatcher", systems.Dispatcher),
                 ("compass", player.GetComponentInChildren<HeldCompass>()),
+                ("fatigue", player.GetComponent<Fatigue>()),
                 ("prompt", prompt), ("notice", notice), ("subtitle", subtitle), ("satchel", satchel), ("bearing", bearing), ("fade", fade));
         }
 

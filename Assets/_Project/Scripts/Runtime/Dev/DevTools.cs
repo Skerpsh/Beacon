@@ -1,15 +1,17 @@
 using System.Collections.Generic;
+using System.IO;
 using Beacon.Player;
 using Beacon.World;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 
 namespace Beacon.Dev
 {
     /// <summary>
     /// Development shortcuts for checking the valley quickly. Only active in the editor and development builds.
-    /// F1 help, F2 fly (noclip), F3 day/night, 1-9 jump to places, 0 next tower deck. A status line shows FPS,
-    /// time and the map cell you are in.
+    /// F1 help, F2 fly (noclip), F3 day/night, F4 next day, F5 new game, F6 more tired, 1-9 jump to places,
+    /// 0 next tower deck. A status line shows FPS, the date and time, fatigue and the map cell you are in.
     /// </summary>
     public sealed class DevTools : MonoBehaviour
     {
@@ -51,6 +53,7 @@ namespace Beacon.Dev
 
         static readonly Key[] PlaceKeys = { Key.Digit1, Key.Digit2, Key.Digit3, Key.Digit4, Key.Digit5, Key.Digit6, Key.Digit7, Key.Digit8, Key.Digit9 };
 
+        Fatigue fatigue;
         bool help = true;
         int towerIndex = -1;
         string lastJump = "";
@@ -59,6 +62,7 @@ namespace Beacon.Dev
         void Awake()
         {
             if (!Debug.isDebugBuild) enabled = false;
+            fatigue = controller.GetComponent<Fatigue>();
         }
 
         void Update()
@@ -69,7 +73,15 @@ namespace Beacon.Dev
 
             if (keyboard.f1Key.wasPressedThisFrame) help = !help;
             if (keyboard.f2Key.wasPressedThisFrame) controller.Noclip = !controller.Noclip;
+            bool shift = keyboard.shiftKey.isPressed;
             if (keyboard.f3Key.wasPressedThisFrame) cycle.SetHour(cycle.IsNight ? 12f : 0f);
+            if (keyboard.f4Key.wasPressedThisFrame) cycle.SetTime(cycle.Day + (shift ? 7 : 1), cycle.Hour);
+            if (keyboard.f5Key.wasPressedThisFrame)
+            {
+                File.Delete(SaveGame.FilePath);
+                SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+            }
+            if (keyboard.f6Key.wasPressedThisFrame) fatigue.Level = shift ? 0f : fatigue.Level + 0.25f;
 
             for (int i = 0; i < PlaceKeys.Length; i++)
                 if (keyboard[PlaceKeys[i]].wasPressedThisFrame)
@@ -104,7 +116,8 @@ namespace Beacon.Dev
             int column = Mathf.FloorToInt((position.x + Valley.Half) / 200f);
             int row = Mathf.FloorToInt((Valley.Half - position.z) / 200f) + 1;
             string cell = column is >= 0 and < 10 && row is >= 1 and <= 10 ? $"{(char)('A' + column)}{row}" : "off map";
-            string status = $"DEV  {fps:0} fps  {DayNightCycle.Format(cycle.Hour)}  {cell}  ({position.x:0}, {position.z:0})" +
+            string status = $"DEV  {fps:0} fps  {DayNightCycle.FormatDate(cycle.Date)} {DayNightCycle.Format(cycle.Hour)}" +
+                            $"  fatigue {fatigue.Level * 100f:0}%  {cell}  ({position.x:0}, {position.z:0})" +
                             (controller.Noclip ? "  FLYING" : "") + (lastJump.Length > 0 ? $"  last jump: {lastJump}" : "");
 
             var style = new GUIStyle(GUI.skin.label) { fontSize = 14 };
@@ -117,6 +130,9 @@ namespace Beacon.Dev
                 "F1  hide this help",
                 "F2  fly / noclip (look to climb, Shift = 4x faster)",
                 "F3  day / night",
+                "F4  next day (Shift: a week)",
+                "F5  new game (deletes the save)",
+                "F6  more tired (Shift: rested)",
                 "0   next tower deck",
             };
             for (int i = 0; i < Places.Length; i++) lines.Add($"{i + 1}   {Places[i].name}");

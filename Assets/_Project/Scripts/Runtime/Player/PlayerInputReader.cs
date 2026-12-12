@@ -28,25 +28,31 @@ namespace Beacon.Player
         /// <summary>Set by held items (the map) that take the mouse for themselves.</summary>
         public bool LookSuppressed { get; set; }
 
-        public Vector2 Move => move.ReadValue<Vector2>();
-        public Vector2 PointerDelta => CursorLocked ? pointer.ReadValue<Vector2>() : Vector2.zero;
+        /// <summary>Set while asleep or nodding off: every gameplay read is neutral, only <see cref="WakePressed"/> works.</summary>
+        public bool Blocked { get; set; }
+
+        public Vector2 Move => Blocked ? Vector2.zero : move.ReadValue<Vector2>();
+        public Vector2 PointerDelta => Live ? pointer.ReadValue<Vector2>() : Vector2.zero;
         public Vector2 MouseLook => LookSuppressed ? Vector2.zero : PointerDelta;
-        public Vector2 StickLook => LookSuppressed ? Vector2.zero : stickLook.ReadValue<Vector2>();
-        public bool Sprint => sprint.IsPressed();
-        public bool InteractHeld => CursorLocked && interact.IsPressed();
+        public Vector2 StickLook => LookSuppressed || Blocked ? Vector2.zero : stickLook.ReadValue<Vector2>();
+        public bool Sprint => !Blocked && sprint.IsPressed();
+        public bool InteractHeld => Live && interact.IsPressed();
+        /// <summary>The interact button, read even while <see cref="Blocked"/>: getting up.</summary>
+        public bool WakePressed => CursorLocked && interact.WasPressedThisFrame();
         public bool FlashlightPressed => Pressed(flashlight);
         public bool ReloadPressed => Pressed(reload);
         public bool MapPressed => Pressed(map);
         public bool CompassPressed => Pressed(compass);
-        public bool SatchelHeld => CursorLocked && satchel.IsPressed();
+        public bool SatchelHeld => Live && satchel.IsPressed();
         public bool PrimaryPressed => Pressed(primary);
-        public bool PrimaryHeld => CursorLocked && primary.IsPressed();
+        public bool PrimaryHeld => Live && primary.IsPressed();
         public bool SecondaryPressed => Pressed(secondary);
         public bool UndoPressed => Pressed(undo);
-        public float Zoom => CursorLocked ? zoom.ReadValue<float>() : 0f;
+        public float Zoom => Live ? zoom.ReadValue<float>() : 0f;
         public bool CursorLocked => Cursor.lockState == CursorLockMode.Locked;
 
-        bool Pressed(InputAction action) => CursorLocked && action.WasPressedThisFrame();
+        bool Live => CursorLocked && !Blocked;
+        bool Pressed(InputAction action) => Live && action.WasPressedThisFrame();
 
         void Awake()
         {

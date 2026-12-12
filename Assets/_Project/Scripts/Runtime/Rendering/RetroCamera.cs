@@ -11,6 +11,7 @@ namespace Beacon.Rendering
     public sealed class RetroCamera : MonoBehaviour
     {
         static readonly int RetroParamsId = Shader.PropertyToID("_RetroParams");
+        static readonly int VignetteId = Shader.PropertyToID("_Vignette");
 
         [SerializeField] RawImage output;
         [SerializeField, Range(120, 720)] int verticalResolution = 270;
@@ -23,6 +24,17 @@ namespace Beacon.Rendering
         RenderTexture target;
         Vector2Int screenSize;
         bool focus;
+        Material screen;
+        float baseVignette;
+
+        /// <summary>Darkening at the screen edges on top of the screen material's own (tiredness).</summary>
+        public float ExtraVignette
+        {
+            set
+            {
+                if (screen != null) screen.SetFloat(VignetteId, Mathf.Clamp01(baseVignette + value));
+            }
+        }
 
         /// <summary>Switches to the sharper focus resolution while true.</summary>
         public bool Focus
@@ -39,8 +51,17 @@ namespace Beacon.Rendering
         void OnEnable()
         {
             worldCamera = GetComponent<Camera>();
+            if (screen == null)
+            {
+                // A copy, so play mode never writes into the material asset.
+                screen = new Material(output.material);
+                output.material = screen;
+                baseVignette = screen.GetFloat(VignetteId);
+            }
             Rebuild();
         }
+
+        void OnDestroy() => Destroy(screen);
 
         void Update()
         {

@@ -39,6 +39,7 @@ namespace Beacon.Navigation
         float raise;
         float distance;
         Vector2 cursor = new(0.5f, 0.5f);
+        Fatigue fatigue;
 
         public bool IsRaised { get; private set; }
 
@@ -46,6 +47,7 @@ namespace Beacon.Navigation
         {
             distance = raisedPosition.z;
             sheet.gameObject.SetActive(false);
+            fatigue = GetComponentInParent<Fatigue>();
         }
 
         public void Lower() => IsRaised = false;
@@ -79,11 +81,14 @@ namespace Beacon.Navigation
 
             cursor += input.PointerDelta * pencilSensitivity;
             cursor = new Vector2(Mathf.Clamp01(cursor.x), Mathf.Clamp01(cursor.y));
-            pencilTip.localPosition = new Vector3(cursor.x - 0.5f, cursor.y - 0.5f, -0.004f);
+            // Tired hands: the tip wanders off the spot the mouse holds.
+            float tremor = fatigue != null ? fatigue.Tremor * 0.006f : 0f;
+            var tip = cursor + tremor * new Vector2(Mathf.PerlinNoise(Time.time * 4f, 0.1f) * 2f - 1f, Mathf.PerlinNoise(0.7f, Time.time * 4f) * 2f - 1f);
+            pencilTip.localPosition = new Vector3(tip.x - 0.5f, tip.y - 0.5f, -0.004f);
 
-            if (input.PrimaryPressed) paper.BeginStroke(cursor);
-            else if (input.PrimaryHeld) paper.ExtendStroke(cursor);
-            if (input.SecondaryPressed) paper.Cross(cursor);
+            if (input.PrimaryPressed) paper.BeginStroke(tip);
+            else if (input.PrimaryHeld) paper.ExtendStroke(tip);
+            if (input.SecondaryPressed) paper.Cross(tip);
             if (input.UndoPressed) paper.Undo();
         }
     }

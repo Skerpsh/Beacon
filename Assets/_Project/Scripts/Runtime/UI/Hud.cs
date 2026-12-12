@@ -1,3 +1,4 @@
+using System.Globalization;
 using Beacon.Interaction;
 using Beacon.Navigation;
 using Beacon.Player;
@@ -23,6 +24,7 @@ namespace Beacon.UI
         [SerializeField] DayNightCycle cycle;
         [SerializeField] Dispatcher dispatcher;
         [SerializeField] HeldCompass compass;
+        [SerializeField] Fatigue fatigue;
 
         [Header("Widgets")]
         [SerializeField] Text prompt;
@@ -43,20 +45,26 @@ namespace Beacon.UI
         {
             Tower.AnyStateChanged += OnTowerChanged;
             HeldCompass.BearingTaken += OnBearingTaken;
-            DayNightCycle.HourSkipped += OnHourSkipped;
+            SaveGame.Saved += OnSaved;
             inventory.Changed += OnInventoryChanged;
             dispatcher.Spoke += OnDispatcherSpoke;
             dispatcher.Completed += OnAssignmentCompleted;
+            fatigue.StageChanged += OnStageChanged;
+            fatigue.FellAsleep += OnFellAsleep;
+            fatigue.WokeUp += OnWokeUp;
         }
 
         void OnDisable()
         {
             Tower.AnyStateChanged -= OnTowerChanged;
             HeldCompass.BearingTaken -= OnBearingTaken;
-            DayNightCycle.HourSkipped -= OnHourSkipped;
+            SaveGame.Saved -= OnSaved;
             inventory.Changed -= OnInventoryChanged;
             dispatcher.Spoke -= OnDispatcherSpoke;
             dispatcher.Completed -= OnAssignmentCompleted;
+            fatigue.StageChanged -= OnStageChanged;
+            fatigue.FellAsleep -= OnFellAsleep;
+            fatigue.WokeUp -= OnWokeUp;
         }
 
         void Start()
@@ -74,19 +82,27 @@ namespace Beacon.UI
             Fade(subtitle, ref subtitleTimer);
 
             satchel.text = input.SatchelHeld
-                ? $"WATCH  {DayNightCycle.Format(cycle.Hour)}\n" +
+                ? $"WATCH  {DayNightCycle.FormatDate(cycle.Date)}  {DayNightCycle.Format(cycle.Hour)}\n" +
+                  $"{fatigue.StageName.ToUpperInvariant()}\n" +
                   $"SPARE LAMPS  {inventory.Count(Item.SpareLamp)}\n" +
                   $"BATTERIES  {inventory.Count(Item.Battery)}\n" +
                   $"TORCH  {Mathf.RoundToInt(flashlight.Charge * 100f)}%"
                 : string.Empty;
             bearing.text = compass.IsRaised ? $"BRG {Bearing.Format(compass.Heading)}" : string.Empty;
 
-            fadeLevel = Mathf.MoveTowards(fadeLevel, 0f, Time.deltaTime * 0.4f);
+            // Eyes close fast and open slowly.
+            float dark = fatigue.Blacked ? 1f : 0f;
+            fadeLevel = Mathf.MoveTowards(fadeLevel, dark, Time.deltaTime * (dark > fadeLevel ? 3f : 0.4f));
             fade.color = new Color(0f, 0f, 0f, fadeLevel);
         }
 
         void UpdatePrompt()
         {
+            if (fatigue.IsAsleep)
+            {
+                prompt.text = $"{DayNightCycle.Format(cycle.Hour)}\n[E] Get up";
+                return;
+            }
             var focus = interactor.Focus;
             if (focus == null) prompt.text = string.Empty;
             else if (!focus.CanInteract) prompt.text = focus.Prompt;
@@ -126,7 +142,8 @@ namespace Beacon.UI
 
         void OnTowerChanged(Tower tower)
         {
-            if (tower.State == TowerState.Operational) Notify($"BEACON {tower.Id} RESTORED");
+            // Asleep, it is the save putting the valley back, not a repair.
+            if (tower.State == TowerState.Operational && !fatigue.IsAsleep) Notify($"BEACON {tower.Id} RESTORED");
         }
 
         void OnInventoryChanged(Item item, int amount)
@@ -143,10 +160,26 @@ namespace Beacon.UI
                 : $"Bearing {heading}. Take it from a charted tower's deck to plot it.");
         }
 
-        void OnHourSkipped(float hour)
+        void OnStageChanged(int stage)
         {
-            fadeLevel = 1f;
-            Notify($"Slept until {DayNightCycle.Format(hour)}", 5f);
+            string line = stage switch
+            {
+                1 => "Getting tired.",
+                2 => "Exhausted. You need sleep.",
+                3 => "Your eyes keep closing.",
+                _ => null,
+            };
+            if (line != null) Notify(line, 5f);
         }
+
+        void OnFellAsleep(Bed bed)
+        {
+            if (bed == null) Notify("You drop where you stand.", 5f);
+        }
+
+        void OnWokeUp() =>
+            Notify(cycle.Date.ToString("dddd d MMMM", CultureInfo.InvariantCulture) + ", " + DayNightCycle.Format(cycle.Hour), 5f);
+
+        void OnSaved() => Notify("Saved", 2f);
     }
 }

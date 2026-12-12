@@ -1,19 +1,23 @@
 using Beacon.Interaction;
+using Beacon.Player;
 using UnityEngine;
 
 namespace Beacon.World
 {
-    /// <summary>Sleep through to the next morning or evening.</summary>
+    /// <summary>Lie down to sleep: the clock runs fast until Oskar wakes (see <see cref="Fatigue"/>). Lying down saves.</summary>
     public sealed class Bed : MonoBehaviour, IInteractable
     {
-        [SerializeField] DayNightCycle cycle;
-        [SerializeField] float morningHour = 7f;
-        [SerializeField] float eveningHour = 19.5f;
+        [SerializeField] AlarmClock alarm;
 
-        public string Prompt => cycle.IsNight ? "Sleep until morning" : "Sleep until evening";
+        public AlarmClock Alarm => alarm;
+
+        public string Prompt => "Sleep";
         public bool CanInteract => true;
         public float HoldDuration => 1f;
 
-        public void Interact(GameObject user) => cycle.SkipTo(cycle.IsNight ? morningHour : eveningHour);
+        public void Interact(GameObject user)
+        {
+            if (user.TryGetComponent(out Fatigue fatigue)) fatigue.FallAsleep(this);
+        }
     }
 }

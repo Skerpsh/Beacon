@@ -1,0 +1,143 @@
+using System;
+using System.IO;
+using System.Linq;
+using Beacon.Navigation;
+using Beacon.Player;
+using UnityEngine;
+
+namespace Beacon.World
+{
+    /// <summary>
+    /// One save, as JSON in the player's data folder. Written each time Oskar lies down in the bed; read at
+    /// start, which puts him back in that bed, asleep.
+    /// </summary>
+    [DefaultExecutionOrder(1000)] // Start after everyone else's, so nothing resets what was loaded
+    public sealed class SaveGame : MonoBehaviour
+    {
+        const int Version = 1;
+
+        [Serializable]
+        sealed class Data
+        {
+            public int version;
+            public int day;
+            public float hour, fatigue, alarm, torch;
+            public int spareLamps, batteries;
+            public string[] failedTowers = Array.Empty<string>();
+            public string[] emptiedCaches = Array.Empty<string>();
+            public int assignment;
+            public bool assignmentDone;
+            public string[] sightings = Array.Empty<string>();
+            public PaperMap.SavedMark[] marks = Array.Empty<PaperMap.SavedMark>();
+        }
+
+        public static string FilePath => Path.Combine(Application.persistentDataPath, "save.json");
+        public static event Action Saved;
+
+        DayNightCycle cycle;
+        Dispatcher dispatcher;
+        Fatigue fatigue;
+        PlayerInventory inventory;
+        Flashlight torch;
+        PaperMap map;
+        Bed bed;
+
+        void Start()
+        {
+            cycle = FindAnyObjectByType<DayNightCycle>();
+            dispatcher = FindAnyObjectByType<Dispatcher>();
+            fatigue = FindAnyObjectByType<Fatigue>();
+            inventory = FindAnyObjectByType<PlayerInventory>();
+            torch = FindAnyObjectByType<Flashlight>();
+            map = FindAnyObjectByType<PaperMap>();
+            bed = FindAnyObjectByType<Bed>();
+
+            if (File.Exists(FilePath)) Load();
+            fatigue.FellAsleep += OnFellAsleep;
+        }
+
+        void OnDestroy()
+        {
+            if (fatigue != null) fatigue.FellAsleep -= OnFellAsleep;
+        }
+
+        void OnFellAsleep(Bed inBed)
+        {
+            if (inBed != null) Save();
+        }
+
+        public void Save()
+        {
+            var (assignment, done, sightings) = dispatcher.Progress;
+            var data = new Data
+            {
+                version = Version,
+                day = cycle.Day,
+                hour = cycle.Hour,
+                fatigue = fatigue.Level,
+                alarm = bed.Alarm.Hour,
+                torch = torch.Charge,
+                spareLamps = inventory.Count(Item.SpareLamp),
+                batteries = inventory.Count(Item.Battery),
+                failedTowers = Tower.All.Where(t => t.State == TowerState.Failed).Select(t => t.Id).ToArray(),
+                emptiedCaches = FindObjectsByType<SupplyCache>(FindObjectsSortMode.None).Where(c => c.Emptied).Select(c => c.Key).ToArray(),
+                assignment = assignment,
+                assignmentDone = done,
+                sightings = sightings,
+                marks = map.SaveMarks(),
+            };
+
+            // Write beside the old save first, so a crash mid-write never leaves a broken one.
+            string temp = FilePath + ".tmp";
+            try
+            {
+                File.WriteAllText(temp, JsonUtility.ToJson(data));
+                if (File.Exists(FilePath)) File.Delete(FilePath);
+                File.Move(temp, FilePath);
+                Saved?.Invoke();
+            }
+            catch (Exception e) when (e is IOException or UnauthorizedAccessException)
+            {
+                Debug.LogWarning($"[Beacon] Could not save to {FilePath}: {e.Message}");
+            }
+        }
+
+        void Load()
+        {
+            Data data;
+            try
+            {
+                data = JsonUtility.FromJson<Data>(File.ReadAllText(FilePath));
+            }
+            catch (Exception e)
+            {
+                Debug.LogWarning($"[Beacon] Ignoring an unreadable save at {FilePath}: {e.Message}");
+                return;
+            }
+            if (data == null || data.version != Version)
+            {
+                Debug.LogWarning($"[Beacon] Ignoring a save from another version at {FilePath}.");
+                return;
+            }
+            data.failedTowers ??= Array.Empty<string>();
+            data.emptiedCaches ??= Array.Empty<string>();
+            data.sightings ??= Array.Empty<string>();
+            data.marks ??= Array.Empty<PaperMap.SavedMark>();
+
+            // Asleep first: the screen is dark while the valley is put back as it was.
+            fatigue.FallAsleep(bed);
+            cycle.SetTime(data.day, data.hour);
+            fatigue.Level = data.fatigue;
+            bed.Alarm.Hour = data.alarm;
+            torch.Charge = Mathf.Clamp01(data.torch);
+            inventory.Restore(data.spareLamps, data.batteries);
+            foreach (var tower in Tower.All.ToArray())
+                tower.SetState(data.failedTowers.Contains(tower.Id) ? TowerState.Failed : TowerState.Operational);
+            foreach (var cache in FindObjectsByType<SupplyCache>(FindObjectsSortMode.None))
+                cache.Emptied = data.emptiedCaches.Contains(cache.Key);
+            // After the towers, whose changes make the dispatcher re-check its assignment.
+            dispatcher.Restore(data.assignment, data.assignmentDone, data.sightings);
+            map.LoadMarks(data.marks);
+        }
+    }
+}

@@ -132,6 +132,36 @@ namespace Beacon.Navigation
             bool label = marks[^1].Kind == MarkKind.Label;
             marks.RemoveAt(marks.Count - 1);
             if (label && marks.Count > 0) marks.RemoveAt(marks.Count - 1);
+            Redraw();
+        }
+
+        /// <summary>A pencil mark as the save file keeps it.</summary>
+        [System.Serializable]
+        public struct SavedMark
+        {
+            public int kind;
+            public Vector2[] points;
+            public string text;
+        }
+
+        public SavedMark[] SaveMarks() =>
+            marks.ConvertAll(mark => new SavedMark { kind = (int)mark.Kind, points = mark.Points.ToArray(), text = mark.Text }).ToArray();
+
+        public void LoadMarks(SavedMark[] saved)
+        {
+            marks.Clear();
+            foreach (var entry in saved)
+            {
+                if (entry.points == null || entry.points.Length == 0 || !System.Enum.IsDefined(typeof(MarkKind), entry.kind)) continue;
+                var mark = new Mark { Kind = (MarkKind)entry.kind, Text = entry.text ?? string.Empty };
+                mark.Points.AddRange(entry.points);
+                marks.Add(mark);
+            }
+            Redraw();
+        }
+
+        void Redraw()
+        {
             System.Array.Copy(basePixels, pixels, pixels.Length);
             foreach (var mark in marks) Rasterize(mark);
             dirty = true;

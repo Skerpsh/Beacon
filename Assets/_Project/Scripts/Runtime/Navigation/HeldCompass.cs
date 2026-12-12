@@ -49,17 +49,21 @@ namespace Beacon.Navigation
 
         float raise;
         float cardHeading;
+        float wobble;
         MaterialPropertyBlock block;
+        Fatigue fatigue;
 
         public static event Action<BearingReading> BearingTaken;
 
         public bool IsRaised { get; private set; }
-        public float Heading => Bearing.Heading(view.forward);
+        /// <summary>What Oskar reads off the card: tired hands shake it by a few degrees.</summary>
+        public float Heading => Mathf.Repeat(Bearing.Heading(view.forward) + wobble, 360f);
 
         void Awake()
         {
             block = new MaterialPropertyBlock();
             body.gameObject.SetActive(false);
+            fatigue = GetComponentInParent<Fatigue>();
         }
 
         public void Lower() => IsRaised = false;
@@ -71,6 +75,9 @@ namespace Beacon.Navigation
                 IsRaised = !IsRaised;
                 if (IsRaised) map.Lower();
             }
+
+            float tremor = fatigue != null ? fatigue.Tremor : 0f;
+            wobble = tremor * 6f * (Mathf.PerlinNoise(Time.time * 2.5f, 0.37f) * 2f - 1f);
 
             raise = Mathf.MoveTowards(raise, IsRaised ? 1f : 0f, raiseSpeed * Time.deltaTime);
             body.gameObject.SetActive(raise > 0.001f);

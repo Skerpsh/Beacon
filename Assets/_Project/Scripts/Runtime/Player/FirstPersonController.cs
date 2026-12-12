@@ -44,6 +44,11 @@ namespace Beacon.Player
 
         public bool IsClimbing { get; private set; }
 
+        /// <summary>0..1, pushed in by <see cref="Fatigue"/>: the run fades into a walk, legs and arms slow, the head sways.</summary>
+        public float Weariness { get; set; }
+
+        float Slowdown => 1f - 0.3f * Weariness * Weariness;
+
         /// <summary>Development fly mode: no gravity, no collisions, moves where you look.</summary>
         public bool Noclip
         {
@@ -98,13 +103,15 @@ namespace Beacon.Player
             var delta = input.MouseLook * mouseSensitivity + input.StickLook * (stickSensitivity * dt);
             transform.Rotate(0f, delta.x, 0f);
             pitch = Mathf.Clamp(pitch - delta.y, -maxPitch, maxPitch);
-            cameraPivot.localRotation = Quaternion.Euler(pitch, 0f, 0f);
+            float sway = Weariness * Weariness * 2.5f * Mathf.Sin(Time.time * 0.7f);
+            cameraPivot.localRotation = Quaternion.Euler(pitch, 0f, sway);
         }
 
         void Walk(float dt)
         {
             var wish = transform.TransformDirection(new Vector3(input.Move.x, 0f, input.Move.y));
-            wish = Vector3.ClampMagnitude(wish, 1f) * (input.Sprint ? sprintSpeed : walkSpeed);
+            float speed = input.Sprint ? Mathf.Lerp(sprintSpeed, walkSpeed, Weariness) : walkSpeed;
+            wish = Vector3.ClampMagnitude(wish, 1f) * (speed * Slowdown);
 
             var horizontal = Vector3.MoveTowards(new Vector3(velocity.x, 0f, velocity.z), wish, acceleration * dt);
             float vertical = body.isGrounded ? -1f : velocity.y - gravity * dt;
@@ -117,7 +124,7 @@ namespace Beacon.Player
             float feet = transform.position.y;
             float push = input.Move.y;
             float direction = pitch > lookDownToDescend ? -1f : 1f;
-            float vertical = push * direction * climbSpeed;
+            float vertical = push * direction * climbSpeed * Slowdown;
             bool facingStructure = Vector3.Dot(transform.forward, -ladder.Outward) > 0.3f;
 
             // Top: step onto the landing, or refuse to climb past it.
@@ -169,7 +176,7 @@ namespace Beacon.Player
             float speed = new Vector2(velocity.x, velocity.z).magnitude;
             bool walking = !IsClimbing && body.isGrounded && speed > 0.2f;
             bobPhase = walking ? bobPhase + dt * bobFrequency * speed / walkSpeed * Mathf.PI * 2f : 0f;
-            var target = pivotRest + Vector3.up * (Mathf.Sin(bobPhase) * bobAmplitude);
+            var target = pivotRest + Vector3.up * (Mathf.Sin(bobPhase) * bobAmplitude * (1f + 2f * Weariness * Weariness));
             cameraPivot.localPosition = Vector3.Lerp(cameraPivot.localPosition, target, 12f * dt);
         }
     }

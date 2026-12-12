@@ -11,18 +11,20 @@ namespace Beacon.World
         [SerializeField] int spareLamps;
         [SerializeField] int batteries;
 
-        bool emptied;
+        public bool Emptied { get; set; }
+        /// <summary>Names it in the save file: the generated scene gives each box a unique parent.</summary>
+        public string Key => $"{transform.parent.name}/{name}";
 
-        public string Prompt => emptied ? null : $"Search the {label}";
-        public bool CanInteract => !emptied;
+        public string Prompt => Emptied ? null : $"Search the {label}";
+        public bool CanInteract => !Emptied;
         public float HoldDuration => 0.6f;
 
         public void Interact(GameObject user)
         {
-            if (emptied || !user.TryGetComponent(out PlayerInventory inventory)) return;
+            if (Emptied || !user.TryGetComponent(out PlayerInventory inventory)) return;
             inventory.Add(Item.SpareLamp, spareLamps);
             inventory.Add(Item.Battery, batteries);
-            emptied = true;
+            Emptied = true;
         }
     }
 }

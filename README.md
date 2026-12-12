@@ -61,7 +61,7 @@ See [docs/DESIGN.md](docs/DESIGN.md) for the full concept.
 | 0.1 | One failed tower at night in fog: walk, flashlight, climb, repair the beacon. | ✅ |
 | 0.2 | Paper map with pencil, compass and bearings, four serviceable towers, day/night, hut base (phone dispatcher, bed), spare lamps and torch batteries. | ✅ |
 | 0.3 | **The valley.** Norrland basin, 2 × 2 km: dense forest cheap enough for an iGPU, cliffs and boulder fields, river with the bridge and road out, bog and lake, spruce plantations. ~10 towers, Swedish signage, map re-baked from the new world. | ✅ |
-| 0.4 | **Act 1 slice.** Calendar from November to Christmas with shrinking daylight, scripted dispatch calls per day, save/load between days, phone signal and texts on tower decks, service sheets with Per's signatures, first sighting of `T-??`. | ⏳ |
+| 0.4 | **Act 1 slice.** Calendar from November to Christmas with shrinking daylight, dispatch work orders on most days, sleep that fast-forwards the clock, fatigue, save/load, phone signal and texts on tower decks, service sheets with Per's signatures, first sighting of `T-??`. | ⏳ |
 | 0.5 | **Act 2.** Snow and worse weather, Per's traces (panel notes, hut items, his map, the empty village), triangulating `T-??`, the bunker, the controller, Morse and its log. | |
 | 0.6 | **Act 3 and endings.** Switching towers off, Per's camp and phone photos, the last call, driving out by the road, all four endings. | |
 | 1.0 | **Polish.** Sound and the dispatch voice, Swedish signage pass, localization, performance on target hardware. | |
@@ -102,8 +102,15 @@ from it, so the map always matches the world.
 | Release cursor | Esc (click to recapture) | Start |
 
 In the editor and development builds there are shortcuts for testing: **F1** help, **F2** fly through
-everything, **F3** day/night, **1–9** jump to places (bridge, Lillsela, bog, cliffs, `T-??`…), **0** next
-tower deck. A status line shows FPS, the clock and the map cell you are in.
+everything, **F3** day/night, **F4** next day (Shift: a week), **F5** new game (deletes the save),
+**F6** more tired (Shift: rested), **1–9** jump to places (bridge, Lillsela, bog, cliffs, `T-??`…), **0** next
+tower deck. A status line shows FPS, the date and time, fatigue and the map cell you are in.
+
+Days run from Monday 4 November 2019, an hour of real time each, with the daylight of that date near
+Östersund. Sleep in the hut's bed: the clock runs fast until you are rested, until the alarm clock by
+the bed rings (press E on it to set it), or until you press E. Lying down saves the game, and the next
+start puts you back in that bed. Tiredness grows while you are awake, faster on ladders, running, in
+water and up in the wind; the satchel (Tab) shows how tired you are.
 
 Ladders: walk into one and hold forward to climb. Look down while holding forward to descend.
 At the top, face the tower and keep moving forward to step onto the deck.
@@ -123,15 +130,15 @@ Assets/_Project/
   Scripts/
     Runtime/      Beacon.Runtime assembly
       Audio/        Procedural wind
-      Dev/          DevTools (editor and development builds: fly, day/night, jumps to places)
+      Dev/          DevTools (editor and development builds: fly, day/night, days, jumps to places)
       Interaction/  IInteractable, PlayerInteractor (hold-to-use)
       Navigation/   PaperMap (pencil marks), HeldMap, HeldCompass, Bearing, MapFont
-      Player/       Input, first-person controller, flashlight with battery, inventory
+      Player/       Input, first-person controller, fatigue, flashlight with battery, inventory
       Rendering/    RetroCamera (low-res target, sharper while reading)
       UI/           HUD (prompts, notices, dispatch subtitles, satchel)
       World/        Valley (terrain, water, roads and forest as math), Forest (instanced trees),
-                    Tower, BeaconLight, Ladder, TowerControlPanel, DayNightCycle,
-                    Dispatcher + DispatchPhone, Bed, SupplyCache, LightFlicker
+                    Tower, BeaconLight, Ladder, TowerControlPanel, DayNightCycle (clock and calendar),
+                    Dispatcher + DispatchPhone, Bed + AlarmClock, SaveGame, SupplyCache, LightFlicker
     Editor/       Beacon.Editor assembly: project setup, scene builder, map baker
   Tests/EditMode/ Unit tests
 ```

@@ -21,7 +21,7 @@ namespace Beacon.Player
         float baseIntensity;
 
         /// <summary>0..1 charge of the battery currently in the torch.</summary>
-        public float Charge { get; private set; } = 1f;
+        public float Charge { get; internal set; } = 1f;
         public bool IsOn => beam.enabled;
 
         void Start()
