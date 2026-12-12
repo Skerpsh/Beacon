@@ -4,7 +4,7 @@
 
 **Keep the lights burning in District 7.**
 
-An atmospheric first-person game about a tower technician in a fog-bound valley.
+An atmospheric first-person game about a tower technician in a fog-bound Swedish valley, winter 2019.
 Paper map, compass, pencil and a ladder. No GPS, no minimap, no "you are here".
 
 ![Unity](https://img.shields.io/badge/Unity-6000.3_LTS-black?logo=unity)
@@ -20,10 +20,17 @@ Paper map, compass, pencil and a ladder. No GPS, no minimap, no "you are here".
 
 ## About
 
-You are the new technician of District 7. Every relay mast in the valley must keep its red
-obstruction lights lit. Dispatch calls the landline in your hut with the next job; you plan the
-route on a printed survey map, walk out into the fog, climb, repair and take bearings from the deck.
-Then you head back, report in and sleep until the next shift.
+Norrland, Sweden, November 2019. Oskar Berg, a fresh engineering graduate from Gothenburg with no
+job offers, takes a one-winter contract: keep the red obstruction lights burning on an old 1970s
+radio-relay network deep in the forest until it is torn down in spring.
+
+He lives alone in a keeper's hut. The only voice is dispatch on a copper landline that is itself
+about to be cut. You plan routes on a printed survey map, walk out into the fog, climb, repair and
+take bearings from the decks, where a phone finally gets one bar of signal. Then you head back
+before the short day ends, report in and sleep until the next call.
+
+Somewhere past the charted masts a red light blinks where the map shows nothing, and the man who
+held this job last winter left more behind than he should have.
 
 - **Lights and paper are the map.** Read contours and the grid, draw on the map, cross bearings to find what is not charted.
 - **Height is the thrill.** Slow, exposed climbs; the view from the top is the reward.
