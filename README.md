@@ -119,6 +119,7 @@ tower deck. A status line shows FPS, the date and time, fatigue and the map cell
 Dispatch calls the hut at 07:30 with the work orders raised by the night's faults; a missed call
 waits as a voicemail (the phone's lamp blinks), and on a calm night nothing breaks and the phone
 stays silent. An order closes once its tower is lit again; open ones are listed in the satchel.
+Each tower's lamp box carries a service sheet: last winter's work there, signed by Per Ersson.
 
 The computer on the hut desk (FYR/OS 4.2, login FIELD) dials the network's gateway for the order
 sheet with grid squares and access notes, the alarm board, the SMHI forecast and Halcrest's mail.

@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Beacon.World;
 using UnityEngine;
 
@@ -8,6 +9,26 @@ namespace Beacon.EditorTools
         const float SegmentHeight = 3f;
         const float TowerHalfWidth = 1.5f;
         const float LadderZ = 1.95f;
+
+        /// <summary>
+        /// Per's lines on each tower's service sheet: last winter's work, signed by him, none after he "ended
+        /// assignment early" on 2019-02-11. T-01's last line is the first trace of him Oskar finds.
+        /// </summary>
+        static readonly Dictionary<string, string[]> PerServiceLines = new()
+        {
+            ["T-01"] = new[] { "2018-11-20  Inspection", "2019-01-14  Lamp replaced" },
+            ["T-02"] = new[] { "2018-11-22  Inspection", "2018-12-18  Lamp replaced", "2019-01-30  Ice cleared" },
+            ["T-03"] = new[] { "2018-11-28  Lamp replaced", "2019-01-17  Ice cleared" },
+            ["T-04"] = new[] { "2018-12-04  Inspection", "2019-02-05  Lamp replaced" },
+            ["T-05"] = new[] { "2018-12-06  Lamp replaced", "2019-01-23  Ice cleared" },
+            ["T-06"] = new[] { "2018-12-12  Inspection", "2019-01-08  Lamp replaced", "2019-02-07  Lamp replaced" },
+            ["T-07"] = new[] { "2018-12-18  Inspection", "2019-01-28  Lamp replaced" },
+            ["T-08"] = new[] { "2018-11-28  Inspection", "2019-01-10  Lamp replaced" },
+            ["T-09"] = new[] { "2018-12-04  Lamp replaced", "2019-02-01  Inspection" },
+            ["T-10"] = new[] { "2018-12-12  Inspection", "2019-01-23  Lamp replaced" },
+        };
+
+        static Material serviceSheetFace;
 
         /// <summary>A climbable lattice tower with ladder, deck, beacon and lamp control box.</summary>
         static Tower BuildServiceTower(Transform parent, string id, Vector3 position, int segments, TowerState state,
@@ -159,11 +180,17 @@ namespace Beacon.EditorTools
             indicator.transform.localScale = Vector3.one * 0.08f;
             Unstatic(indicator);
             SetFields(panel.AddComponent<TowerControlPanel>(), ("tower", towerComponent), ("indicator", indicator.GetComponent<Renderer>()));
+
+            // The service sheet in its sleeve on the box door, low and to the left so the box stays easy to aim at.
+            var sheet = Box("ServiceSheet", tower, panelCenter + new Vector3(-0.17f, -0.2f, 0.152f), new Vector3(0.21f, 0.3f, 0.004f), serviceSheetFace);
+            var lines = string.Join("\n", System.Array.ConvertAll(PerServiceLines[towerComponent.Id], line => $"{line}  P. Ersson"));
+            SetFields(sheet.AddComponent<Note>(), ("text", $"HALCREST SERVICE SHEET  {towerComponent.Id}\n{lines}"));
         }
 
         /// <summary>The ten listed towers on their knolls, and the unlisted mast below Gråberget.</summary>
         static void BuildTowers(Transform parent)
         {
+            serviceSheetFace = SignMaterial("ServiceSheet", new[] { "HALCREST", "SERVICE", "--------", "--------", "--------" }, SignWhite, SignInk, 48, 64);
             foreach (var (id, site) in Valley.TowerSites)
             {
                 var position = new Vector3(site.x, 0f, site.y);
