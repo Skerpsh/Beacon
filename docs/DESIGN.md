@@ -196,6 +196,57 @@ operating system, FYR/OS.
   dial tone. The PC still boots and Per's files stay, but nothing new comes in.
 - **Open:** can Oskar delete Per's row before he leaves, so that Halcrest never finds `T-??`?
 
+## Oskar's phone
+
+His own phone: a **Kestrel K6** from 2016, bought second-hand during his second year at Chalmers. The
+screen is cracked in one corner and the battery is tired. It runs **AerieOS 7**, the maker's skin over
+an old Android, abandoned on the security patch of 1 June 2017. It looks like a phone of its day: a
+status bar, a lock screen, a home screen of app icons over a wallpaper (the Älvsborg Bridge at sunset),
+coloured app headers and the back, home and recent-apps keys. Everything on it is in English, drawn in
+the map's pixel font. In the hand it is a graphite slab with bevelled edges, black glass, side keys and
+a camera on the back; the torch does not light it, a faint light of its own keeps its edges visible.
+
+- **Taking it out.** P takes it out and puts it away, like the map (M) and the compass (C); only one is
+  held at a time, and the crosshair hides while it (or the map) is up. It is held level, and turns a
+  little towards wherever the pointer is. While it is up, the mouse moves a pointer (a dot) over the screen like the pencil over the map:
+  the left button taps, dragging scrolls, the wheel scrolls (zooms in Maps, flips through photos), the
+  right button is Back. It always wakes on the lock screen with the time, the date and the new texts;
+  swipe up to unlock, or tap a notification to open that thread.
+- **No coverage in the valley.** Only on the tower decks, and on the last metres of the ladder, a weak
+  EDGE cell from over the ridge gets through: one bar, two on the tallest masts. Texts arrive, nothing
+  else loads.
+- **Maps from the trip.** The maps app kept the tiles it loaded on the train: a corridor along the
+  railway from Gothenburg through Karlstad, Mora and Sveg to Östersund. Everything else is grey, and the
+  valley, west of Östersund by the border, was never downloaded. The GPS only gets a fix under the open
+  sky of a tower deck, after a few seconds: a blue dot alone on the grey grid, and the coordinates. Off
+  the deck it keeps searching and shows the last fix in grey. Search needs a connection.
+- **Norway.** On the westernmost deck the phone finds Telenor across the border, three bars, and Telia
+  sends its welcome ("Welcome to Norway! You can call, text and surf as at home in the EU/EEA").
+- **The city floods in.** Everything sent since the last contact arrives at once, with a buzz. The first
+  time is on T-01's deck on the first evening: the texts from the trip north.
+  - **Mamma** in Gothenburg: socks, food, the train, Sunday dinners, Advent candles.
+  - **Elin**, his younger sister: school, his room, "is it true there are wolves".
+  - **E16 Chalmers**, his class: job offers in Kista and Linköping, the julbord he will miss.
+  - **Services:** Telia's missed-call texts, a PostNord parcel that goes back unclaimed, and SMHI's class 1
+    wind warnings, the evening before, from the same forecast as the hut computer.
+  - The texts are in English with Swedish words left in (gubben, julbord, tärna). Dense in the first two
+    weeks, then fewer and further apart until 20 December.
+- **Only a heart back.** Oskar never writes. In the threads of the people he knows, tapping a text sends
+  it a heart. Mamma notices: her texts on the second evening and two weeks later depend on whether
+  she has had one.
+- **Battery.** It drains slowly on standby, faster with the screen lit and while it searches for a
+  network (flight mode in Settings stops that). In the night cold, outdoors, it dies early below about
+  15% and comes back once it is warm again. It charges on the plug by the bed while Oskar sleeps.
+- **Photos.** Twelve pictures from home, June to the train north: graduation at Johanneberg, midsummer
+  on Orust, the bridge, the skerries, a crayfish party, Liseberg, fika in Haga, Elin's birthday, Mamma's
+  cat, Slottsskogen, a tram at Järntorget, snow through the train window. The backup never runs.
+- **Camera.** It shows the valley live through the lens on the back, but the storage is full: each
+  photo from home that Oskar deletes makes room for exactly one new one. Taken photos are kept in the
+  save. (Photos that matter for work orders are for 0.5; Lucia photos from home and Per's phone come
+  with Act 2.)
+- **Weather** shows what SMHI sent at the last contact, three days of it, then goes out of date.
+  **Settings** has flight mode, the network, the battery, the storage and the phone's details.
+
 ## Structure
 
 The contract runs from Monday 4 November to Friday 20 December 2019, and all 47 days are played,
@@ -290,8 +341,6 @@ Home and body:
   fatigue and some warmth.
 - **Logbook.** When Oskar lies down, the day's service log fills in (date, orders, weather): the
   save point, and a record of the winter that gives the silent hero no voice.
-- **Phone battery.** Cold drains it and it charges in the hut. Signal on a deck brings SMHI weather
-  warnings along with the city.
 
 The valley over the weeks:
 

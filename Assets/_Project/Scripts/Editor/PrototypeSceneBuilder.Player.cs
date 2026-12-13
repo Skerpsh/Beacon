@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Beacon.Audio;
 using Beacon.Dev;
 using Beacon.Interaction;
@@ -129,6 +130,10 @@ namespace Beacon.EditorTools
             var controller = player.AddComponent<FirstPersonController>();
             SetFields(controller, ("cameraPivot", pivot.transform));
             SetFields(player.AddComponent<Fatigue>(), ("cycle", systems.Cycle));
+            var phoneSpeaker = new GameObject("PhoneSpeaker").AddComponent<AudioSource>();
+            phoneSpeaker.transform.SetParent(player.transform, false);
+            phoneSpeaker.playOnAwake = false;
+            SetFields(player.AddComponent<Phone>(), ("cycle", systems.Cycle), ("speaker", phoneSpeaker));
             SetFields(player.AddComponent<DevTools>(), ("controller", controller), ("cycle", systems.Cycle));
             SetFields(player.AddComponent<PlayerInteractor>(), ("view", pivot.transform));
 
@@ -143,6 +148,7 @@ namespace Beacon.EditorTools
             beam.spotAngle = 52f;
             beam.innerSpotAngle = 18f;
             beam.shadows = LightShadows.Soft;
+            beam.cullingMask = ~(1 << HeldLayer); // a hand's width away, the beam would burn the phone white
             SetFields(beam.GetUniversalAdditionalLightData(), ("m_AdditionalLightsShadowResolutionTier", UniversalAdditionalLightData.AdditionalLightsShadowResolutionTierMedium));
             var flashlight = torch.AddComponent<Flashlight>();
             SetFields(flashlight, ("input", input), ("inventory", inventory), ("view", pivot.transform), ("beam", beam));
@@ -173,12 +179,122 @@ namespace Beacon.EditorTools
             face.transform.localRotation = Quaternion.Euler(90f, 0f, 0f);
             Prop(PrimitiveType.Cube, "Index", compassBody, new Vector3(0f, 0.009f, 0.047f), new Vector3(0.004f, 0.003f, 0.014f), art.PencilTip);
 
+            // Oskar's phone, a Kestrel K6: a graphite slab with bevelled edges, black glass, the screen a hair proud of it,
+            // keys on both sides and, on the back, the camera that the camera app looks through.
+            const float phoneW = 0.072f, phoneH = 0.146f, phoneD = 0.0085f;
+            var phoneBody = Group("Phone", hands);
+            phoneBody.localPosition = new Vector3(0.06f, -0.45f, 0.2f);
+            var shell = new GameObject("Shell");
+            shell.transform.SetParent(phoneBody, false);
+            shell.AddComponent<MeshFilter>().sharedMesh = PhoneShell(phoneW, phoneH, phoneD, 0.009f, 0.0015f);
+            var shellRenderer = shell.AddComponent<MeshRenderer>();
+            shellRenderer.sharedMaterials = new[] { art.PhoneFrame, art.PhoneGlass };
+            shellRenderer.shadowCastingMode = ShadowCastingMode.Off;
+            var phoneScreen = Prop(PrimitiveType.Quad, "PhoneScreen", phoneBody, new Vector3(0f, 0.002f, -phoneD / 2 - 0.0002f), new Vector3(0.064f, 0.1138f, 1f), art.PhoneScreen);
+            Prop(PrimitiveType.Cube, "Earpiece", phoneBody, new Vector3(0f, 0.0655f, -phoneD / 2), new Vector3(0.012f, 0.0013f, 0.0006f), art.PhoneFrame);
+            Prop(PrimitiveType.Cube, "FrontCamera", phoneBody, new Vector3(0.015f, 0.0655f, -phoneD / 2), new Vector3(0.0024f, 0.0024f, 0.0006f), art.Steel);
+            Prop(PrimitiveType.Cube, "VolumeKeys", phoneBody, new Vector3(-phoneW / 2 - 0.0004f, 0.03f, 0f), new Vector3(0.0014f, 0.022f, 0.0034f), art.PhoneFrame);
+            Prop(PrimitiveType.Cube, "PowerKey", phoneBody, new Vector3(phoneW / 2 + 0.0004f, 0.036f, 0f), new Vector3(0.0014f, 0.011f, 0.0034f), art.PhoneFrame);
+            Prop(PrimitiveType.Cube, "CameraBump", phoneBody, new Vector3(-0.02f, 0.056f, phoneD / 2 + 0.0005f), new Vector3(0.011f, 0.018f, 0.0012f), art.PhoneGlass);
+            Prop(PrimitiveType.Cube, "Flash", phoneBody, new Vector3(-0.009f, 0.06f, phoneD / 2 + 0.0002f), new Vector3(0.003f, 0.002f, 0.0006f), art.Plastic);
+            var lens = new GameObject("PhoneLens").AddComponent<Camera>();
+            lens.transform.SetParent(phoneBody, false);
+            lens.transform.localPosition = new Vector3(-0.02f, 0.06f, phoneD / 2 + 0.002f);
+            lens.nearClipPlane = 0.05f;
+            lens.farClipPlane = 2600f;
+            lens.fieldOfView = 62f;
+            lens.clearFlags = CameraClearFlags.SolidColor;
+            lens.backgroundColor = NightFog;
+            lens.depth = -2f;
+            lens.enabled = false;
+            lens.GetUniversalAdditionalCameraData().renderPostProcessing = true;
+            // A faint light of its own, so the frame and its edges still read in the dark. It touches nothing else.
+            var fill = new GameObject("PhoneFill").AddComponent<Light>();
+            fill.transform.SetParent(phoneBody, false);
+            fill.transform.localPosition = new Vector3(0.05f, 0.08f, -0.1f);
+            fill.type = LightType.Point;
+            fill.range = 0.4f;
+            fill.intensity = 0.06f;
+            fill.color = new Color(0.85f, 0.9f, 1f);
+            fill.shadows = LightShadows.None;
+            fill.cullingMask = 1 << HeldLayer;
+            foreach (var part in phoneBody.GetComponentsInChildren<Transform>(true)) part.gameObject.layer = HeldLayer;
+
             var map = hands.gameObject.AddComponent<HeldMap>();
             var compass = hands.gameObject.AddComponent<HeldCompass>();
+            var phone = hands.gameObject.AddComponent<HeldPhone>();
             SetFields(map, ("input", input), ("paper", paper), ("sheet", sheet.transform), ("pencilTip", pencil.transform),
-                ("retroCamera", retro), ("flashlight", flashlight), ("cycle", systems.Cycle), ("compass", compass));
+                ("retroCamera", retro), ("flashlight", flashlight), ("cycle", systems.Cycle), ("compass", compass), ("phone", phone));
             SetFields(compass, ("input", input), ("view", view), ("body", compassBody), ("card", card),
-                ("cardFace", face.GetComponent<Renderer>()), ("paper", paper), ("map", map), ("flashlight", flashlight), ("cycle", systems.Cycle));
+                ("cardFace", face.GetComponent<Renderer>()), ("paper", paper), ("map", map), ("phone", phone), ("flashlight", flashlight), ("cycle", systems.Cycle));
+            SetFields(phone, ("input", input), ("phone", input.GetComponent<Phone>()), ("cycle", systems.Cycle), ("body", phoneBody),
+                ("screen", phoneScreen.GetComponent<Renderer>()), ("lens", lens), ("eye", view.GetComponent<Camera>()), ("map", map), ("compass", compass));
+        }
+
+        /// <summary>The "Held" layer in TagManager: things in the hand that the torch must not light.</summary>
+        const int HeldLayer = 8;
+
+        /// <summary>A rounded slab with bevelled edges, centred, its glass facing -z. Submesh 0 is the frame and back, 1 the glass.</summary>
+        static Mesh PhoneShell(float width, float height, float depth, float radius, float bevel)
+        {
+            const int segments = 5;
+            var rings = new[] { (inset: bevel, z: -depth / 2), (inset: 0f, z: -depth / 2 + bevel), (inset: 0f, z: depth / 2 - bevel), (inset: bevel, z: depth / 2) };
+            var outlines = new List<Vector3>[rings.Length];
+            for (int r = 0; r < rings.Length; r++)
+            {
+                outlines[r] = new List<Vector3>();
+                for (int corner = 0; corner < 4; corner++)
+                {
+                    var centre = new Vector2((corner is 0 or 3 ? 1 : -1) * (width / 2 - radius), (corner < 2 ? 1 : -1) * (height / 2 - radius));
+                    for (int s = 0; s <= segments; s++)
+                    {
+                        float a = (corner + s / (float)segments) * Mathf.PI / 2;
+                        var p = centre + new Vector2(Mathf.Cos(a), Mathf.Sin(a)) * (radius - rings[r].inset);
+                        outlines[r].Add(new Vector3(p.x, p.y, rings[r].z));
+                    }
+                }
+            }
+
+            var frame = new List<Vector3>();
+            var glass = new List<Vector3>();
+            void Triangle(List<Vector3> list, Vector3 a, Vector3 b, Vector3 c, Vector3 outward)
+            {
+                if (Vector3.Dot(Vector3.Cross(b - a, c - a), outward) < 0f) (b, c) = (c, b);
+                list.Add(a);
+                list.Add(b);
+                list.Add(c);
+            }
+            int n = outlines[0].Count;
+            for (int i = 0; i < n; i++)
+            {
+                int j = (i + 1) % n;
+                for (int r = 0; r < rings.Length - 1; r++)
+                {
+                    Vector3 a = outlines[r][i], b = outlines[r][j], c = outlines[r + 1][j], d = outlines[r + 1][i];
+                    var mid = (a + b + c + d) / 4f;
+                    var outward = new Vector3(mid.x, mid.y, 0f).normalized + new Vector3(0f, 0f, r == 0 ? -1f : r == 2 ? 1f : 0f);
+                    Triangle(frame, a, b, c, outward);
+                    Triangle(frame, a, c, d, outward);
+                }
+                Triangle(glass, new Vector3(0f, 0f, -depth / 2), outlines[0][i], outlines[0][j], Vector3.back);
+                Triangle(frame, new Vector3(0f, 0f, depth / 2), outlines[3][i], outlines[3][j], Vector3.forward);
+            }
+
+            var mesh = new Mesh { name = "PhoneShell" };
+            var vertices = new List<Vector3>(frame);
+            vertices.AddRange(glass);
+            mesh.SetVertices(vertices);
+            mesh.SetUVs(0, new List<Vector2>(new Vector2[vertices.Count]));
+            mesh.subMeshCount = 2;
+            var frameIndices = new int[frame.Count];
+            for (int i = 0; i < frameIndices.Length; i++) frameIndices[i] = i;
+            var glassIndices = new int[glass.Count];
+            for (int i = 0; i < glassIndices.Length; i++) glassIndices[i] = frame.Count + i;
+            mesh.SetTriangles(frameIndices, 0);
+            mesh.SetTriangles(glassIndices, 1);
+            mesh.RecalculateNormals();
+            mesh.RecalculateBounds();
+            return ArtLibrary.SaveMesh("PhoneShell", mesh);
         }
 
         // ---------------------------------------------------------------- interface
@@ -235,6 +351,8 @@ namespace Beacon.EditorTools
                 ("dispatcher", systems.Dispatcher),
                 ("compass", player.GetComponentInChildren<HeldCompass>()),
                 ("fatigue", player.GetComponent<Fatigue>()),
+                ("phone", player.GetComponent<Phone>()),
+                ("crosshair", crosshair),
                 ("prompt", prompt), ("notice", notice), ("subtitle", subtitle), ("satchel", satchel), ("bearing", bearing), ("fade", fade));
         }
 

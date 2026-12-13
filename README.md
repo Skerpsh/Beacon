@@ -99,6 +99,9 @@ from it, so the map always matches the world.
 | Swap torch battery | R | |
 | Map (raise / lower) | M | |
 | Compass (raise / lower) | C | |
+| Phone (take out / put away) | P | |
+| Phone: pointer / tap / back | Mouse / LMB / RMB | |
+| Phone: scroll, swipe / scroll, zoom | Drag with LMB / mouse wheel | |
 | Satchel (watch, supplies) | Tab (hold) | |
 | Map: draw / cross / undo | LMB drag / RMB / Z | |
 | Map: hold closer or farther | Mouse wheel | |
@@ -122,6 +125,17 @@ sheet with grid squares and access notes, the alarm board, the SMHI forecast and
 Printed orders show their grid square in the satchel. While it is online the phone line is busy,
 and a dispatch call goes straight to voicemail.
 
+<img src="docs/images/hut-computer.png" width="49%" alt="The hut computer's FYR/OS menu in amber on a dark morning"> <img src="docs/images/hut-desk.png" width="49%" alt="The hut desk at night: the computer, the printer and the table map">
+
+Oskar's phone (P) has no coverage in the valley. On the tower decks a weak signal gets through and
+the texts from home that piled up arrive at once; he can only send a heart back. The battery runs
+down, dies early in the night cold and charges while he sleeps in the hut. The mouse moves a pointer
+over its screen: a lock screen to swipe open, app icons, the camera (once a photo from home is
+deleted to make room), a gallery of his Gothenburg summer, and offline maps of the trip north that
+stop short of the valley, where the GPS only finds him on a tower deck.
+
+<img src="docs/images/phone-home.png" width="49%" alt="Oskar's phone on a tower deck at dusk, the home screen over a photo of the Älvsborg Bridge"> <img src="docs/images/phone-texts.png" width="49%" alt="Mamma's texts on the phone at night, red tower lights in the fog behind">
+
 Days run from Monday 4 November 2019, an hour of real time each, with the daylight of that date near
 Östersund. Sleep in the hut's bed: the clock runs fast until you are rested, until the alarm clock by
 the bed rings (press E on it to set it), or until you press E. Lying down saves the game, and the next
@@ -142,15 +156,18 @@ Assets/_Project/
   Art/            Generated placeholder textures, materials, meshes
   Scenes/         Prototype.unity (generated)
   Settings/       Volume profiles
-  Shaders/        RetroLit (vertex-snapped lit), BeaconGlow (fog-piercing halo), RetroScreen (dither + quantize)
+  Shaders/        RetroLit (vertex-snapped lit), BeaconGlow (fog-piercing halo), RetroScreen (dither + quantize),
+                  PixelScreen (crisp texels on the phone's screen)
   Scripts/
     Runtime/      Beacon.Runtime assembly
       Audio/        Procedural wind
       Dev/          DevTools (editor and development builds: fly, day/night, days, jumps to places)
       Interaction/  IInteractable, PlayerInteractor (hold-to-use)
       Navigation/   PaperMap (pencil marks), HeldMap, HeldCompass, Bearing, MapFont
-      Player/       Input, first-person controller, fatigue, flashlight with battery, inventory
-      Rendering/    RetroCamera (low-res target, sharper while reading)
+      Player/       Input, first-person controller, fatigue, flashlight with battery, inventory,
+                    Phone (signal, battery, texts, photos), HeldPhone (its screen and apps),
+                    PhonePhotos, PhoneMap, PhoneCanvas
+      Rendering/    RetroCamera (low-res target, sharper while reading, native with the phone up)
       UI/           HUD (prompts, notices, dispatch subtitles, satchel)
       World/        Valley (terrain, water, roads and forest as math), Forest (instanced trees),
                     Tower, BeaconLight, Ladder, TowerControlPanel, DayNightCycle (clock and calendar),
@@ -169,6 +186,10 @@ Assets/_Project/
   snapping off, or the wobble would push them through it.
 - The hut computer's screen is a texture drawn with the map's pixel font, 80 × 25 characters, with
   mipmaps so that from across the room the text blurs into a glow instead of crawling.
+- The phone's screen is a 144 × 256 texture. While the phone is up the world renders at the
+  display's own resolution, and `PixelScreen` keeps every texel a hard-edged square at any tilt,
+  blending only the one screen pixel along each border, so the small print stays crisp. The torch
+  skips the phone's `Held` layer, which would otherwise burn white a hand's width from the lamp.
 - `BeaconGlow` draws obstruction lights as camera-facing halos that grow with distance and cut
   through fog, so far towers read as blinking red points.
 - Fog, a dim moon, warm practical lights and URP post-processing (bloom, grain, vignette) set the mood.

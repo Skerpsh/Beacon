@@ -18,6 +18,7 @@ namespace Beacon.Player
         InputAction reload;
         InputAction map;
         InputAction compass;
+        InputAction phone;
         InputAction satchel;
         InputAction primary;
         InputAction secondary;
@@ -45,6 +46,7 @@ namespace Beacon.Player
         public bool ReloadPressed => Pressed(reload);
         public bool MapPressed => Pressed(map);
         public bool CompassPressed => Pressed(compass);
+        public bool PhonePressed => Pressed(phone);
         public bool SatchelHeld => Live && satchel.IsPressed();
         public bool PrimaryPressed => Pressed(primary);
         public bool PrimaryHeld => Live && primary.IsPressed();
@@ -75,6 +77,7 @@ namespace Beacon.Player
             reload = Button("SwapBattery", "<Keyboard>/r", "<Gamepad>/buttonWest");
             map = Button("Map", "<Keyboard>/m", "<Gamepad>/select");
             compass = Button("Compass", "<Keyboard>/c", "<Gamepad>/dpad/up");
+            phone = Button("Phone", "<Keyboard>/p");
             satchel = Button("Satchel", "<Keyboard>/tab", "<Gamepad>/dpad/down");
             primary = Button("Primary", "<Mouse>/leftButton", "<Gamepad>/rightTrigger");
             secondary = Button("Secondary", "<Mouse>/rightButton", "<Gamepad>/leftTrigger");
@@ -91,7 +94,7 @@ namespace Beacon.Player
 
         IEnumerable<InputAction> All => new[]
         {
-            move, pointer, stickLook, sprint, interact, flashlight, reload, map, compass, satchel,
+            move, pointer, stickLook, sprint, interact, flashlight, reload, map, compass, phone, satchel,
             primary, secondary, undo, zoom, releaseCursor,
         };
 

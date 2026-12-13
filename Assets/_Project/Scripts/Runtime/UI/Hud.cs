@@ -27,8 +27,10 @@ namespace Beacon.UI
         [SerializeField] Dispatcher dispatcher;
         [SerializeField] HeldCompass compass;
         [SerializeField] Fatigue fatigue;
+        [SerializeField] Phone phone;
 
         [Header("Widgets")]
+        [SerializeField] Graphic crosshair;
         [SerializeField] Text prompt;
         [SerializeField] Text notice;
         [SerializeField] Text subtitle;
@@ -37,7 +39,7 @@ namespace Beacon.UI
         [SerializeField] Image fade;
 
         [SerializeField] float noticeSeconds = 4f;
-        [TextArea] [SerializeField] string startHint = "M  MAP     C  COMPASS     F  TORCH     TAB  SATCHEL";
+        [TextArea] [SerializeField] string startHint = "M  MAP     C  COMPASS     P  PHONE     F  TORCH     TAB  SATCHEL";
 
         float noticeTimer;
         float subtitleTimer;
@@ -51,6 +53,7 @@ namespace Beacon.UI
             inventory.Changed += OnInventoryChanged;
             dispatcher.Spoke += OnDispatcherSpoke;
             dispatcher.SheetPrinted += OnSheetPrinted;
+            phone.Received += OnTextsReceived;
             fatigue.StageChanged += OnStageChanged;
             fatigue.FellAsleep += OnFellAsleep;
             fatigue.WokeUp += OnWokeUp;
@@ -64,6 +67,7 @@ namespace Beacon.UI
             inventory.Changed -= OnInventoryChanged;
             dispatcher.Spoke -= OnDispatcherSpoke;
             dispatcher.SheetPrinted -= OnSheetPrinted;
+            phone.Received -= OnTextsReceived;
             fatigue.StageChanged -= OnStageChanged;
             fatigue.FellAsleep -= OnFellAsleep;
             fatigue.WokeUp -= OnWokeUp;
@@ -79,6 +83,7 @@ namespace Beacon.UI
 
         void Update()
         {
+            crosshair.enabled = !input.LookSuppressed && !input.Typing; // nothing to aim at with the map or the phone up
             UpdatePrompt();
             Fade(notice, ref noticeTimer);
             Fade(subtitle, ref subtitleTimer);
@@ -91,6 +96,7 @@ namespace Beacon.UI
                   $"SPARE LAMPS  {inventory.Count(Item.SpareLamp)}\n" +
                   $"BATTERIES  {inventory.Count(Item.Battery)}\n" +
                   $"TORCH  {Mathf.RoundToInt(flashlight.Charge * 100f)}%" +
+                  $"\nPHONE  {(phone.On ? $"{Mathf.CeilToInt(phone.Battery * 100f)}%" : phone.Battery > 0f ? "DEAD (COLD)" : "DEAD")}" +
                   string.Concat(dispatcher.Open.Select(o => $"\nWO {o.ticket}  {o.site}  {Grid(o)}{Dispatcher.Due(o.due, cycle.Day).ToUpperInvariant()}"))
                 : string.Empty;
             bearing.text = compass.IsRaised ? $"BRG {Bearing.Format(compass.Heading)}" : string.Empty;
@@ -139,6 +145,8 @@ namespace Beacon.UI
             var p = tower.transform.position;
             return $"GRID {Valley.GridRef(p.x, p.z)}  ";
         }
+
+        void OnTextsReceived(int count) => Notify(count == 1 ? "The phone buzzes. [P]" : $"The phone buzzes, {count} times. [P]");
 
         void OnSheetPrinted() => Notify("The order sheet goes into the satchel.");
 

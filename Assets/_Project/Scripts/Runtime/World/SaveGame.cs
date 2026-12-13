@@ -29,6 +29,7 @@ namespace Beacon.World
             public int plannedDay, nextTicket, callDay = -1;
             public float callHour;
             public PaperMap.SavedMark[] marks = Array.Empty<PaperMap.SavedMark>();
+            public Phone.Saved phone;
         }
 
         public static string FilePath => Path.Combine(Application.persistentDataPath, "save.json");
@@ -37,6 +38,7 @@ namespace Beacon.World
         DayNightCycle cycle;
         Dispatcher dispatcher;
         Fatigue fatigue;
+        Phone handset;
         PlayerInventory inventory;
         Flashlight torch;
         PaperMap map;
@@ -47,6 +49,7 @@ namespace Beacon.World
             cycle = FindAnyObjectByType<DayNightCycle>();
             dispatcher = FindAnyObjectByType<Dispatcher>();
             fatigue = FindAnyObjectByType<Fatigue>();
+            handset = FindAnyObjectByType<Phone>();
             inventory = FindAnyObjectByType<PlayerInventory>();
             torch = FindAnyObjectByType<Flashlight>();
             map = FindAnyObjectByType<PaperMap>();
@@ -87,6 +90,7 @@ namespace Beacon.World
                 callDay = callDay,
                 callHour = callHour,
                 marks = map.SaveMarks(),
+                phone = handset.Save(),
             };
 
             // Write beside the old save first, so a crash mid-write never leaves a broken one.
@@ -140,6 +144,7 @@ namespace Beacon.World
             // After the towers: an old save's dark towers become its open orders.
             dispatcher.Restore(data.orders, data.plannedDay, data.nextTicket, data.callDay, data.callHour);
             map.LoadMarks(data.marks);
+            handset.Restore(data.phone);
         }
     }
 }

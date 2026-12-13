@@ -23,7 +23,7 @@ namespace Beacon.Rendering
         Camera worldCamera;
         RenderTexture target;
         Vector2Int screenSize;
-        bool focus;
+        bool focus, native;
         Material screen;
         float baseVignette;
 
@@ -33,6 +33,18 @@ namespace Beacon.Rendering
             set
             {
                 if (screen != null) screen.SetFloat(VignetteId, Mathf.Clamp01(baseVignette + value));
+            }
+        }
+
+        /// <summary>Renders at the display's own resolution while true: the phone's screen, read from a hand's width.</summary>
+        public bool Native
+        {
+            get => native;
+            set
+            {
+                if (native == value) return;
+                native = value;
+                if (isActiveAndEnabled) Rebuild();
             }
         }
 
@@ -76,7 +88,7 @@ namespace Beacon.Rendering
         void Rebuild()
         {
             screenSize = new Vector2Int(Screen.width, Screen.height);
-            int height = focus ? focusResolution : verticalResolution;
+            int height = native ? Mathf.Max(1, screenSize.y) : focus ? focusResolution : verticalResolution;
             int width = Mathf.Max(1, Mathf.RoundToInt(height * (float)screenSize.x / Mathf.Max(1, screenSize.y)));
 
             Release();

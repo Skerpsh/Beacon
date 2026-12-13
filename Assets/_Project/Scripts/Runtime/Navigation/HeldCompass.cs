@@ -36,6 +36,7 @@ namespace Beacon.Navigation
         [SerializeField] Renderer cardFace;
         [SerializeField] PaperMap paper;
         [SerializeField] HeldMap map;
+        [SerializeField] HeldPhone phone;
         [SerializeField] Flashlight flashlight;
         [SerializeField] DayNightCycle cycle;
 
@@ -73,7 +74,11 @@ namespace Beacon.Navigation
             if (input.CompassPressed)
             {
                 IsRaised = !IsRaised;
-                if (IsRaised) map.Lower();
+                if (IsRaised)
+                {
+                    map.Lower();
+                    phone.Lower();
+                }
             }
 
             float tremor = fatigue != null ? fatigue.Tremor : 0f;

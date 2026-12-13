@@ -243,10 +243,10 @@ namespace Beacon.World
 
         // Sound, made on the spot like the phone's ring.
 
-        static float Tone(float t, float hz) => Mathf.Sin(t * hz * 2f * Mathf.PI);
-        static float Noise() => (float)Hiss.NextDouble() * 2f - 1f;
+        internal static float Tone(float t, float hz) => Mathf.Sin(t * hz * 2f * Mathf.PI);
+        internal static float Noise() => (float)Hiss.NextDouble() * 2f - 1f;
 
-        static AudioClip Synth(string name, float seconds, Func<float, float> wave)
+        internal static AudioClip Synth(string name, float seconds, Func<float, float> wave)
         {
             const int rate = 22050;
             var samples = new float[Mathf.CeilToInt(rate * seconds)];

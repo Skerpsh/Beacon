@@ -20,7 +20,7 @@ namespace Beacon.EditorTools
 
         public Material Ground, Concrete, TowerRed, TowerWhite, Steel, DarkSteel, Wood, HutWall, Roof,
             WindowLit, LampLit, Pine, Spruce, Bark, Rock, Rust, Indicator, Glow, Blanket, MapSheet, TableMap, CompassCard, PencilTip,
-            Water, FaluRed, WhiteTrim, WindowDark, Plastic, Monitor, Screen, StickyNote, TableWood;
+            Water, FaluRed, WhiteTrim, WindowDark, Plastic, Monitor, Screen, StickyNote, TableWood, PhoneFrame, PhoneGlass, PhoneScreen;
         public Mesh SpruceTree, PineTree, BogPineTree, RockMesh;
         public Mesh Terrain;
 
@@ -64,6 +64,10 @@ namespace Beacon.EditorTools
                 Monitor = Lit("Monitor", null, new Color(0.74f, 0.7f, 0.6f), snap: false),
                 Screen = Unlit("ComputerScreen", null, Color.white),
                 StickyNote = Lit("StickyNote", null, new Color(0.93f, 0.84f, 0.36f), snap: false),
+                // Held a hand's width from the eye, where snapping would shake it and poke the glass through the screen.
+                PhoneFrame = Lit("PhoneFrame", null, new Color(0.2f, 0.21f, 0.23f), snap: false),
+                PhoneGlass = Lit("PhoneGlass", null, new Color(0.015f, 0.016f, 0.02f), snap: false),
+                PhoneScreen = LoadOrCreateMaterial("PhoneScreen", "Beacon/PixelScreen"),
                 Glow = GlowMaterial("BeaconGlowRed"),
                 Blanket = Lit("Blanket", planks, new Color(0.45f, 0.16f, 0.12f)),
                 PencilTip = Unlit("PencilTip", null, new Color(0.7f, 0.12f, 0.06f)),

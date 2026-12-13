@@ -448,10 +448,6 @@ namespace Beacon.World
             yield return $"{contact.Board.Count(s => s.state == TowerState.Failed)} SITES IN ALARM. A REPAIRED SITE CLEARS AT THE NEXT CONTACT.";
         }
 
-        static readonly string[] Winds = { "N", "NE", "E", "SE", "S", "SW", "W", "NW" };
-        static readonly string[] Skies = { "CLEAR", "PARTLY CLOUDY", "OVERCAST", "LOW CLOUD, FOG", "FOG IN THE VALLEYS" };
-
-        // shortcut: the forecast is flavour, the game has no weather yet; drive it from the weather once there is one.
         IEnumerable<string> ForecastLines()
         {
             yield return Spread("SMHI FORECAST  JÄMTLAND MOUNTAINS", contact == null ? "" : $"ISSUED {Date(contact.Day)} 06:00");
@@ -465,12 +461,10 @@ namespace Beacon.World
             string warning = "NO WARNINGS IN FORCE.";
             for (int day = contact.Day; day < contact.Day + 3; day++)
             {
-                int temperature = Mathf.RoundToInt(-1f - day * 0.25f + Dispatcher.Roll(day, 101) * 8f - 4f);
-                int wind = 2 + (int)(Dispatcher.Roll(day, 102) * 15f);
-                string sky = Skies[(int)(Dispatcher.Roll(day, 103) * Skies.Length)], from = Winds[(int)(Dispatcher.Roll(day, 104) * Winds.Length)];
+                var (temperature, wind, from, sky) = Forecast.For(day);
                 string name = day == contact.Day ? "TODAY" : Date(day);
                 yield return $"{name,-14}{temperature + " C",-9}{from + " " + wind + " M/S",-15}{sky}";
-                if (wind >= 14 && warning.StartsWith("NO")) warning = $"CLASS 1 WARNING: STRONG WIND IN THE MOUNTAINS, {name}.";
+                if (wind >= Forecast.StrongWind && warning.StartsWith("NO")) warning = $"CLASS 1 WARNING: STRONG WIND IN THE MOUNTAINS, {name}.";
             }
             yield return "";
             yield return warning;
@@ -501,7 +495,7 @@ namespace Beacon.World
             return metres < 30 ? $"BY THE {name}" : $"{name}, {metres} M ON FOOT";
         }
 
-        static IEnumerable<string> Wrap(string text, int width)
+        internal static IEnumerable<string> Wrap(string text, int width)
         {
             var line = new StringBuilder();
             foreach (var word in text.Split(' ', StringSplitOptions.RemoveEmptyEntries))
