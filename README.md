@@ -1,8 +1,8 @@
 <div align="center">
 
-# BEACON
+# DISTRICT 7
 
-**Keep the lights burning in District 7.**
+**Keep the lights burning.**
 
 An atmospheric first-person game about a tower technician in a fog-bound Swedish valley, winter 2019.
 Paper map, compass, pencil and a ladder. No GPS, no minimap, no "you are here".
@@ -74,14 +74,14 @@ See [docs/DESIGN.md](docs/DESIGN.md) for the full concept.
 ## Getting started
 
 To play without Unity, take a development build for Windows or Linux from
-[Releases](https://github.com/Skerpsh/Beacon/releases). To work on it:
+[Releases](https://github.com/Skerpsh/District7/releases). To work on it:
 
 1. Open the project folder in Unity Hub.
 2. Open `Assets/_Project/Scenes/Prototype.unity` and press Play.
-3. **Beacon → Build Development Players** makes the Windows and Linux builds in `Builds/<version>/`.
+3. **District 7 → Build Development Players** makes the Windows and Linux builds in `Builds/<version>/`.
 
 The prototype scene is **generated from code**. To rebuild it after changing the builder, use
-**Beacon → Rebuild Prototype Scene** in the editor menu. Edit the
+**District 7 → Rebuild Prototype Scene** in the editor menu. Edit the
 `Assets/_Project/Scripts/Editor/PrototypeSceneBuilder*.cs` files, not the `.unity` file.
 The valley's shape lives in `Valley.cs` (runtime): the builder makes the terrain from it, `Forest`
 grows the trees from it at load, and `MapBaker` prints the survey map and compass card in `Art/Map/`
@@ -140,7 +140,9 @@ Days run from Monday 4 November 2019, an hour of real time each, with the daylig
 Östersund. Sleep in the hut's bed: the clock runs fast until you are rested, until the alarm clock by
 the bed rings (press E on it to set it), or until you press E. Lying down saves the game, and the next
 start puts you back in that bed. Tiredness grows while you are awake, faster on ladders, running, in
-water and up in the wind; the satchel (Tab) shows how tired you are.
+water and up in the wind; the satchel (Tab) shows how tired you are. The game was called *Beacon*
+until 0.4; the first start under the new name copies a save from the old folder and leaves the old
+one where it was.
 
 Ladders: walk into one and hold forward to climb. Look down while holding forward to descend.
 At the top, face the tower and keep moving forward to step onto the deck.

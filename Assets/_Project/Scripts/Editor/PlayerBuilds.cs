@@ -15,15 +15,15 @@ namespace Beacon.EditorTools
     {
         public const string Version = "0.4.0-dev.1";
 
-        [MenuItem("Beacon/Build Development Players")]
+        [MenuItem("District 7/Build Development Players")]
         public static void Run()
         {
             PlayerSettings.bundleVersion = Version;
             PlayerSettings.SetIcons(NamedBuildTarget.Unknown, new[] { ArtLibrary.Icon() }, IconKind.Any);
             AssetDatabase.SaveAssets();
 
-            Build(BuildTarget.StandaloneWindows64, "windows-x64/Beacon.exe");
-            Build(BuildTarget.StandaloneLinux64, "linux-x64/Beacon.x86_64");
+            Build(BuildTarget.StandaloneWindows64, "windows-x64/District7.exe");
+            Build(BuildTarget.StandaloneLinux64, "linux-x64/District7.x86_64");
         }
 
         static void Build(BuildTarget target, string file)

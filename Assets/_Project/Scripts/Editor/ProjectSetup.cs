@@ -11,7 +11,7 @@ namespace Beacon.EditorTools
     /// </summary>
     public static class ProjectSetup
     {
-        [MenuItem("Beacon/Rebuild Prototype Scene")]
+        [MenuItem("District 7/Rebuild Prototype Scene")]
         public static void Run()
         {
             ConfigureRendering();
@@ -49,7 +49,7 @@ namespace Beacon.EditorTools
 
         static void ConfigurePlayer()
         {
-            PlayerSettings.productName = "Beacon";
+            PlayerSettings.productName = "District 7"; // also the save folder; SaveGame adopts the one from when it was "Beacon"
             PlayerSettings.colorSpace = ColorSpace.Linear;
         }
     }

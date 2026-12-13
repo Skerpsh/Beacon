@@ -1,4 +1,4 @@
-# Beacon: design notes
+# District 7: design notes
 
 ## Pitch
 

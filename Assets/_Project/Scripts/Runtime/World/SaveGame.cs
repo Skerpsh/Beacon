@@ -33,6 +33,8 @@ namespace Beacon.World
         }
 
         public static string FilePath => Path.Combine(Application.persistentDataPath, "save.json");
+        /// <summary>Where the save lived while the game was called Beacon (until 0.4): a sibling of today's data folder.</summary>
+        static string OldFilePath => Path.Combine(Path.GetDirectoryName(Application.persistentDataPath) ?? "", "Beacon", "save.json");
         public static event Action Saved;
 
         DayNightCycle cycle;
@@ -55,6 +57,7 @@ namespace Beacon.World
             map = FindAnyObjectByType<PaperMap>();
             bed = FindAnyObjectByType<Bed>();
 
+            Adopt(OldFilePath, FilePath);
             if (File.Exists(FilePath)) Load();
             fatigue.FellAsleep += OnFellAsleep;
         }
@@ -105,6 +108,27 @@ namespace Beacon.World
             catch (Exception e) when (e is IOException or UnauthorizedAccessException)
             {
                 Debug.LogWarning($"[Beacon] Could not save to {FilePath}: {e.Message}");
+            }
+        }
+
+        /// <summary>
+        /// Copies a save from the game's old name over once, if there is none under the new one yet. The old file
+        /// is left where it was. Returns whether it copied.
+        /// </summary>
+        public static bool Adopt(string from, string to)
+        {
+            if (File.Exists(to) || !File.Exists(from)) return false;
+            try
+            {
+                Directory.CreateDirectory(Path.GetDirectoryName(to) ?? ".");
+                File.Copy(from, to, overwrite: false);
+                Debug.Log($"[Beacon] Copied the save from {from} to {to}.");
+                return true;
+            }
+            catch (Exception e) when (e is IOException or UnauthorizedAccessException)
+            {
+                Debug.LogWarning($"[Beacon] Could not copy the old save from {from}: {e.Message}");
+                return false;
             }
         }
 
