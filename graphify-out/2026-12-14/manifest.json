@@ -1,0 +1,645 @@
+{
+  "Assets/_Project/Scripts/Editor/ArtLibrary.cs": {
+    "mtime": 1797126325.9534078,
+    "seen": 1797283725.9045744,
+    "ast_hash": "4312f77bae3635248b8d2b417b4452ba",
+    "semantic_hash": "4312f77bae3635248b8d2b417b4452ba"
+  },
+  "Assets/_Project/Scripts/Editor/ProjectSetup.cs": {
+    "mtime": 1797127295.574253,
+    "seen": 1797283725.9047117,
+    "ast_hash": "0a390db6a780bbd6d0e4a6d6eca89240",
+    "semantic_hash": "0a390db6a780bbd6d0e4a6d6eca89240"
+  },
+  "Assets/_Project/Scripts/Editor/PrototypeSceneBuilder.cs": {
+    "mtime": 1797087809.6647036,
+    "seen": 1797283725.9049766,
+    "ast_hash": "e34a23d5d07c28eee2b8ce421a1faeb5",
+    "semantic_hash": "e34a23d5d07c28eee2b8ce421a1faeb5"
+  },
+  "Assets/_Project/Scripts/Runtime/Audio/WindAmbience.cs": {
+    "mtime": 1797022978.5447786,
+    "seen": 1797025940.31684,
+    "ast_hash": "a3145f7b002abc932882281811787903",
+    "semantic_hash": "a3145f7b002abc932882281811787903"
+  },
+  "Assets/_Project/Scripts/Runtime/Interaction/IInteractable.cs": {
+    "mtime": 1797027589.1868043,
+    "seen": 1797283725.905175,
+    "ast_hash": "1db6ac06eca55ee558e6909984b4184d",
+    "semantic_hash": "1db6ac06eca55ee558e6909984b4184d"
+  },
+  "Assets/_Project/Scripts/Runtime/Interaction/PlayerInteractor.cs": {
+    "mtime": 1797029978.2435822,
+    "seen": 1797283725.9052234,
+    "ast_hash": "0213f7094d3401c2b33fd688fd2022e9",
+    "semantic_hash": "0213f7094d3401c2b33fd688fd2022e9"
+  },
+  "Assets/_Project/Scripts/Runtime/Player/FirstPersonController.cs": {
+    "mtime": 1797100250.516327,
+    "seen": 1797283725.9055545,
+    "ast_hash": "8bcbdeb2f8ece881535db3160c72cdc0",
+    "semantic_hash": "8bcbdeb2f8ece881535db3160c72cdc0"
+  },
+  "Assets/_Project/Scripts/Runtime/Player/Flashlight.cs": {
+    "mtime": 1797100290.9978228,
+    "seen": 1797283725.9056025,
+    "ast_hash": "9b5edf07a4d24d248c7619aebd571ddf",
+    "semantic_hash": "9b5edf07a4d24d248c7619aebd571ddf"
+  },
+  "Assets/_Project/Scripts/Runtime/Player/PlayerInputReader.cs": {
+    "mtime": 1797123161.6830792,
+    "seen": 1797283725.9059246,
+    "ast_hash": "7e1bfd394387b31897a7a5a0452dbf29",
+    "semantic_hash": "7e1bfd394387b31897a7a5a0452dbf29"
+  },
+  "Assets/_Project/Scripts/Runtime/Rendering/RetroCamera.cs": {
+    "mtime": 1797126325.949099,
+    "seen": 1797283725.9059885,
+    "ast_hash": "e21ccb68db907639cb0e7e362cb04c89",
+    "semantic_hash": "e21ccb68db907639cb0e7e362cb04c89"
+  },
+  "Assets/_Project/Scripts/Runtime/UI/Hud.cs": {
+    "mtime": 1797126325.9528794,
+    "seen": 1797283725.9060242,
+    "ast_hash": "6070ee39171d4e457b018ba1f08f4d7f",
+    "semantic_hash": "6070ee39171d4e457b018ba1f08f4d7f"
+  },
+  "Assets/_Project/Scripts/Runtime/World/BeaconLight.cs": {
+    "mtime": 1797023484.3386106,
+    "seen": 1797025940.3168547,
+    "ast_hash": "87bd06e163aad5902a4d548106d92925",
+    "semantic_hash": "87bd06e163aad5902a4d548106d92925"
+  },
+  "Assets/_Project/Scripts/Runtime/World/Ladder.cs": {
+    "mtime": 1797022922.1303818,
+    "seen": 1797025940.316856,
+    "ast_hash": "3d69b1bd571b33815e06d3defc733991",
+    "semantic_hash": "3d69b1bd571b33815e06d3defc733991"
+  },
+  "Assets/_Project/Scripts/Runtime/World/LightFlicker.cs": {
+    "mtime": 1797022978.4467762,
+    "seen": 1797025940.316857,
+    "ast_hash": "0503e03fc66d9cc3bb4ebb4408c8b4a1",
+    "semantic_hash": "0503e03fc66d9cc3bb4ebb4408c8b4a1"
+  },
+  "Assets/_Project/Scripts/Runtime/World/Tower.cs": {
+    "mtime": 1797027682.7461238,
+    "seen": 1797283725.906622,
+    "ast_hash": "2d9891c43b66b517e8001ac49c0d6443",
+    "semantic_hash": "2d9891c43b66b517e8001ac49c0d6443"
+  },
+  "Assets/_Project/Scripts/Runtime/World/TowerControlPanel.cs": {
+    "mtime": 1797027589.1870813,
+    "seen": 1797283725.906654,
+    "ast_hash": "af8e03ee4a7b7ad0a0af09e4c131bf66",
+    "semantic_hash": "af8e03ee4a7b7ad0a0af09e4c131bf66"
+  },
+  "Assets/_Project/Tests/EditMode/BeaconLightPatternTests.cs": {
+    "mtime": 1797023522.0754979,
+    "seen": 1797025940.3168607,
+    "ast_hash": "b187fe1bc7d5ce13dfb637e3b6f9ed19",
+    "semantic_hash": "b187fe1bc7d5ce13dfb637e3b6f9ed19"
+  },
+  "README.md": {
+    "mtime": 1797165593.0092273,
+    "seen": 1797283725.9071088,
+    "ast_hash": "7111d9562bd3d9d8fc2129493feb6160",
+    "semantic_hash": "7111d9562bd3d9d8fc2129493feb6160"
+  },
+  "docs/DESIGN.md": {
+    "mtime": 1797127295.5753787,
+    "seen": 1797283725.9071274,
+    "ast_hash": "8d2d7967f76c1693bca06264f101426a",
+    "semantic_hash": "8d2d7967f76c1693bca06264f101426a"
+  },
+  "docs/images/keepers-hut.png": {
+    "mtime": 1797093150.7811463,
+    "seen": 1797283725.9075267,
+    "ast_hash": "fd4f44d70b0b1acaf6d6d66dff245ccc",
+    "semantic_hash": "fd4f44d70b0b1acaf6d6d66dff245ccc"
+  },
+  "docs/images/tower.png": {
+    "mtime": 1797093150.7831128,
+    "seen": 1797283725.9076893,
+    "ast_hash": "27bf88a62d172c0383d4549d87342c1c",
+    "semantic_hash": "27bf88a62d172c0383d4549d87342c1c"
+  },
+  ".github/workflows/ci.yml": {
+    "mtime": 1797264753.2647748,
+    "seen": 1797283725.904503,
+    "ast_hash": "d00ef49de823ea721fce6300b086026f",
+    "semantic_hash": "d00ef49de823ea721fce6300b086026f"
+  },
+  "Assets/_Project/Scripts/Editor/ExternalEditWatcher.cs": {
+    "mtime": 1797029978.2485733,
+    "seen": 1797283725.9046137,
+    "ast_hash": "51d070286e3fda17f849a4a9dda6c81d",
+    "semantic_hash": "51d070286e3fda17f849a4a9dda6c81d"
+  },
+  "Assets/_Project/Scripts/Editor/MapBaker.cs": {
+    "mtime": 1797110546.9619012,
+    "seen": 1797283725.9046476,
+    "ast_hash": "64b9de4416b59c8886920b666725b0aa",
+    "semantic_hash": "64b9de4416b59c8886920b666725b0aa"
+  },
+  "Assets/_Project/Scripts/Editor/PlayerBuilds.cs": {
+    "mtime": 1797263514.6847782,
+    "seen": 1797283725.9046805,
+    "ast_hash": "97888265a4ffaa977645063e9f3f1881",
+    "semantic_hash": "97888265a4ffaa977645063e9f3f1881"
+  },
+  "Assets/_Project/Scripts/Editor/PrototypeSceneBuilder.Hut.cs": {
+    "mtime": 1797113806.0239906,
+    "seen": 1797283725.904755,
+    "ast_hash": "6cb254d7928deeaf9601fab41900ea13",
+    "semantic_hash": "6cb254d7928deeaf9601fab41900ea13"
+  },
+  "Assets/_Project/Scripts/Editor/PrototypeSceneBuilder.Player.cs": {
+    "mtime": 1797172044.4904706,
+    "seen": 1797283725.9048016,
+    "ast_hash": "74c6459410b5a4be0d224a61e8d74e54",
+    "semantic_hash": "74c6459410b5a4be0d224a61e8d74e54"
+  },
+  "Assets/_Project/Scripts/Editor/PrototypeSceneBuilder.Towers.cs": {
+    "mtime": 1797261912.552174,
+    "seen": 1797283725.9048464,
+    "ast_hash": "290e04364e5cd5d5a9247f799cda9bd7",
+    "semantic_hash": "290e04364e5cd5d5a9247f799cda9bd7"
+  },
+  "Assets/_Project/Scripts/Editor/PrototypeSceneBuilder.Valley.cs": {
+    "mtime": 1797087809.6645122,
+    "seen": 1797283725.9048889,
+    "ast_hash": "218a5d5fc5cac91d7a9237b6729dadbd",
+    "semantic_hash": "218a5d5fc5cac91d7a9237b6729dadbd"
+  },
+  "Assets/_Project/Scripts/Editor/PrototypeSceneBuilder.Village.cs": {
+    "mtime": 1797086137.258959,
+    "seen": 1797283725.904933,
+    "ast_hash": "995234713364529a4aace3fcf1a87a39",
+    "semantic_hash": "995234713364529a4aace3fcf1a87a39"
+  },
+  "Assets/_Project/Scripts/Runtime/Dev/DevTools.cs": {
+    "mtime": 1797112154.052003,
+    "seen": 1797283725.9051273,
+    "ast_hash": "855f9e24e6ef200930d1e0c39246cc7a",
+    "semantic_hash": "855f9e24e6ef200930d1e0c39246cc7a"
+  },
+  "Assets/_Project/Scripts/Runtime/Navigation/Bearing.cs": {
+    "mtime": 1797027767.66835,
+    "seen": 1797283725.9052708,
+    "ast_hash": "7328d44c7c0f0c8603411f8000a128cc",
+    "semantic_hash": "7328d44c7c0f0c8603411f8000a128cc"
+  },
+  "Assets/_Project/Scripts/Runtime/Navigation/HeldCompass.cs": {
+    "mtime": 1797123381.8752227,
+    "seen": 1797283725.9053187,
+    "ast_hash": "dd04c0f609a840cb9932b642ff1e4ff6",
+    "semantic_hash": "dd04c0f609a840cb9932b642ff1e4ff6"
+  },
+  "Assets/_Project/Scripts/Runtime/Navigation/HeldMap.cs": {
+    "mtime": 1797126325.949241,
+    "seen": 1797283725.9053652,
+    "ast_hash": "bd0c93cd29e40ce3d16cd14eecac2eb7",
+    "semantic_hash": "bd0c93cd29e40ce3d16cd14eecac2eb7"
+  },
+  "Assets/_Project/Scripts/Runtime/Navigation/MapFont.cs": {
+    "mtime": 1797112132.5983365,
+    "seen": 1797283725.9054122,
+    "ast_hash": "6ab3c94c833c12e67f56045da8cfcea2",
+    "semantic_hash": "6ab3c94c833c12e67f56045da8cfcea2"
+  },
+  "Assets/_Project/Scripts/Runtime/Navigation/PaperMap.cs": {
+    "mtime": 1797100290.898819,
+    "seen": 1797283725.9054585,
+    "ast_hash": "71c6b2478d702e3f399ab5e655f1d63d",
+    "semantic_hash": "71c6b2478d702e3f399ab5e655f1d63d"
+  },
+  "Assets/_Project/Scripts/Runtime/Player/Fatigue.cs": {
+    "mtime": 1797106822.3452446,
+    "seen": 1797283725.905506,
+    "ast_hash": "ba7147467db2145bf8667194f406acc1",
+    "semantic_hash": "ba7147467db2145bf8667194f406acc1"
+  },
+  "Assets/_Project/Scripts/Runtime/Player/HeldPhone.Apps.cs": {
+    "mtime": 1797125167.879924,
+    "seen": 1797283725.9056501,
+    "ast_hash": "3cb1bb4762c9981704f92482d2f78c0d",
+    "semantic_hash": "3cb1bb4762c9981704f92482d2f78c0d"
+  },
+  "Assets/_Project/Scripts/Runtime/Player/HeldPhone.cs": {
+    "mtime": 1797126325.948906,
+    "seen": 1797283725.9057004,
+    "ast_hash": "16d6529084c48b625371475785ec78a2",
+    "semantic_hash": "16d6529084c48b625371475785ec78a2"
+  },
+  "Assets/_Project/Scripts/Runtime/Player/Phone.Messages.cs": {
+    "mtime": 1797123317.5629094,
+    "seen": 1797283725.905749,
+    "ast_hash": "c7185bd7294a2064ce8276dc02720657",
+    "semantic_hash": "c7185bd7294a2064ce8276dc02720657"
+  },
+  "Assets/_Project/Scripts/Runtime/Player/Phone.cs": {
+    "mtime": 1797124687.1184883,
+    "seen": 1797283725.9057968,
+    "ast_hash": "2ab1ac722e5121fcd84df5b5dd313a9e",
+    "semantic_hash": "2ab1ac722e5121fcd84df5b5dd313a9e"
+  },
+  "Assets/_Project/Scripts/Runtime/Player/PhoneCanvas.cs": {
+    "mtime": 1797124329.6186728,
+    "seen": 1797283725.9058294,
+    "ast_hash": "7e994c947138e2a76a3f549ab371cf0f",
+    "semantic_hash": "7e994c947138e2a76a3f549ab371cf0f"
+  },
+  "Assets/_Project/Scripts/Runtime/Player/PhoneMap.cs": {
+    "mtime": 1797125137.584766,
+    "seen": 1797283725.9058607,
+    "ast_hash": "812fda2e2a3b32e046058b51789cea1a",
+    "semantic_hash": "812fda2e2a3b32e046058b51789cea1a"
+  },
+  "Assets/_Project/Scripts/Runtime/Player/PhonePhotos.cs": {
+    "mtime": 1797124787.2422495,
+    "seen": 1797283725.9058926,
+    "ast_hash": "f99fb021f9fe2958f4dfcfa76f1a83bc",
+    "semantic_hash": "f99fb021f9fe2958f4dfcfa76f1a83bc"
+  },
+  "Assets/_Project/Scripts/Runtime/Player/PlayerInventory.cs": {
+    "mtime": 1797100290.952821,
+    "seen": 1797283725.905956,
+    "ast_hash": "8b3324a55f84cebcceb61b871f187627",
+    "semantic_hash": "8b3324a55f84cebcceb61b871f187627"
+  },
+  "Assets/_Project/Scripts/Runtime/World/AlarmClock.cs": {
+    "mtime": 1797100241.1689782,
+    "seen": 1797283725.9060571,
+    "ast_hash": "d78337d6184968f0babe305b87c0c6ba",
+    "semantic_hash": "d78337d6184968f0babe305b87c0c6ba"
+  },
+  "Assets/_Project/Scripts/Runtime/World/Bed.cs": {
+    "mtime": 1797100227.6594715,
+    "seen": 1797283725.9061537,
+    "ast_hash": "e3c0f24def06924c46d99d34100880ce",
+    "semantic_hash": "e3c0f24def06924c46d99d34100880ce"
+  },
+  "Assets/_Project/Scripts/Runtime/World/DayNightCycle.cs": {
+    "mtime": 1797100186.8959248,
+    "seen": 1797283725.9061854,
+    "ast_hash": "a51f36d42cdc18af46b0470b738cc3ab",
+    "semantic_hash": "a51f36d42cdc18af46b0470b738cc3ab"
+  },
+  "Assets/_Project/Scripts/Runtime/World/DispatchPhone.cs": {
+    "mtime": 1797106822.341007,
+    "seen": 1797283725.906217,
+    "ast_hash": "261534754ef40fafdfc7b0fd00b9eba8",
+    "semantic_hash": "261534754ef40fafdfc7b0fd00b9eba8"
+  },
+  "Assets/_Project/Scripts/Runtime/World/Dispatcher.cs": {
+    "mtime": 1797112800.6345983,
+    "seen": 1797283725.906249,
+    "ast_hash": "e3008cb3322dd56e6646992ae0925ab7",
+    "semantic_hash": "e3008cb3322dd56e6646992ae0925ab7"
+  },
+  "Assets/_Project/Scripts/Runtime/World/Forecast.cs": {
+    "mtime": 1797123146.3893807,
+    "seen": 1797283725.9062803,
+    "ast_hash": "64e0145a6e4c24f49d9b53dd071a6e46",
+    "semantic_hash": "64e0145a6e4c24f49d9b53dd071a6e46"
+  },
+  "Assets/_Project/Scripts/Runtime/World/Forest.cs": {
+    "mtime": 1797081655.5354564,
+    "seen": 1797283725.9063113,
+    "ast_hash": "7170ac279e5316af6089ad18bfd7acd2",
+    "semantic_hash": "7170ac279e5316af6089ad18bfd7acd2"
+  },
+  "Assets/_Project/Scripts/Runtime/World/HutComputer.Text.cs": {
+    "mtime": 1797123262.8698997,
+    "seen": 1797283725.9063427,
+    "ast_hash": "232129ee62f902c5f7d8023fdbeb9159",
+    "semantic_hash": "232129ee62f902c5f7d8023fdbeb9159"
+  },
+  "Assets/_Project/Scripts/Runtime/World/HutComputer.cs": {
+    "mtime": 1797123262.869638,
+    "seen": 1797283725.906374,
+    "ast_hash": "9f75dadf1a81aa3bb03738cb29d620c8",
+    "semantic_hash": "9f75dadf1a81aa3bb03738cb29d620c8"
+  },
+  "Assets/_Project/Scripts/Runtime/World/Note.cs": {
+    "mtime": 1797112390.041954,
+    "seen": 1797283725.906528,
+    "ast_hash": "af4a05ece66fda688d3a158df5fc391b",
+    "semantic_hash": "af4a05ece66fda688d3a158df5fc391b"
+  },
+  "Assets/_Project/Scripts/Runtime/World/SaveGame.cs": {
+    "mtime": 1797127295.5747542,
+    "seen": 1797283725.9065595,
+    "ast_hash": "0982582ba9f84fdd2ff8ce74ad03bc55",
+    "semantic_hash": "0982582ba9f84fdd2ff8ce74ad03bc55"
+  },
+  "Assets/_Project/Scripts/Runtime/World/SupplyCache.cs": {
+    "mtime": 1797100291.0508246,
+    "seen": 1797283725.9065902,
+    "ast_hash": "faf6ca6a23556b55f66b0e5b92bf2351",
+    "semantic_hash": "faf6ca6a23556b55f66b0e5b92bf2351"
+  },
+  "Assets/_Project/Scripts/Runtime/World/Valley.Roads.cs": {
+    "mtime": 1797091347.6464567,
+    "seen": 1797283725.9066854,
+    "ast_hash": "3c31b6f3013058dc565fab8446c462cd",
+    "semantic_hash": "3c31b6f3013058dc565fab8446c462cd"
+  },
+  "Assets/_Project/Scripts/Runtime/World/Valley.Scatter.cs": {
+    "mtime": 1797110546.9612882,
+    "seen": 1797283725.9067173,
+    "ast_hash": "aaeb0cc9c32d3718c5a259fff059c56f",
+    "semantic_hash": "aaeb0cc9c32d3718c5a259fff059c56f"
+  },
+  "Assets/_Project/Scripts/Runtime/World/Valley.cs": {
+    "mtime": 1797112154.051579,
+    "seen": 1797283725.9067488,
+    "ast_hash": "83db99713cb0bdb9238be8afeb135c57",
+    "semantic_hash": "83db99713cb0bdb9238be8afeb135c57"
+  },
+  "Assets/_Project/Tests/EditMode/DayNightTests.cs": {
+    "mtime": 1797100426.4466686,
+    "seen": 1797283725.9068375,
+    "ast_hash": "3a1fba63ad19b89bb00b4fcc0207a308",
+    "semantic_hash": "3a1fba63ad19b89bb00b4fcc0207a308"
+  },
+  "Assets/_Project/Tests/EditMode/DispatchTests.cs": {
+    "mtime": 1797108768.4238904,
+    "seen": 1797283725.906867,
+    "ast_hash": "4c56e2883f846e859aa70c48a7bca3c4",
+    "semantic_hash": "4c56e2883f846e859aa70c48a7bca3c4"
+  },
+  "Assets/_Project/Tests/EditMode/HutComputerTests.cs": {
+    "mtime": 1797112533.749443,
+    "seen": 1797283725.9068964,
+    "ast_hash": "3e1485606e0794961ddb7363467fcf66",
+    "semantic_hash": "3e1485606e0794961ddb7363467fcf66"
+  },
+  "Assets/_Project/Tests/EditMode/NavigationTests.cs": {
+    "mtime": 1797081768.3948967,
+    "seen": 1797283725.9069247,
+    "ast_hash": "577364b18740b9969105e4c28f54cb4f",
+    "semantic_hash": "577364b18740b9969105e4c28f54cb4f"
+  },
+  "Assets/_Project/Tests/EditMode/PhoneTests.cs": {
+    "mtime": 1797125181.736692,
+    "seen": 1797283725.9069536,
+    "ast_hash": "5b5f18b6837865dd473470ba38d590b0",
+    "semantic_hash": "5b5f18b6837865dd473470ba38d590b0"
+  },
+  "Assets/_Project/Tests/EditMode/SaveGameTests.cs": {
+    "mtime": 1797127306.1172106,
+    "seen": 1797283725.9069822,
+    "ast_hash": "9a8066e54897d1bd165c7811a0cf408f",
+    "semantic_hash": "9a8066e54897d1bd165c7811a0cf408f"
+  },
+  "Assets/_Project/Tests/EditMode/ValleyTests.cs": {
+    "mtime": 1797091382.0506475,
+    "seen": 1797283725.9070144,
+    "ast_hash": "32f11cde0dec2bd66d7be417e3624ab4",
+    "semantic_hash": "32f11cde0dec2bd66d7be417e3624ab4"
+  },
+  "Packages/manifest.json": {
+    "mtime": 1797025478.4350698,
+    "seen": 1797283725.9070432,
+    "ast_hash": "fe5fddecb2fd3e4a01bdb2c04741398e",
+    "semantic_hash": "fe5fddecb2fd3e4a01bdb2c04741398e"
+  },
+  "Packages/packages-lock.json": {
+    "mtime": 1797025487.2950916,
+    "seen": 1797283725.9070637,
+    "ast_hash": "e9b295176071d808184181509d09a583",
+    "semantic_hash": "e9b295176071d808184181509d09a583"
+  },
+  "ProjectSettings/SceneTemplateSettings.json": {
+    "mtime": 1797025508.492661,
+    "seen": 1797283725.9070847,
+    "ast_hash": "eeb26e313b89cd9334b828428a4847ef",
+    "semantic_hash": "eeb26e313b89cd9334b828428a4847ef",
+    "ast_empty": true
+  },
+  "ProjectSettings/ProjectVersion.txt": {
+    "mtime": 1797025476.0887918,
+    "seen": 1797283725.9070866,
+    "ast_hash": "eb1db1db4054b699323e188e6dd0f80f",
+    "semantic_hash": "eb1db1db4054b699323e188e6dd0f80f"
+  },
+  "Assets/_Project/Art/Map/CompassCard.png": {
+    "mtime": 1797261943.5149448,
+    "seen": 1797283725.907148,
+    "ast_hash": "fe6eea2a515cdf9b1e2e046a8bd41866",
+    "semantic_hash": "fe6eea2a515cdf9b1e2e046a8bd41866"
+  },
+  "Assets/_Project/Art/Map/DistrictMap.png": {
+    "mtime": 1797261943.3455114,
+    "seen": 1797283725.9071774,
+    "ast_hash": "d46452974526616e240c22e3f6a850c9",
+    "semantic_hash": "d46452974526616e240c22e3f6a850c9"
+  },
+  "Assets/_Project/Art/Map/Signs/ServiceSheet.png": {
+    "mtime": 1797261939.3864117,
+    "seen": 1797283725.9072056,
+    "ast_hash": "8d24fe115aac8dd0b0e308c7332f9717",
+    "semantic_hash": "8d24fe115aac8dd0b0e308c7332f9717"
+  },
+  "Assets/_Project/Art/Textures/Icon.png": {
+    "mtime": 1797264598.044322,
+    "seen": 1797283725.9072375,
+    "ast_hash": "ad0149032f9da824cf49226d726253d2",
+    "semantic_hash": "ad0149032f9da824cf49226d726253d2"
+  },
+  "Assets/_Project/Art/Textures/Metal.png": {
+    "mtime": 1797261935.493778,
+    "seen": 1797283725.9072664,
+    "ast_hash": "c089bc0a2ba0de3bb71f1d75d79b5308",
+    "semantic_hash": "c089bc0a2ba0de3bb71f1d75d79b5308"
+  },
+  "Assets/_Project/Art/Textures/Needles.png": {
+    "mtime": 1797261935.5490606,
+    "seen": 1797283725.9072957,
+    "ast_hash": "80d284ddd64a2c2ed9501f91ae44f583",
+    "semantic_hash": "80d284ddd64a2c2ed9501f91ae44f583"
+  },
+  "Assets/_Project/Art/Textures/Planks.png": {
+    "mtime": 1797261935.522171,
+    "seen": 1797283725.9073248,
+    "ast_hash": "875f1267baad0a4ae004be0dd35995e6",
+    "semantic_hash": "875f1267baad0a4ae004be0dd35995e6"
+  },
+  "Assets/_Project/Art/Textures/Ripples.png": {
+    "mtime": 1797261935.5745933,
+    "seen": 1797283725.907353,
+    "ast_hash": "6880554bb5adb5a881ea7725b8dfcd28",
+    "semantic_hash": "6880554bb5adb5a881ea7725b8dfcd28"
+  },
+  "Assets/_Project/Art/Textures/RockFace.png": {
+    "mtime": 1797261935.6032834,
+    "seen": 1797283725.9073813,
+    "ast_hash": "b387b4df2abe987b63b258ba2a5b24bb",
+    "semantic_hash": "b387b4df2abe987b63b258ba2a5b24bb"
+  },
+  "docs/images/bog.png": {
+    "mtime": 1797093150.7895803,
+    "seen": 1797283725.9074097,
+    "ast_hash": "25f15e75525a3bf6ed32de93e270458e",
+    "semantic_hash": "25f15e75525a3bf6ed32de93e270458e"
+  },
+  "docs/images/bridge.png": {
+    "mtime": 1797093150.7867153,
+    "seen": 1797283725.907434,
+    "ast_hash": "c1c7fae7dad632d2186b3dfe33b3f8a6",
+    "semantic_hash": "c1c7fae7dad632d2186b3dfe33b3f8a6"
+  },
+  "docs/images/deck-lights.png": {
+    "mtime": 1797093150.7926967,
+    "seen": 1797283725.9074569,
+    "ast_hash": "720345169d122962e2c64f1be8a06d8b",
+    "semantic_hash": "720345169d122962e2c64f1be8a06d8b"
+  },
+  "docs/images/hut-computer.png": {
+    "mtime": 1797127061.592446,
+    "seen": 1797283725.90748,
+    "ast_hash": "c52ec30b5a20364b74ebab4d5b7e0110",
+    "semantic_hash": "c52ec30b5a20364b74ebab4d5b7e0110"
+  },
+  "docs/images/hut-desk.png": {
+    "mtime": 1797127063.8965,
+    "seen": 1797283725.9075034,
+    "ast_hash": "10f42d1c53aa02077020b442aab29e5e",
+    "semantic_hash": "10f42d1c53aa02077020b442aab29e5e"
+  },
+  "docs/images/lake.png": {
+    "mtime": 1797093150.788415,
+    "seen": 1797283725.90755,
+    "ast_hash": "8d78c59fe7331ad8ce75f9ff2127a49d",
+    "semantic_hash": "8d78c59fe7331ad8ce75f9ff2127a49d"
+  },
+  "docs/images/lillsela.png": {
+    "mtime": 1797093150.7850323,
+    "seen": 1797283725.9075742,
+    "ast_hash": "29b5ef82f82b693f973d619278f94d87",
+    "semantic_hash": "29b5ef82f82b693f973d619278f94d87"
+  },
+  "docs/images/phone-home.png": {
+    "mtime": 1797127068.445607,
+    "seen": 1797283725.9075975,
+    "ast_hash": "8891a0255907ad4257300faa9e697cac",
+    "semantic_hash": "8891a0255907ad4257300faa9e697cac"
+  },
+  "docs/images/phone-texts.png": {
+    "mtime": 1797127071.3106742,
+    "seen": 1797283725.9076204,
+    "ast_hash": "3915a40ad637bae877077da3f284464f",
+    "semantic_hash": "3915a40ad637bae877077da3f284464f"
+  },
+  "docs/images/road.png": {
+    "mtime": 1797093150.7910392,
+    "seen": 1797283725.907643,
+    "ast_hash": "6b4ac2d2c770947a28b3efd920dd6ba2",
+    "semantic_hash": "6b4ac2d2c770947a28b3efd920dd6ba2"
+  },
+  "docs/images/social-preview.png": {
+    "mtime": 1797127268.2431746,
+    "seen": 1797283725.9076667,
+    "ast_hash": "0b0c81789b83e7f3b17c7fc20e89b67d",
+    "semantic_hash": "0b0c81789b83e7f3b17c7fc20e89b67d"
+  },
+  "Assets/_Project/Art/Map/Signs/Plate_T-01.png": {
+    "mtime": 1797261939.4312065,
+    "seen": 1797283773.5160794,
+    "ast_hash": "910b80220242cc5cdbab2782316a7abf",
+    "semantic_hash": "910b80220242cc5cdbab2782316a7abf"
+  },
+  "Assets/_Project/Art/Map/Signs/Plate_T-02.png": {
+    "mtime": 1797261939.4662936,
+    "seen": 1797283773.5160813,
+    "ast_hash": "0f3b6ea35a22855db14676565fab17f9",
+    "semantic_hash": "0f3b6ea35a22855db14676565fab17f9"
+  },
+  "Assets/_Project/Art/Map/Signs/Plate_T-03.png": {
+    "mtime": 1797261939.5046792,
+    "seen": 1797283773.516083,
+    "ast_hash": "3d0aec916281c2aad28fb0fe815574d9",
+    "semantic_hash": "3d0aec916281c2aad28fb0fe815574d9"
+  },
+  "Assets/_Project/Art/Map/Signs/Plate_T-04.png": {
+    "mtime": 1797261939.5432272,
+    "seen": 1797283773.516084,
+    "ast_hash": "36e57219ed276aecf6408bbdfd1c1948",
+    "semantic_hash": "36e57219ed276aecf6408bbdfd1c1948"
+  },
+  "Assets/_Project/Art/Map/Signs/Plate_T-05.png": {
+    "mtime": 1797261939.578226,
+    "seen": 1797283773.5160851,
+    "ast_hash": "527bb873934c51265266193c2b4fa284",
+    "semantic_hash": "527bb873934c51265266193c2b4fa284"
+  },
+  "Assets/_Project/Art/Map/Signs/Plate_T-08.png": {
+    "mtime": 1797261939.6837401,
+    "seen": 1797283773.5160866,
+    "ast_hash": "bb097a9a87e94d33f28201f26d2b8b02",
+    "semantic_hash": "bb097a9a87e94d33f28201f26d2b8b02"
+  },
+  "Assets/_Project/Art/Map/Signs/Plate_T-09.png": {
+    "mtime": 1797261939.721634,
+    "seen": 1797283773.5160875,
+    "ast_hash": "917ce5be60ff9678f69481c9f558cfaa",
+    "semantic_hash": "917ce5be60ff9678f69481c9f558cfaa"
+  },
+  "Assets/_Project/Art/Map/Signs/Sign_Lillsela.png": {
+    "mtime": 1797261939.357923,
+    "seen": 1797283773.5160887,
+    "ast_hash": "064411814b5eb6ea4a0c82f54c40c666",
+    "semantic_hash": "064411814b5eb6ea4a0c82f54c40c666"
+  },
+  "Assets/_Project/Art/Map/Signs/Sign_Rodan.png": {
+    "mtime": 1797261939.3106658,
+    "seen": 1797283773.5160902,
+    "ast_hash": "f9b67382e42eb58f841ac4c28704167e",
+    "semantic_hash": "f9b67382e42eb58f841ac4c28704167e"
+  },
+  "Assets/_Project/Art/Map/Signs/UnlistedSheet.png": {
+    "mtime": 1797261939.7894342,
+    "seen": 1797283773.516091,
+    "ast_hash": "3808946b354510935da1db05b8e189d3",
+    "semantic_hash": "3808946b354510935da1db05b8e189d3"
+  },
+  "Assets/_Project/Art/Textures/Concrete.png": {
+    "mtime": 1797261935.4677248,
+    "seen": 1797283773.5160928,
+    "ast_hash": "1e2e8efa521a638bf1a1e8c4eb07201d",
+    "semantic_hash": "1e2e8efa521a638bf1a1e8c4eb07201d"
+  },
+  "Assets/_Project/Art/Textures/Grass.png": {
+    "mtime": 1797261935.3119006,
+    "seen": 1797283773.516094,
+    "ast_hash": "2e086860eefcb7b03cb1a9a46beb69cb",
+    "semantic_hash": "2e086860eefcb7b03cb1a9a46beb69cb"
+  },
+  "Assets/_Project/Art/Textures/GroundMask.png": {
+    "mtime": 1797261938.1562855,
+    "seen": 1797283773.516095,
+    "ast_hash": "3c2ad8c7b35118e8724c000b9f88f11a",
+    "semantic_hash": "3c2ad8c7b35118e8724c000b9f88f11a"
+  },
+  "Assets/_Project/Art/Map/Signs/Plate_T-06.png": {
+    "mtime": 1797261939.612212,
+    "seen": 1797283830.2311268,
+    "ast_hash": "adfdd247ad2dd049f414362892a9e37f",
+    "semantic_hash": "adfdd247ad2dd049f414362892a9e37f"
+  },
+  "Assets/_Project/Art/Map/Signs/Plate_T-10.png": {
+    "mtime": 1797261939.7578418,
+    "seen": 1797283830.2311308,
+    "ast_hash": "f562863518c9f8caf1048c933adff7c5",
+    "semantic_hash": "f562863518c9f8caf1048c933adff7c5"
+  },
+  "Assets/_Project/Art/Map/Signs/Plate_T-07.png": {
+    "mtime": 1797261939.6471076,
+    "seen": 1797283846.3611104,
+    "ast_hash": "9645d7b207b2eaee8036fae4de053856",
+    "semantic_hash": "9645d7b207b2eaee8036fae4de053856"
+  }
+}

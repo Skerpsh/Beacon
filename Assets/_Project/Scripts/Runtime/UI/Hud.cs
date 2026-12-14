@@ -51,7 +51,6 @@ namespace Beacon.UI
             HeldCompass.BearingTaken += OnBearingTaken;
             SaveGame.Saved += OnSaved;
             inventory.Changed += OnInventoryChanged;
-            dispatcher.Spoke += OnDispatcherSpoke;
             dispatcher.SheetPrinted += OnSheetPrinted;
             phone.Received += OnTextsReceived;
             fatigue.StageChanged += OnStageChanged;
@@ -65,7 +64,6 @@ namespace Beacon.UI
             HeldCompass.BearingTaken -= OnBearingTaken;
             SaveGame.Saved -= OnSaved;
             inventory.Changed -= OnInventoryChanged;
-            dispatcher.Spoke -= OnDispatcherSpoke;
             dispatcher.SheetPrinted -= OnSheetPrinted;
             phone.Received -= OnTextsReceived;
             fatigue.StageChanged -= OnStageChanged;
@@ -154,12 +152,6 @@ namespace Beacon.UI
         {
             notice.text = text;
             noticeTimer = seconds > 0f ? seconds : noticeSeconds;
-        }
-
-        void OnDispatcherSpoke(string line)
-        {
-            subtitle.text = "DISPATCH:  " + line;
-            subtitleTimer = 4f + line.Length * 0.05f;
         }
 
         void OnTowerChanged(Tower tower)

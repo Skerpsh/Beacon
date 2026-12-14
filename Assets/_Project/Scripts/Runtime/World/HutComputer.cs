@@ -112,7 +112,6 @@ namespace Beacon.World
         void OnDestroy()
         {
             if (seated) StandUp();
-            if (dispatcher != null) dispatcher.LineBusy = false;
         }
 
         void Update()

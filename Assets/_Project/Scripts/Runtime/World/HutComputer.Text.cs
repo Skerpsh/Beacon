@@ -44,17 +44,14 @@ namespace Beacon.World
 
         const string Readme =
             "Halcrest Infrastructure field terminal, District 7. This terminal is for dispatch data only. Do not install " +
-            "software and do not change the modem settings. The terminal shares the hut's phone line: while it is " +
-            "connected, dispatch cannot reach you. IT support, weekdays 09-15: 063-15 54 10.";
+            "software and do not change the modem settings. Field bulletins arrive on the work PDA. IT support, weekdays 09-15: 063-15 54 10.";
 
         /// <summary>Halcrest's automated mail, by the day it is sent. Life from home comes by phone, not here.</summary>
         static readonly (int day, string from, string subject, string body)[] Mails =
         {
             (0, "HALCREST HR", "WELCOME TO DISTRICT 7",
-                "Welcome to Halcrest Infrastructure. Your field account is FIELD. Dispatch calls the hut every morning " +
-                "at 07:30 with your work orders. Order sheets, the alarm board, the forecast and this mailbox are " +
-                "updated when the terminal connects to the gateway. The terminal shares the hut's phone line: while it " +
-                "is connected, calls cannot reach you. Please keep connections short."),
+                "Welcome to Halcrest Infrastructure. Your field account is FIELD. Field bulletins reach your PDA at 07:30. " +
+                "Return it to the desk cradle to charge. Connect the terminal to the gateway for order sheets, the alarm board, the forecast and mail."),
             (2, "HSE", "MANDATORY: WORKING AT HEIGHT 2",
                 "All field staff must complete the course Working at Height, part 2, before 30 November. Start the " +
                 "course video from your terminal. [ATTACHMENT HEIGHT2.MPG: FORMAT NOT SUPPORTED BY FIELD TERMINAL 2.1]"),
@@ -364,13 +361,6 @@ namespace Beacon.World
         /// <summary>The modem screech, then the gateway's data. The phone line is busy from dialing to hanging up.</summary>
         void Dial(Action after)
         {
-            if (dispatcher.Ringing)
-            {
-                Print("LINE IN USE. TRY AGAIN WHEN THE PHONE IS QUIET.");
-                after();
-                return;
-            }
-            dispatcher.LineBusy = true;
             Journal("DIAL GATEWAY");
             speaker.PlayOneShot(modem);
             Then(0.5f, () => Print("ATDT 063-15 54 00"));
@@ -389,7 +379,6 @@ namespace Beacon.World
                     Orders = dispatcher.Open.ToArray(),
                     Board = Tower.All.Where(t => t.Listed).OrderBy(t => t.Id, StringComparer.Ordinal).Select(t => (t.Id, t.State)).ToArray(),
                 };
-                dispatcher.LineBusy = false;
                 Journal("HANG UP");
                 Print("NO CARRIER");
             });

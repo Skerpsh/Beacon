@@ -28,40 +28,35 @@ namespace Beacon.World
     }
 
     /// <summary>
-    /// The voice on the hut phone. Overnight the network breaks on its own and the faults become work
-    /// orders; at 07:30 the phone rings with them, and a missed call waits as a voicemail. On a free day
-    /// nothing broke and, with nothing left open, the phone stays silent.
+    /// Schedules field bulletins and tracks open work orders. The PDA receives them at 07:30.
     /// </summary>
     public sealed class Dispatcher : MonoBehaviour
     {
         public const int FirstTicket = 4417;
         public const float CallHour = 7.5f;
-        /// <summary>How long the phone rings before the call goes to the voicemail, in game hours.</summary>
-        public const float RingHours = 0.25f;
 
         [SerializeField] DayNightCycle cycle;
         [SerializeField] Assignment[] assignments = Array.Empty<Assignment>();
-        [TextArea(2, 4)]
-        [SerializeField] string nothingNew = "Dispatch, District 7. No open work orders. Stay warm.";
 
         readonly List<WorkOrder> orders = new();
         int plannedDay = -1, nextTicket = FirstTicket, callDay = -1;
         float callHour = CallHour;
-        bool wasRinging;
-
-        /// <summary>Fired when the phone starts to ring, loud enough to wake a sleeper.</summary>
+        /// <summary>The PDA's arrival tone wakes a sleeper.</summary>
         public static event Action Rang;
-        /// <summary>Fired with the line spoken on the phone.</summary>
-        public event Action<string> Spoke;
 
         /// <summary>Orders whose tower is still dark, overdue first.</summary>
         public IEnumerable<WorkOrder> Open => Sorted(orders.Where(o => Tower.Find(o.site) is { State: TowerState.Failed }), cycle.Day);
 
         bool CallDue => callDay >= 0 && (cycle.Day > callDay || cycle.Hour >= callHour);
-        public bool Ringing => CallDue && cycle.Day == callDay && cycle.Hour < callHour + RingHours;
-        public bool HasVoicemail => CallDue && !Ringing;
-        /// <summary>Set while the hut computer is online: a call that finds the line busy goes to voicemail.</summary>
-        public bool LineBusy { get; set; }
+        public string Bulletin(int day) => Array.Find(assignments, a => a.day == day)?.briefing ?? "";
+        public int TakeDelivery()
+        {
+            if (!CallDue) return -1;
+            int delivered = callDay;
+            callDay = -1;
+            Rang?.Invoke();
+            return delivered;
+        }
         public event Action SheetPrinted;
 
         /// <summary>Everything the save file needs to put dispatch back as it was.</summary>
@@ -92,10 +87,6 @@ namespace Beacon.World
         {
             while (plannedDay < cycle.Day) PlanDay(++plannedDay);
 
-            if (LineBusy && Ringing) callHour = cycle.Hour - RingHours; // busy tone: straight to voicemail
-            bool ringing = Ringing;
-            if (ringing && !wasRinging) Rang?.Invoke();
-            wasRinging = ringing;
         }
 
         void PlanDay(int day)
@@ -128,19 +119,6 @@ namespace Beacon.World
                 orders[i] = order;
             }
             SheetPrinted?.Invoke();
-        }
-
-        public void Call()
-        {
-            if (callDay >= 0)
-            {
-                var story = Array.Find(assignments, a => a.day == callDay);
-                Spoke?.Invoke(Brief(story?.briefing, Open, cycle.Day));
-                callDay = -1;
-                return;
-            }
-            var open = Open.ToList();
-            Spoke?.Invoke(open.Count == 0 ? nothingNew : Brief(null, open, cycle.Day));
         }
 
         /// <summary>The line read out: the briefing, then each order, overdue first.</summary>

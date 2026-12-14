@@ -45,20 +45,14 @@ namespace Beacon.EditorTools
             WriteAssignments(dispatcher, new[]
             {
                 (0, new[] { "T-01" },
-                    "Evening. This is dispatch, District 7. You're the new technician, welcome. First job is right outside: " +
-                    "T-01 has been dark since Tuesday. Spare lamps are in the crate by your door. Climb up and swap the lamp at " +
-                    "the control box."),
+                    "T-01: collect a spare lamp from the hut crate. Replace the lamp at the tower control box."),
                 (1, new[] { "T-02", "T-03" },
-                    "Morning. Two more went dark in the storm: T-02 out west and T-03 down south. Both are on your map, " +
-                    "use the grid and the beacons to find your way. Each has a service box at its foot. Take batteries, " +
-                    "the fog gets thick out there."),
+                    "Storm damage. T-02 west; T-03 south. Service boxes at tower bases. Carry spare batteries."),
                 // The first sighting of T-??: named once, never put on the order sheet, then explained away.
                 (4, new[] { "T-04" },
-                    "Morning, dispatch. Odd one first: the alarm board raised a lamp fault at a site called T, question mark, " +
-                    "question mark. That's not on my list. Probably the gateway again, ignore it. The rest is real."),
+                    "ALARM: T-?? / LAMP FAULT. Site unknown. No order issued for this site."),
                 (5, new string[0],
-                    "Morning. Forget yesterday's odd one. No such site, the system cleared it overnight. Must be the next " +
-                    "district. Quiet night otherwise."),
+                    "CORRECTION: previous unknown-site notice withdrawn. Outside district boundary."),
             });
             root.gameObject.AddComponent<SaveGame>();
             return new Systems { Cycle = cycle, Dispatcher = dispatcher };
@@ -169,6 +163,7 @@ namespace Beacon.EditorTools
             Texture2D printedMap)
         {
             var hands = Group("Hands", view);
+            hands.gameObject.layer = HeldLayer;
 
             var sheet = Prop(PrimitiveType.Quad, "MapSheet", hands, new Vector3(0f, -0.5f, 0.25f), new Vector3(0.42f, 0.42f, 1f), art.MapSheet);
             var pencil = Prop(PrimitiveType.Cube, "PencilTip", sheet.transform, Vector3.zero, new Vector3(0.02f, 0.02f, 0.01f), art.PencilTip);
@@ -230,6 +225,9 @@ namespace Beacon.EditorTools
             var map = hands.gameObject.AddComponent<HeldMap>();
             var compass = hands.gameObject.AddComponent<HeldCompass>();
             var phone = hands.gameObject.AddComponent<HeldPhone>();
+            var pda = Object.FindAnyObjectByType<WorkPda>();
+            SetFields(pda, ("hands", hands));
+            SetFields(map, ("pda", pda));
             SetFields(map, ("input", input), ("paper", paper), ("sheet", sheet.transform), ("pencilTip", pencil.transform),
                 ("retroCamera", retro), ("flashlight", flashlight), ("cycle", systems.Cycle), ("compass", compass), ("phone", phone));
             SetFields(compass, ("input", input), ("view", view), ("body", compassBody), ("card", card),
@@ -348,6 +346,7 @@ namespace Beacon.EditorTools
             subtitle.color = new Color(0.92f, 0.92f, 0.88f);
             var satchel = MakeLabel("Satchel", hud.transform, new Vector2(-290f, -150f), new Vector2(360f, 120f), 17, TextAnchor.LowerLeft);
             var bearing = MakeLabel("Bearing", hud.transform, new Vector2(80f, -40f), new Vector2(200f, 40f), 20, TextAnchor.MiddleLeft);
+
 
             SetFields(hud.gameObject.AddComponent<Hud>(),
                 ("interactor", player.GetComponent<PlayerInteractor>()),

@@ -14,7 +14,7 @@ namespace Beacon.EditorTools
         }
 
         /// <summary>
-        /// The keeper's hut: a one-room base with a bed, the dispatch phone, a table with the district map and
+        /// The keeper's hut: a one-room base with a bed, the PDA cradle, a table with the district map and
         /// the computer, a stove and a supply crate. Local +Z faces tower T-01.
         /// </summary>
         static HutParts BuildHut(Transform parent, Systems systems)
@@ -68,14 +68,47 @@ namespace Beacon.EditorTools
             var tableMap = Prop(PrimitiveType.Quad, "TableMap", root, new Vector3(1.3f, 0.834f, -0.98f), new Vector3(0.7f, 0.7f, 1f), art.Ground);
             tableMap.transform.rotation = Quaternion.Euler(90f, 0f, 0f);
 
-            // Dispatch phone on the back wall.
-            var phone = Box("Phone", root, new Vector3(0.8f, 1.5f, -2.36f), new Vector3(0.22f, 0.3f, 0.1f), art.DarkSteel);
-            Box("Handset", root, new Vector3(0.8f, 1.52f, -2.29f), new Vector3(0.06f, 0.24f, 0.05f), art.Roof, collider: false);
-            var callLamp = Primitive(PrimitiveType.Sphere, "CallLamp", root, new Vector3(0.8f, 1.7f, -2.32f), art.Indicator, collider: false);
-            callLamp.transform.localScale = Vector3.one * 0.05f;
-            Unstatic(callLamp);
-            phone.AddComponent<AudioSource>().playOnAwake = false;
-            SetFields(phone.AddComponent<DispatchPhone>(), ("dispatcher", systems.Dispatcher), ("callLamp", callLamp.GetComponent<Renderer>()));
+            var dock = Group("WorkPdaDock", root);
+            dock.localPosition = new Vector3(0.98f, 0.831f, -0.42f);
+            Box("Charging cradle", dock, new Vector3(0, 0.02f, 0), new Vector3(0.18f, 0.04f, 0.16f), art.Plastic);
+            var receiver = Group("Receiver", dock);
+            receiver.localPosition = new Vector3(0, 0.129f, 0);
+            receiver.localRotation = Quaternion.Euler(0, 65, 0);
+            void Part(string name, float x, float y, float z, float w, float h, float depth, Material material) =>
+                Prop(PrimitiveType.Cube, name, receiver, new Vector3(x,y,z), new Vector3(w,h,depth), material);
+            Part("Impact shell", 0,0,0, .108f,.178f,.026f, art.DarkSteel);
+            foreach (int side in new[] {-1,1})
+            {
+                Part("Rubber side rail", side*.054f,0,0, .009f,.17f,.033f, art.Roof);
+                for (int i=0; i<5; i++) Part("Grip rib", side*.057f,-.056f+i*.013f,0, .005f,.005f,.032f, art.Plastic);
+                foreach (int end in new[] {-1,1}) Part("Captive screw", side*.046f,end*.079f,-.014f, .003f,.003f,.002f, art.Steel);
+            }
+            Part("Antenna boot", -.038f,.10f,0, .014f,.034f,.014f, art.Roof);
+            var keycap = ArtLibrary.Lit("PdaKeycap", null, new Color(.17f,.18f,.15f), snap:false);
+            var amber = ArtLibrary.Lit("PdaKeyLegend", null, new Color(.48f,.35f,.14f), emission:new Color(.28f,.16f,.035f), snap:false);
+            Part("Return key", -.026f,-.062f,-.016f, .026f,.014f,.006f, keycap);
+            Part("Return legend", -.026f,-.062f,-.020f, .013f,.002f,.001f, amber);
+            Part("Return hook", -.032f,-.060f,-.020f, .002f,.005f,.001f, amber);
+            Part("Enter key", .025f,-.062f,-.016f, .026f,.014f,.006f, keycap);
+            Part("Enter legend", .025f,-.062f,-.020f, .011f,.002f,.001f, amber);
+            Part("Enter hook", .030f,-.059f,-.020f, .002f,.007f,.001f, amber);
+            Part("Scan paddle", .059f,.029f,0, .007f,.030f,.013f, keycap);
+            Part("Scan stripe", .059f,.029f,-.007f, .004f,.019f,.001f, amber);
+            for (int i=0; i<5; i++) Part("Speaker vent", -.015f+i*.007f,.075f,-.014f, .004f,.006f,.002f, art.Roof);
+            // An open frame: a solid plate immediately behind the LCD can show through after vertex snapping.
+            foreach (int side in new[] {-1,1})
+            {
+                Part("LCD side rim",side*.046f,.008f,-.017f, .004f,.114f,.008f,keycap);
+                Part("LCD end rim",0,.008f+side*.055f,-.017f, .088f,.004f,.008f,keycap);
+            }
+            var pdaScreen = Prop(PrimitiveType.Quad,"Field LCD",receiver,new Vector3(0,.008f,-.020f),new Vector3(.088f,.106f,1),art.PhoneScreen);
+            var hit = dock.gameObject.AddComponent<BoxCollider>();
+            hit.center = new Vector3(0, 0.08f, 0);
+            hit.size = new Vector3(0.18f, 0.18f, 0.16f);
+            dock.gameObject.AddComponent<AudioSource>().playOnAwake = false;
+            SetFields(dock.gameObject.AddComponent<WorkPda>(), ("dispatcher", systems.Dispatcher), ("cycle", systems.Cycle),
+                ("receiver", receiver.gameObject), ("lcd", pdaScreen.GetComponent<Renderer>()), ("startupVoice", UnityEditor.AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/_Project/Art/Audio/PdaStart.wav")), ("voice", UnityEditor.AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/_Project/Art/Audio/PdaUpdate.wav")),
+                ("unknownVoice", UnityEditor.AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/_Project/Art/Audio/PdaUnknown.wav")));
 
             // The computer at the back of the table, facing the room, on the phone's copper line.
             var monitor = Box("Monitor", root, new Vector3(1.52f, 1.12f, -1.62f), new Vector3(0.38f, 0.34f, 0.38f), art.Monitor);
@@ -88,7 +121,7 @@ namespace Beacon.EditorTools
             screen.transform.localRotation = Quaternion.Euler(0f, 90f, 0f); // faces the room
             var note = Box("StickyNote", root, new Vector3(1.327f, 1.26f, -1.47f), new Vector3(0.004f, 0.065f, 0.065f), art.StickyNote);
             SetFields(note.AddComponent<Note>(), ("text",
-                "FIELD - no password\n(PERSSON is mine)\nDon't dial near 7:30,\ndispatch can't get through!\nFYR> HELP\n- P."));
+                "FIELD - no password\n(PERSSON is mine)\nSones: check PDA at 7:30.\nPrint grid refs here.\nFYR> HELP\n- P."));
             var glow = new GameObject("ScreenGlow").AddComponent<Light>();
             glow.transform.SetParent(root, false);
             glow.transform.localPosition = new Vector3(0.75f, 1.2f, -1.62f); // back where the face would be: the bezel stays dark

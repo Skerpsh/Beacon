@@ -22,6 +22,7 @@ namespace Beacon.Navigation
         [SerializeField] DayNightCycle cycle;
         [SerializeField] HeldCompass compass;
         [SerializeField] HeldPhone phone;
+        [SerializeField] WorkPda pda;
 
         [Header("Pose")]
         [SerializeField] Vector3 raisedPosition = new(0f, 0.005f, 0.34f); // tilted, the lower edge comes closer: keep it on screen
@@ -65,9 +66,9 @@ namespace Beacon.Navigation
                 }
             }
 
-            input.LookSuppressed = IsRaised || phone.IsRaised;
+            input.LookSuppressed = IsRaised || phone.IsRaised || pda.IsRaised;
             retroCamera.Focus = IsRaised || input.Typing; // small print: the map, the computer's screen
-            retroCamera.Native = phone.IsRaised; // smaller print still: the phone
+            retroCamera.Native = phone.IsRaised || pda.IsRaised;
             raise = Mathf.MoveTowards(raise, IsRaised ? 1f : 0f, raiseSpeed * Time.deltaTime);
             float eased = Mathf.SmoothStep(0f, 1f, raise);
             sheet.gameObject.SetActive(raise > 0.001f);

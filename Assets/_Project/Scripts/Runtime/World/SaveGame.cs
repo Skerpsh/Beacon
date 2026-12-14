@@ -30,6 +30,7 @@ namespace Beacon.World
             public float callHour;
             public PaperMap.SavedMark[] marks = Array.Empty<PaperMap.SavedMark>();
             public Phone.Saved phone;
+            public WorkPda.Saved pda;
         }
 
         public static string FilePath => Path.Combine(Application.persistentDataPath, "save.json");
@@ -41,6 +42,7 @@ namespace Beacon.World
         Dispatcher dispatcher;
         Fatigue fatigue;
         Phone handset;
+        WorkPda pda;
         PlayerInventory inventory;
         Flashlight torch;
         PaperMap map;
@@ -52,6 +54,7 @@ namespace Beacon.World
             dispatcher = FindAnyObjectByType<Dispatcher>();
             fatigue = FindAnyObjectByType<Fatigue>();
             handset = FindAnyObjectByType<Phone>();
+            pda = FindAnyObjectByType<WorkPda>();
             inventory = FindAnyObjectByType<PlayerInventory>();
             torch = FindAnyObjectByType<Flashlight>();
             map = FindAnyObjectByType<PaperMap>();
@@ -94,6 +97,7 @@ namespace Beacon.World
                 callHour = callHour,
                 marks = map.SaveMarks(),
                 phone = handset.Save(),
+                pda = pda.State,
             };
 
             // Write beside the old save first, so a crash mid-write never leaves a broken one.
@@ -169,6 +173,7 @@ namespace Beacon.World
             dispatcher.Restore(data.orders, data.plannedDay, data.nextTicket, data.callDay, data.callHour);
             map.LoadMarks(data.marks);
             handset.Restore(data.phone);
+            pda.Restore(data.pda);
         }
     }
 }
