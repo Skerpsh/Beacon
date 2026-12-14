@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # whole history, so every commit message is checked
+
+      - name: No assistant attribution in files or commit messages
+        run: |
+          pattern='claude|anthropic|co-authored'
+          if git grep -n -i -E "$pattern" -- ':!.github/workflows/ci.yml'; then
+            echo "::error::Tracked files mention $pattern"; exit 1
+          fi
+          if git log --format='%h %B' | grep -i -E "$pattern"; then
+            echo "::error::Commit messages mention $pattern"; exit 1
+          fi
+
+      - name: Every Unity asset has its .meta and every .meta its asset
+        run: |
+          missing=$(git ls-files Assets | grep -v '\.meta$' | while read -r f; do
+            git ls-files --error-unmatch "$f.meta" >/dev/null 2>&1 || echo "no .meta: $f"; done)
+          orphans=$(git ls-files Assets | grep '\.meta$' | sed 's/\.meta$//' | while read -r f; do
+            [ -e "$f" ] || echo "orphan: $f.meta"; done)
+          if [ -n "$missing$orphans" ]; then printf '%s\n' "$missing" "$orphans"; exit 1; fi
