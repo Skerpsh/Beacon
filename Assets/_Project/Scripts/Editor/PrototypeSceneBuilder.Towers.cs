@@ -28,6 +28,9 @@ namespace Beacon.EditorTools
             ["T-10"] = new[] { "2018-12-12  Inspection", "2019-01-23  Lamp replaced" },
         };
 
+        /// <summary>Per's lines on the sheet at the foot of T-??, the mast on no list: dated after he left.</summary>
+        static readonly string[] UnlistedServiceLines = { "2019-03-12  Lamps replaced", "2019-04-09  Lamps replaced", "2019-04-25  Inspection" };
+
         static Material serviceSheetFace;
 
         /// <summary>A climbable lattice tower with ladder, deck, beacon and lamp control box.</summary>
@@ -182,9 +185,16 @@ namespace Beacon.EditorTools
             SetFields(panel.AddComponent<TowerControlPanel>(), ("tower", towerComponent), ("indicator", indicator.GetComponent<Renderer>()));
 
             // The service sheet in its sleeve on the box door, low and to the left so the box stays easy to aim at.
-            var sheet = Box("ServiceSheet", tower, panelCenter + new Vector3(-0.17f, -0.2f, 0.152f), new Vector3(0.21f, 0.3f, 0.004f), serviceSheetFace);
-            var lines = string.Join("\n", System.Array.ConvertAll(PerServiceLines[towerComponent.Id], line => $"{line}  P. Ersson"));
-            SetFields(sheet.AddComponent<Note>(), ("text", $"HALCREST SERVICE SHEET  {towerComponent.Id}\n{lines}"));
+            ServiceSheet(tower, panelCenter + new Vector3(-0.17f, -0.2f, 0.152f), serviceSheetFace,
+                $"HALCREST SERVICE SHEET  {towerComponent.Id}", PerServiceLines[towerComponent.Id]);
+        }
+
+        /// <summary>A sheet of Per's signed lines that reads under the crosshair, facing +Z.</summary>
+        static void ServiceSheet(Transform parent, Vector3 localPosition, Material face, string header, string[] perLines)
+        {
+            var sheet = Box("ServiceSheet", parent, localPosition, new Vector3(0.21f, 0.3f, 0.004f), face);
+            var lines = string.Join("\n", System.Array.ConvertAll(perLines, line => $"{line}  P. Ersson"));
+            SetFields(sheet.AddComponent<Note>(), ("text", $"{header}\n{lines}"));
         }
 
         /// <summary>The ten listed towers on their knolls, and the unlisted mast below Gråberget.</summary>
@@ -204,9 +214,14 @@ namespace Beacon.EditorTools
                 };
                 TowerPlate(tower.transform, id);
             }
-            // The tower that is on no chart. Triangulating it is the third assignment.
-            BuildDistantTower(parent, "T-??", new Vector3(Valley.UnlistedSite.x, 0f, Valley.UnlistedSite.y), 72f, listed: false,
+            // The tower that is on no chart. Dispatch names it once, on day 4, then explains it away.
+            var unlisted = BuildDistantTower(parent, "T-??", new Vector3(Valley.UnlistedSite.x, 0f, Valley.UnlistedSite.y), 72f, listed: false,
                 pattern: "10111000101100", step: 0.32f);
+            // An old cabinet at its foot, its sheet with no owner's name: Per kept these lamps after he "left".
+            Box("Cabinet", unlisted, new Vector3(0f, 0.5f, 1.2f), new Vector3(0.6f, 1.4f, 0.35f), art.DarkSteel);
+            ServiceSheet(unlisted, new Vector3(0f, 0.75f, 1.377f),
+                SignMaterial("UnlistedSheet", new[] { "SERVICE", "--------", "--------", "--------" }, SignWhite, SignInk, 48, 64),
+                "SERVICE SHEET", UnlistedServiceLines);
         }
 
         static void BuildFence(Transform parent)
@@ -247,7 +262,7 @@ namespace Beacon.EditorTools
             _ => new Vector2(-half, s),
         };
 
-        static void BuildDistantTower(Transform parent, string id, Vector3 position, float height, bool listed, string pattern, float step)
+        static Transform BuildDistantTower(Transform parent, string id, Vector3 position, float height, bool listed, string pattern, float step)
         {
             var root = new GameObject($"Tower_{id}");
             root.transform.SetParent(parent, false);
@@ -258,6 +273,7 @@ namespace Beacon.EditorTools
             Box("Mast", root.transform, new Vector3(0f, height * 0.5f - 1f, 0f), new Vector3(0.9f, height + 2f, 0.9f), art.DarkSteel);
             AddBeacon("TopBeacon", root.transform, new Vector3(0f, height + 0.5f, 0f), pattern, step, Range(0f, 5f), glowSize: 1.4f, glowIntensity: 8f, lampRange: 0f);
             AddBeacon("MidBeacon", root.transform, new Vector3(0.6f, height * 0.5f, 0f), "1", 1f, 0f, glowSize: 1f, glowIntensity: 3.5f, lampRange: 0f);
+            return root.transform;
         }
 
         static void AddBeacon(string name, Transform parent, Vector3 localPosition, string pattern, float step, float phase,

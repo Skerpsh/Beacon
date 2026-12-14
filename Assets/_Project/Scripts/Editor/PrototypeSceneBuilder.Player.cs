@@ -52,6 +52,13 @@ namespace Beacon.EditorTools
                     "Morning. Two more went dark in the storm: T-02 out west and T-03 down south. Both are on your map, " +
                     "use the grid and the beacons to find your way. Each has a service box at its foot. Take batteries, " +
                     "the fog gets thick out there."),
+                // The first sighting of T-??: named once, never put on the order sheet, then explained away.
+                (4, new[] { "T-04" },
+                    "Morning, dispatch. Odd one first: the alarm board raised a lamp fault at a site called T, question mark, " +
+                    "question mark. That's not on my list. Probably the gateway again, ignore it. The rest is real."),
+                (5, new string[0],
+                    "Morning. Forget yesterday's odd one. No such site, the system cleared it overnight. Must be the next " +
+                    "district. Quiet night otherwise."),
             });
             root.gameObject.AddComponent<SaveGame>();
             return new Systems { Cycle = cycle, Dispatcher = dispatcher };
