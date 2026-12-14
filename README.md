@@ -2,13 +2,25 @@
 
 **Keep the red lights burning.** A first-person game about maintaining relay towers in northern Sweden, November 2019.
 
-<img src="docs/images/keepers-hut.png" width="49%" alt="Oskar's hut beneath the mast at dusk"> <img src="docs/images/deck-lights.png" width="49%" alt="Red obstruction lights across the valley, seen from a tower deck">
+[![Red obstruction lights across the valley, seen from a tower deck at dusk](docs/images/deck-lights.png)](docs/images/deck-lights.png)
 
 Oskar Berg has one winter to keep a chain of obstruction lights working before the demolition crews arrive. From the hut the next tower looks close. Down among the trees you lose sight of it, and the grid square on your order sheet starts to matter. The last technician signed the service sheets inside the lamp boxes. Some of his dates are hard to explain.
 
 **[Download a Windows or Linux development build](https://github.com/Skerpsh/District7/releases)** · [Design notes and full roadmap](docs/DESIGN.md#roadmap) *(story spoilers)*
 
 The current source is the **Act 1 / 0.4 prototype**. The work PDA and Sones are newer than the published `v0.4.0-dev.2` build; open the project in Unity to try them.
+
+## Field notebook
+
+| Before the climb | At the keeper's desk |
+|:---|:---|
+| [![The handheld Halcrest PDA showing three tower tickets in the Sones field inbox](docs/images/work-pda.png)](docs/images/work-pda.png) | [![The amber FYR/OS terminal on the hut computer](docs/images/hut-computer.png)](docs/images/hut-computer.png) |
+| **Halcrest field receiver.** Three tickets waiting. T-01 is just outside the hut; the other two mean a walk. | **Fyrdata FD 520.** Dial the gateway and print the grid references before setting out. |
+
+| The road across Rödån | Mörkvattnet below Gråberget |
+|:---|:---|
+| [![The bridge across Rödån, with the road cut into the rock beyond](docs/images/bridge.png)](docs/images/bridge.png) | [![The shore of Mörkvattnet under the cliffs of Gråberget](docs/images/lake.png)](docs/images/lake.png) |
+| The bridge carries the only road out of the district. | The lake and the cliff line give you two landmarks to check against the paper map. |
 
 ## A shift in District 7
 
