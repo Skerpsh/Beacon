@@ -13,7 +13,7 @@ namespace Beacon.EditorTools
     /// </summary>
     public static class PlayerBuilds
     {
-        public const string Version = "0.4.0-dev.1";
+        public const string Version = "0.4.0-dev.2";
 
         [MenuItem("District 7/Build Development Players")]
         public static void Run()
