@@ -185,14 +185,17 @@ namespace Beacon.EditorTools
             SetFields(panel.AddComponent<TowerControlPanel>(), ("tower", towerComponent), ("indicator", indicator.GetComponent<Renderer>()));
 
             // The service sheet in its sleeve on the box door, low and to the left so the box stays easy to aim at.
-            ServiceSheet(tower, panelCenter + new Vector3(-0.17f, -0.2f, 0.152f), serviceSheetFace,
+            ServiceSheet(tower, panelCenter + new Vector3(-0.17f, -0.2f, 0.16f), serviceSheetFace,
                 $"HALCREST SERVICE SHEET  {towerComponent.Id}", PerServiceLines[towerComponent.Id]);
         }
 
-        /// <summary>A sheet of Per's signed lines that reads under the crosshair, facing +Z.</summary>
+        /// <summary>
+        /// A sheet of Per's signed lines that reads under the crosshair, facing +Z. It stands 2 cm proud of the door:
+        /// thinner fights the door for depth at a distance.
+        /// </summary>
         static void ServiceSheet(Transform parent, Vector3 localPosition, Material face, string header, string[] perLines)
         {
-            var sheet = Box("ServiceSheet", parent, localPosition, new Vector3(0.21f, 0.3f, 0.004f), face);
+            var sheet = Box("ServiceSheet", parent, localPosition, new Vector3(0.21f, 0.3f, 0.02f), face);
             var lines = string.Join("\n", System.Array.ConvertAll(perLines, line => $"{line}  P. Ersson"));
             SetFields(sheet.AddComponent<Note>(), ("text", $"{header}\n{lines}"));
         }
@@ -219,7 +222,7 @@ namespace Beacon.EditorTools
                 pattern: "10111000101100", step: 0.32f);
             // An old cabinet at its foot, its sheet with no owner's name: Per kept these lamps after he "left".
             Box("Cabinet", unlisted, new Vector3(0f, 0.5f, 1.2f), new Vector3(0.6f, 1.4f, 0.35f), art.DarkSteel);
-            ServiceSheet(unlisted, new Vector3(0f, 0.75f, 1.377f),
+            ServiceSheet(unlisted, new Vector3(0f, 0.75f, 1.385f),
                 SignMaterial("UnlistedSheet", new[] { "SERVICE", "--------", "--------", "--------" }, SignWhite, SignInk, 48, 64),
                 "SERVICE SHEET", UnlistedServiceLines);
         }
